@@ -1,5 +1,5 @@
 import { defineSchema, defineTable } from "convex/server";
-import { v } from "convex/values";
+import { v, type Infer } from "convex/values";
 
 export const chapter = v.union(
   v.literal("today"),
@@ -57,6 +57,96 @@ export const track = v.object({
   segments: v.array(segment),
 });
 
+export const scriptLine = v.object({
+  chapter,
+  speaker: v.union(v.literal("host"), v.literal("local")),
+  text: v.string(),
+  cardKey: v.optional(v.string()),
+  pinKey: v.optional(v.string()),
+  mediaKey: v.optional(v.string()),
+  routeKey: v.optional(v.string()),
+  storyKey: v.optional(v.string()),
+  clipKey: v.optional(v.string()),
+  camera: v.optional(camera),
+});
+
+/** Both spoken scripts of one edition, before any audio exists. */
+export const editionScript = v.object({
+  teaser: v.string(),
+  discover: v.array(scriptLine),
+  today: v.array(scriptLine),
+});
+
+export const storyFields = {
+  key: v.string(),
+  headline: v.string(),
+  summary: v.string(),
+  source: sourceRef,
+  /** Short verbatim passage of the source that supports the summary. */
+  sourceExcerpt: v.string(),
+  eventStart: v.optional(v.string()),
+  eventEnd: v.optional(v.string()),
+  pinKey: v.optional(v.string()),
+  affectsPinKey: v.optional(v.string()),
+  impact: v.optional(v.string()),
+};
+
+export const story = v.object(storyFields);
+
+export const pinKind = v.union(
+  v.literal("station"),
+  v.literal("neighbourhood"),
+  v.literal("food"),
+  v.literal("event"),
+  v.literal("news"),
+  v.literal("landmark"),
+);
+
+export const routeKind = v.union(
+  v.literal("tram"),
+  v.literal("metro"),
+  v.literal("procession"),
+  v.literal("walk"),
+);
+
+/** What the guide editor proposes. A person reviews it before anything is used. */
+export const guidePlace = v.object({
+  name: v.string(),
+  why: v.string(),
+  sourceUrl: v.string(),
+});
+
+export const guideDraft = v.object({
+  neighbourhoods: v.array(guidePlace),
+  foods: v.array(guidePlace),
+  transportTip: v.union(guidePlace, v.null()),
+});
+
+export const jobType = v.union(v.literal("edition"), v.literal("curated"));
+
+export const weatherFields = {
+  temperatureC: v.number(),
+  code: v.number(),
+  highC: v.number(),
+  lowC: v.number(),
+  precipitationChance: v.number(),
+  retrievedAt: v.string(),
+  days: v.array(
+    v.object({
+      date: v.string(),
+      code: v.number(),
+      highC: v.number(),
+      lowC: v.number(),
+      precipitationChance: v.number(),
+    }),
+  ),
+};
+
+export type ScriptLineDoc = Infer<typeof scriptLine>;
+export type EditionScript = Infer<typeof editionScript>;
+export type TrackDoc = Infer<typeof track>;
+export type StoryDoc = Infer<typeof story>;
+
 export default defineSchema({
   cities: defineTable({
     slug: v.string(),
@@ -70,7 +160,9 @@ export default defineSchema({
     active: v.boolean(),
     voiceId: v.string(),
     newsQueries: v.array(v.string()),
-    trustedSources: v.array(v.object({ url: v.string(), publisher: v.string() })),
+    trustedSources: v.array(
+      v.object({ url: v.string(), publisher: v.string() }),
+    ),
     guidePages: v.array(v.string()),
   })
     .index("by_slug", ["slug"])
@@ -97,6 +189,7 @@ export default defineSchema({
     version: v.number(),
     status: v.union(v.literal("draft"), v.literal("published")),
     reviewedAt: v.number(),
+    draft: v.optional(guideDraft),
   }).index("by_city_and_status", ["citySlug", "status"]),
 
   cards: defineTable({
@@ -116,14 +209,7 @@ export default defineSchema({
     citySlug: v.string(),
     key: v.string(),
     name: v.string(),
-    kind: v.union(
-      v.literal("station"),
-      v.literal("neighbourhood"),
-      v.literal("food"),
-      v.literal("event"),
-      v.literal("news"),
-      v.literal("landmark"),
-    ),
+    kind: pinKind,
     coordinates: lngLat,
     description: v.string(),
     mediaKey: v.optional(v.string()),
@@ -135,12 +221,7 @@ export default defineSchema({
     citySlug: v.string(),
     key: v.string(),
     name: v.string(),
-    kind: v.union(
-      v.literal("tram"),
-      v.literal("metro"),
-      v.literal("procession"),
-      v.literal("walk"),
-    ),
+    kind: routeKind,
     coordinates: v.array(lngLat),
     source: sourceRef,
   }).index("by_city_and_key", ["citySlug", "key"]),
@@ -151,7 +232,10 @@ export default defineSchema({
     place: v.string(),
     accent: v.string(),
     storageId: v.id("_storage"),
+    /** SHA-256 of the WAV, so re-seeding only uploads changed recordings. */
+    fileHash: v.string(),
     durationMs: v.number(),
+    /** Empty until AssemblyAI has transcribed the recording. */
     transcript: v.string(),
     datasetTranscript: v.string(),
     words: v.array(word),
@@ -166,26 +250,17 @@ export default defineSchema({
     transcriptId: v.optional(v.string()),
   }).index("by_city_and_key", ["citySlug", "key"]),
 
+  /** Stories selected for a city and date, before and after publication. */
   stories: defineTable({
     citySlug: v.string(),
     localDate: v.string(),
-    key: v.string(),
-    headline: v.string(),
-    summary: v.string(),
-    source: sourceRef,
-    sourceExcerpt: v.string(),
-    eventStart: v.optional(v.string()),
-    eventEnd: v.optional(v.string()),
-    pinKey: v.optional(v.string()),
-    affectsPinKey: v.optional(v.string()),
-    impact: v.optional(v.string()),
+    ...storyFields,
   }).index("by_city_and_date", ["citySlug", "localDate"]),
 
   editions: defineTable({
     citySlug: v.string(),
     localDate: v.string(),
     status: v.union(
-      v.literal("draft"),
       v.literal("published"),
       v.literal("rejected"),
       v.literal("superseded"),
@@ -193,7 +268,9 @@ export default defineSchema({
     origin: v.union(v.literal("curated"), v.literal("generated")),
     teaser: v.string(),
     publishedAt: v.optional(v.number()),
-    storyKeys: v.array(v.string()),
+    /** Snapshot taken at publication, so later gathering cannot change it. */
+    stories: v.array(story),
+    /** Empty once the audio has been pruned, and for rejected editions. */
     tracks: v.array(track),
     problems: v.optional(v.array(v.string())),
   }).index("by_city_and_status", ["citySlug", "status"]),
@@ -208,46 +285,31 @@ export default defineSchema({
     durationMs: v.number(),
     words: v.array(word),
     provider: v.string(),
-  }).index("by_hash", ["hash"]),
+    lastUsedAt: v.number(),
+  })
+    .index("by_hash", ["hash"])
+    .index("by_lastUsedAt", ["lastUsedAt"]),
 
-  /** Cache of pages read through Firecrawl. */
+  /** Cache of pages and news searches read through Firecrawl. */
   pages: defineTable({
     url: v.string(),
     title: v.string(),
     markdown: v.string(),
     publishedAt: v.optional(v.string()),
     retrievedAt: v.number(),
-  }).index("by_url", ["url"]),
+  })
+    .index("by_url", ["url"])
+    .index("by_retrievedAt", ["retrievedAt"]),
 
   weather: defineTable({
     citySlug: v.string(),
-    temperatureC: v.number(),
-    code: v.number(),
-    highC: v.number(),
-    lowC: v.number(),
-    precipitationChance: v.number(),
-    retrievedAt: v.string(),
-    days: v.array(
-      v.object({
-        date: v.string(),
-        code: v.number(),
-        highC: v.number(),
-        lowC: v.number(),
-        precipitationChance: v.number(),
-      }),
-    ),
+    ...weatherFields,
   }).index("by_city", ["citySlug"]),
 
-  geocache: defineTable({
-    query: v.string(),
-    coordinates: lngLat,
-    source: v.string(),
-    retrievedAt: v.number(),
-  }).index("by_query", ["query"]),
-
+  /** One row per city, type and local date: the idempotency key of a run. */
   jobs: defineTable({
     citySlug: v.string(),
-    type: v.literal("edition"),
+    type: jobType,
     localDate: v.string(),
     status: v.union(
       v.literal("queued"),
@@ -261,7 +323,6 @@ export default defineSchema({
     startedAt: v.number(),
     finishedAt: v.optional(v.number()),
     editionId: v.optional(v.id("editions")),
-  })
-    .index("by_city_type_date", ["citySlug", "type", "localDate"])
-    .index("by_status", ["status"]),
+    workflowId: v.optional(v.string()),
+  }).index("by_city_type_date", ["citySlug", "type", "localDate"]),
 });

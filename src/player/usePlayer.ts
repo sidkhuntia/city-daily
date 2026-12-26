@@ -2,6 +2,9 @@ import { useSyncExternalStore } from "react";
 import { player } from "./player";
 import type { PlayerSnapshot } from "./types";
 
+const subscribe = (listener: () => void) => player.subscribe(listener);
+const getSnapshot = () => player.getSnapshot();
+
 export function usePlayer(): PlayerSnapshot {
-  return useSyncExternalStore(player.subscribe, player.getSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot);
 }

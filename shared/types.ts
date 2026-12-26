@@ -145,7 +145,8 @@ export interface PronunciationClip {
   key: string;
   /** The place name this recording demonstrates. */
   place: string;
-  accent: "Scottish" | "Southern English" | "Welsh" | string;
+  /** e.g. "Scottish", "Southern English" or "Welsh". */
+  accent: string;
   audioUrl: string;
   durationMs: number;
   transcript: string;

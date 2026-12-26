@@ -2,15 +2,15 @@
  * Contract between the audio engine (src/player) and the screens. The engine
  * exports `player: Player` and `usePlayer(): PlayerSnapshot`.
  */
-import type { Chapter, PronunciationClip, Track, TrackMode } from "../../shared/types";
+import type {
+  Chapter,
+  PronunciationClip,
+  Track,
+  TrackMode,
+} from "../../shared/types";
 
 export type PlayerStatus =
-  | "idle"
-  | "loading"
-  | "playing"
-  | "paused"
-  | "ended"
-  | "error";
+  "idle" | "loading" | "playing" | "paused" | "ended" | "error";
 
 export interface PlayerSnapshot {
   status: PlayerStatus;
@@ -35,6 +35,10 @@ export interface LoadRequest {
   editionId: string;
   track: Track;
   autoplay: boolean;
+  /** Lock-screen title. Defaults to "Discover <city>" or "<City> today". */
+  title?: string;
+  /** Lock-screen artwork URL, e.g. the city's hero photograph. */
+  artwork?: string;
 }
 
 export interface Player {
@@ -53,7 +57,10 @@ export interface Player {
   goToChapter(chapter: Chapter): void;
   replaySentence(): void;
   /** Pauses the briefing, plays the recording, leaves the position alone. */
-  playClip(clip: PronunciationClip, range?: { startMs: number; endMs: number }): void;
+  playClip(
+    clip: PronunciationClip,
+    range?: { startMs: number; endMs: number },
+  ): void;
   stopClip(): void;
   /** Stop everything and return to idle. */
   stop(): void;

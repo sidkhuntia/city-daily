@@ -9,6 +9,8 @@ const app = defineApp({
     ASSEMBLYAI_API_KEY: v.optional(v.string()),
     GROQ_API_KEY: v.optional(v.string()),
     GOOGLE_GENERATIVE_AI_API_KEY: v.optional(v.string()),
+    /** Overrides the default model id of whichever LLM provider is active. */
+    EDITORIAL_MODEL: v.optional(v.string()),
     SENTRY_DSN: v.optional(v.string()),
   },
 });

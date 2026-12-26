@@ -1,0 +1,105 @@
+{
+  "Edinburgh Waverley station": [
+    {
+      "name": "Edinburgh Waverley, South Ramp, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 1QB, United Kingdom",
+      "lon": -3.1904199,
+      "lat": 55.9519018,
+      "type": "railway/station",
+      "url": "https://www.openstreetmap.org/node/7149998196"
+    },
+    {
+      "name": "Costa, Waverley Station Comcourse, Old Town, City of Edinburgh, Alba / Scotland, EH1 1BB, United Kingdom",
+      "lon": -3.1896204,
+      "lat": 55.9521331,
+      "type": "amenity/cafe",
+      "url": "https://www.openstreetmap.org/node/3271025731"
+    },
+    {
+      "name": "RBS, Waverley Station Concourse, Old Town, City of Edinburgh, Alba / Scotland, EH1 1BB, United Kingdom",
+      "lon": -3.1894443,
+      "lat": 55.9519486,
+      "type": "amenity/atm",
+      "url": "https://www.openstreetmap.org/node/13608984642"
+    }
+  ],
+  "The Meadows, Edinburgh": [
+    {
+      "name": "The Meadows, Tollcross, City of Edinburgh, Alba / Scotland, EH9 1JZ, United Kingdom",
+      "lon": -3.1942933,
+      "lat": 55.9423415,
+      "type": "leisure/park",
+      "url": "https://www.openstreetmap.org/way/233760765"
+    }
+  ],
+  "Old Town, Edinburgh": [
+    {
+      "name": "Edinburgh Waverley, South Ramp, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 1QB, United Kingdom",
+      "lon": -3.1904199,
+      "lat": 55.9519018,
+      "type": "railway/station",
+      "url": "https://www.openstreetmap.org/node/7149998196"
+    },
+    {
+      "name": "Old Town, City of Edinburgh, Alba / Scotland, United Kingdom",
+      "lon": -3.1914536,
+      "lat": 55.9495699,
+      "type": "boundary/administrative",
+      "url": "https://www.openstreetmap.org/relation/8341994"
+    }
+  ],
+  "Stockbridge, Edinburgh": [
+    {
+      "name": "Stockbridge, City of Edinburgh, Alba / Scotland, United Kingdom",
+      "lon": -3.2093404,
+      "lat": 55.9579716,
+      "type": "place/suburb",
+      "url": "https://www.openstreetmap.org/relation/17709981"
+    }
+  ],
+  "Leith, Edinburgh": [
+    {
+      "name": "Leith, City of Edinburgh, Alba / Scotland, United Kingdom",
+      "lon": -3.1709492,
+      "lat": 55.9725499,
+      "type": "place/suburb",
+      "url": "https://www.openstreetmap.org/relation/17436713"
+    }
+  ],
+  "Makars Mash Bar, Edinburgh": [
+    {
+      "name": "Makars Gourmet Mash Bar Company, 12, Bank Street, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 2LN, United Kingdom",
+      "lon": -3.1931042,
+      "lat": 55.9499235,
+      "type": "amenity/fast_food",
+      "url": "https://www.openstreetmap.org/node/658120552"
+    },
+    {
+      "name": "The Makar's Rest, 9, North Bank Street, The Mound, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 2LP, United Kingdom",
+      "lon": -3.1936981,
+      "lat": 55.9498849,
+      "type": "amenity/bar",
+      "url": "https://www.openstreetmap.org/node/2112358147"
+    }
+  ],
+  "The Ship on the Shore, Leith": [
+    {
+      "name": "The Ship On The Shore, 24-26, Shore, The Shore, North Leith, Leith Harbour & Newhaven, City of Edinburgh, Alba / Scotland, EH6 6QN, United Kingdom",
+      "lon": -3.1692569,
+      "lat": 55.9766362,
+      "type": "amenity/restaurant",
+      "url": "https://www.openstreetmap.org/node/574809462"
+    }
+  ],
+  "IJ Mellis, Stockbridge, Edinburgh": [],
+  "Edinburgh Airport": [
+    {
+      "name": "Edinburgh Airport, Cammo Road, Cammo, City of Edinburgh, Alba / Scotland, EH12 0AR, United Kingdom",
+      "lon": -3.3593859,
+      "lat": 55.950257,
+      "type": "aeroway/aerodrome",
+      "url": "https://www.openstreetmap.org/way/403150963"
+    }
+  ],
+  "6 Bakers Place, Edinburgh": [],
+  "Mellis cheese Bakers Place Edinburgh": []
+}
