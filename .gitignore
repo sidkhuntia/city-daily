@@ -38,3 +38,7 @@ dist-ssr
 .agents/
 skills-lock.json
 .wrangler/
+
+# local development harnesses and placeholder audio
+/dev/
+/public/dev/
