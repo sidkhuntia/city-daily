@@ -101,5 +101,262 @@
     }
   ],
   "6 Bakers Place, Edinburgh": [],
-  "Mellis cheese Bakers Place Edinburgh": []
+  "Mellis cheese Bakers Place Edinburgh": [],
+  "Victoria Street, Old Town, Edinburgh": [
+    {
+      "name": "Victoria Street, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 2HE, United Kingdom",
+      "lon": -3.1937686,
+      "lat": 55.9486505,
+      "type": "highway/pedestrian",
+      "url": "https://www.openstreetmap.org/way/416314343"
+    },
+    {
+      "name": "Victoria Street, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 2EX, United Kingdom",
+      "lon": -3.1927917,
+      "lat": 55.9486788,
+      "type": "highway/pedestrian",
+      "url": "https://www.openstreetmap.org/way/231668414"
+    },
+    {
+      "name": "Victoria Street, George IV Bridge, Abbeyhill, Old Town, City of Edinburgh, Alba / Scotland, EH1 1AD, United Kingdom",
+      "lon": -3.192202,
+      "lat": 55.948379,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/502533484"
+    }
+  ],
+  "Circus Lane, Edinburgh": [
+    {
+      "name": "Circus Lane, Silvermills, Stockbridge/Inverleith, City of Edinburgh, Alba / Scotland, EH3 6SU, United Kingdom",
+      "lon": -3.2050046,
+      "lat": 55.9581034,
+      "type": "highway/residential",
+      "url": "https://www.openstreetmap.org/way/7841743"
+    },
+    {
+      "name": "Circus Lane, North West Circus Place, Silvermills, Stockbridge/Inverleith, City of Edinburgh, Alba / Scotland, EH3 6HD, United Kingdom",
+      "lon": -3.2058027,
+      "lat": 55.9571799,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/502530928"
+    }
+  ],
+  "Princes Street, New Town, Edinburgh": [
+    {
+      "name": "Princes Street, New Town, New Town/Broughton, City of Edinburgh, Alba / Scotland, EH2 3DW, United Kingdom",
+      "lon": -3.2026759,
+      "lat": 55.9510261,
+      "type": "highway/unclassified",
+      "url": "https://www.openstreetmap.org/way/4237343"
+    },
+    {
+      "name": "Princes Street, The Mound, New Town, New Town/Broughton, City of Edinburgh, Alba / Scotland, EH2 2DQ, United Kingdom",
+      "lon": -3.1950406,
+      "lat": 55.952326,
+      "type": "highway/unclassified",
+      "url": "https://www.openstreetmap.org/way/4237334"
+    },
+    {
+      "name": "Princes Street, New Town, New Town/Broughton, City of Edinburgh, Alba / Scotland, EH2 2ER, United Kingdom",
+      "lon": -3.1981019,
+      "lat": 55.9518092,
+      "type": "highway/unclassified",
+      "url": "https://www.openstreetmap.org/way/2956326"
+    }
+  ],
+  "Kempegowda International Airport, Bengaluru": [
+    {
+      "name": "Kempegowda International Airport, KIAL Entry Road, Bengaluru, Devanahalli taluku, Bengaluru North, Karnataka, 560300, India",
+      "lon": 77.7074856,
+      "lat": 13.1976048,
+      "type": "aeroway/aerodrome",
+      "url": "https://www.openstreetmap.org/way/252746837"
+    }
+  ],
+  "Indiranagar, Bengaluru": [
+    {
+      "name": "Indiranagar, Jogpalya, Bengaluru Central City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560008, India",
+      "lon": 77.6404672,
+      "lat": 12.9732913,
+      "type": "place/suburb",
+      "url": "https://www.openstreetmap.org/node/448991617"
+    },
+    {
+      "name": "Indiranagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560038, India",
+      "lon": 77.6443636,
+      "lat": 12.9810684,
+      "type": "boundary/administrative",
+      "url": "https://www.openstreetmap.org/relation/19883335"
+    },
+    {
+      "name": "Indiranagar, Chinmaya Mission Hospital Road, Indiranagar 1st Stage, Hoysala Nagara Central, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560038, India",
+      "lon": 77.6386612,
+      "lat": 12.9783325,
+      "type": "railway/station",
+      "url": "https://www.openstreetmap.org/node/6400857551"
+    }
+  ],
+  "Jayanagar, Bengaluru": [
+    {
+      "name": "Jayanagar, Tilak Nagara, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560041, India",
+      "lon": 77.5824229,
+      "lat": 12.9292731,
+      "type": "place/suburb",
+      "url": "https://www.openstreetmap.org/node/429853334"
+    },
+    {
+      "name": "Jayanagar, Rashtriya Vidyalaya Road, Byrasandra, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560011, India",
+      "lon": 77.5801653,
+      "lat": 12.9295069,
+      "type": "railway/stop",
+      "url": "https://www.openstreetmap.org/node/1565099131"
+    },
+    {
+      "name": "Jayanagar, Rashtriya Vidyalaya Road, Byrasandra, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560011, India",
+      "lon": 77.5801439,
+      "lat": 12.9295069,
+      "type": "railway/station",
+      "url": "https://www.openstreetmap.org/node/6432710296"
+    }
+  ],
+  "Koramangala, Bengaluru": [
+    {
+      "name": "Koramangala, Sri Lakshmi Devi Ward, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560034, India",
+      "lon": 77.624081,
+      "lat": 12.9357366,
+      "type": "place/suburb",
+      "url": "https://www.openstreetmap.org/node/429918282"
+    },
+    {
+      "name": "Koramangala Police Station, 80 Feet Road, Koramangala 5th Block, Adugodi, A Adugodi, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560095, India",
+      "lon": 77.6207095,
+      "lat": 12.9410328,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/1464962566"
+    },
+    {
+      "name": "1st Block Koramangala, Sarjapura Road, Venkatpura, Jakkasandra, Bengaluru South City Corporation, Bengaluru, Bangalore South, Bengaluru Urban, Karnataka, 560034, India",
+      "lon": 77.6342492,
+      "lat": 12.9248167,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/303933282"
+    }
+  ],
+  "Brigade Road, Bengaluru": [
+    {
+      "name": "Brigade Road, Arab Lines, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.606571,
+      "lat": 12.9698993,
+      "type": "highway/secondary",
+      "url": "https://www.openstreetmap.org/way/23029284"
+    },
+    {
+      "name": "Brigade Road, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.6070474,
+      "lat": 12.9721304,
+      "type": "highway/secondary",
+      "url": "https://www.openstreetmap.org/way/1304119370"
+    }
+  ],
+  "MG Road, Bengaluru": [
+    {
+      "name": "Mahatma Gandhi Road, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6067902,
+      "lat": 12.9755264,
+      "type": "railway/station",
+      "url": "https://www.openstreetmap.org/node/6400857554"
+    },
+    {
+      "name": "Mahatma Gandhi Road, Craig Park Layout, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6125687,
+      "lat": 12.9740959,
+      "type": "highway/primary",
+      "url": "https://www.openstreetmap.org/way/1101271052"
+    },
+    {
+      "name": "Mahatma Gandhi Road, Craig Park Layout, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.6151327,
+      "lat": 12.9733825,
+      "type": "highway/primary",
+      "url": "https://www.openstreetmap.org/way/638541495"
+    }
+  ],
+  "Church Street, Bengaluru": [
+    {
+      "name": "Church Street, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6052558,
+      "lat": 12.9749116,
+      "type": "highway/unclassified",
+      "url": "https://www.openstreetmap.org/way/48166762"
+    },
+    {
+      "name": "Church Street, New Thippasandra, Bengaluru Central City Corporation, Bengaluru, Bangalore East, Bengaluru Urban, Karnataka, 560075, India",
+      "lon": 77.6517971,
+      "lat": 12.9734314,
+      "type": "highway/residential",
+      "url": "https://www.openstreetmap.org/way/1332851253"
+    },
+    {
+      "name": "Church Street, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6021118,
+      "lat": 12.9756865,
+      "type": "highway/unclassified",
+      "url": "https://www.openstreetmap.org/way/1049316087"
+    }
+  ],
+  "Vidhana Soudha, Bengaluru": [
+    {
+      "name": "Vidhana Soudha, Doctor B R Ambedkar Veedhi, High Grounds, Sampangirama Nagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.5906167,
+      "lat": 12.9797454,
+      "type": "office/government",
+      "url": "https://www.openstreetmap.org/relation/5284317"
+    },
+    {
+      "name": "Vidhana Soudha, Doctor B R Ambedkar Veedhi, High Grounds, Sampangirama Nagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.5900021,
+      "lat": 12.9772093,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/663551443"
+    }
+  ],
+  "Anil Kumble Circle, Bengaluru": [
+    {
+      "name": "Anil Kumble Circle, Mahatma Gandhi Road, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6018241,
+      "lat": 12.9765243,
+      "type": "junction/yes",
+      "url": "https://www.openstreetmap.org/way/1217769130"
+    },
+    {
+      "name": "Anil Kumble Circle, Central Street, Shanthala Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560001, India",
+      "lon": 77.6019588,
+      "lat": 12.9777227,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/2397087882"
+    }
+  ],
+  "Mayo Hall, Bengaluru": [
+    {
+      "name": "Mayo Hall, Residency Road, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.6107107,
+      "lat": 12.9740982,
+      "type": "office/government",
+      "url": "https://www.openstreetmap.org/way/208693355"
+    },
+    {
+      "name": "Mayo Hall, Commissariat Road, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.6106614,
+      "lat": 12.9735242,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/13734962762"
+    },
+    {
+      "name": "Mayo Hall, Commissariat Road, Craig Park Layout, Ashok Nagar, Ashokanagar, Bengaluru Central City Corporation, Bengaluru, Bangalore North, Bengaluru Urban, Karnataka, 560025, India",
+      "lon": 77.6112422,
+      "lat": 12.973855,
+      "type": "highway/bus_stop",
+      "url": "https://www.openstreetmap.org/node/5727066678"
+    }
+  ]
 }

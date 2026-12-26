@@ -10,6 +10,7 @@
 
 import type * as audio_assemble from "../audio/assemble.js";
 import type * as audio_clips from "../audio/clips.js";
+import type * as audio_excerpt from "../audio/excerpt.js";
 import type * as audio_hash from "../audio/hash.js";
 import type * as audio_loudness from "../audio/loudness.js";
 import type * as audio_mp3 from "../audio/mp3.js";
@@ -62,6 +63,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   "audio/assemble": typeof audio_assemble;
   "audio/clips": typeof audio_clips;
+  "audio/excerpt": typeof audio_excerpt;
   "audio/hash": typeof audio_hash;
   "audio/loudness": typeof audio_loudness;
   "audio/mp3": typeof audio_mp3;

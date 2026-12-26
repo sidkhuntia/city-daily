@@ -25,7 +25,7 @@ function CityTile({
   const bundle = useCityData(city.slug);
   const discover =
     edition.tracks.find((t) => t.mode === "discover") ?? edition.tracks[0];
-  const stale = edition.localDate !== dateIn(city.timezone, now);
+  const stale = edition.localDate < dateIn(city.timezone, now);
   const sky = weather ? describeWeather(weather.code) : null;
 
   useEffect(() => {

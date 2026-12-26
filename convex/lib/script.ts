@@ -69,7 +69,7 @@ export function resolveScript(
       sources.push({
         title: `Recording of ${clip.place}`,
         url: clip.sourceUrl,
-        publisher: clip.attribution,
+        publisher: "OpenSLR",
       });
     }
     if (card) sources.push(card.source);

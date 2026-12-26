@@ -14,12 +14,7 @@ export const CHAPTERS: readonly { id: Chapter; label: string }[] = [
 ];
 
 export type PinKind =
-  | "station"
-  | "neighbourhood"
-  | "food"
-  | "event"
-  | "news"
-  | "landmark";
+  "station" | "neighbourhood" | "food" | "event" | "news" | "landmark";
 
 export type LngLat = [number, number];
 

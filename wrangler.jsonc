@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "city-daily",
+  "compatibility_date": "2026-12-01",
+  // Static assets only: the backend is Convex.
+  "assets": {
+    "directory": "./dist",
+    // Deep links such as /edinburgh serve the app.
+    "not_found_handling": "single-page-application",
+  },
+  "routes": [{ "pattern": "citydaily.sidkhuntia.in", "custom_domain": true }],
+  "workers_dev": true,
+}

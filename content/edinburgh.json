@@ -1,0 +1,1564 @@
+{
+  "city": {
+    "slug": "edinburgh",
+    "name": "Edinburgh",
+    "country": "Scotland",
+    "timezone": "Europe/London",
+    "center": [
+      -3.1953,
+      55.9525
+    ],
+    "zoom": 12.6,
+    "heroMediaKey": "ed-hero",
+    "order": 1
+  },
+  "voiceId": "aai-nancy",
+  "newsQueries": [
+    "Edinburgh Trams service change",
+    "Edinburgh road closures this week",
+    "Edinburgh Hogmanay",
+    "Edinburgh Waverley disruption",
+    "Met Office weather warning Edinburgh",
+    "Edinburgh festival OR event this week"
+  ],
+  "trustedSources": [
+    {
+      "url": "https://edinburghtrams.com/news",
+      "publisher": "Edinburgh Trams"
+    },
+    {
+      "url": "https://edwinterfest.com/hogmanay/news",
+      "publisher": "Edinburgh's Hogmanay"
+    },
+    {
+      "url": "https://www.edinburgh.gov.uk/downloads/download/16145/roadworks-and-events-list",
+      "publisher": "City of Edinburgh Council"
+    },
+    {
+      "url": "https://www.lothianbuses.com/news/",
+      "publisher": "Lothian Buses"
+    },
+    {
+      "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings",
+      "publisher": "Met Office"
+    }
+  ],
+  "guidePages": [
+    "https://en.wikivoyage.org/wiki/Edinburgh",
+    "https://en.wikivoyage.org/wiki/Edinburgh/Old_Town",
+    "https://en.wikivoyage.org/wiki/Edinburgh/Stockbridge_and_Canonmills",
+    "https://en.wikivoyage.org/wiki/Edinburgh/Leith",
+    "https://en.wikivoyage.org/wiki/Scotland"
+  ],
+  "media": [
+    {
+      "key": "ed-hero",
+      "src": "/media/edinburgh/ed-hero.webp",
+      "srcSmall": "/media/edinburgh/ed-hero-800.webp",
+      "width": 1800,
+      "height": 1200,
+      "alt": "Edinburgh's skyline from Calton Hill: the Dugald Stewart Monument with the castle and the Balmoral clock tower behind, September 2026",
+      "author": "Tilman2007",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_of_Edinburgh_-_Dugald_Stewart_Monument_-_2026-09-18_12-47-50_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-waverley",
+      "src": "/media/edinburgh/ed-waverley.webp",
+      "srcSmall": "/media/edinburgh/ed-waverley-800.webp",
+      "width": 1800,
+      "height": 1200,
+      "alt": "The long glass roofs of Waverley station at blue hour, with the Scott Monument behind, October 2025",
+      "author": "Eric Kilby",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Train_Station_at_Blue_Hour.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-procession",
+      "src": "/media/edinburgh/ed-procession.webp",
+      "srcSmall": "/media/edinburgh/ed-procession-800.webp",
+      "width": 1800,
+      "height": 1264,
+      "alt": "Archive photo, December 2007: people carrying flaming torches on Calton Hill at night (this year's route ends below the castle instead)",
+      "author": "photojenni",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Procession_Calton_Hill.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-fireworks",
+      "src": "/media/edinburgh/ed-fireworks.webp",
+      "srcSmall": "/media/edinburgh/ed-fireworks-800.webp",
+      "width": 1800,
+      "height": 1408,
+      "alt": "Archive photo, New Year 2009: fireworks over Princes Street and the castle seen from Calton Hill",
+      "author": "Robbie Shade",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:EdinburghNYE.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-meadows",
+      "src": "/media/edinburgh/ed-meadows.webp",
+      "srcSmall": "/media/edinburgh/ed-meadows-800.webp",
+      "width": 1400,
+      "height": 1050,
+      "alt": "Low sun through tall trees on the grass of The Meadows, October 2021",
+      "author": "Jeanetteking33",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise,_The_Meadows,_Edinburgh.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-tram",
+      "src": "/media/edinburgh/ed-tram.webp",
+      "srcSmall": "/media/edinburgh/ed-tram-800.webp",
+      "width": 1800,
+      "height": 1195,
+      "alt": "A white Edinburgh tram on Princes Street, May 2017",
+      "author": "train_photos",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Tram_256_Princes_Street.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed",
+      "focal": "55% 60%"
+    },
+    {
+      "key": "ed-old-town",
+      "src": "/media/edinburgh/ed-old-town.webp",
+      "srcSmall": "/media/edinburgh/ed-old-town-800.webp",
+      "width": 1400,
+      "height": 931,
+      "alt": "The curve of brightly painted shopfronts on Victoria Street in the Old Town",
+      "author": "Ralf Steinberger",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Victoria_Street_in_Edinburgh,_Scotland,_United_Kingdom_-_50436347402.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-stockbridge",
+      "src": "/media/edinburgh/ed-stockbridge.webp",
+      "srcSmall": "/media/edinburgh/ed-stockbridge-800.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "Stone mews houses and climbing plants on Circus Lane in Stockbridge, with St Stephen's tower",
+      "author": "Jorge Franganillo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edinburgh_Circus_Lane_(50632175868).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-leith",
+      "src": "/media/edinburgh/ed-leith.webp",
+      "srcSmall": "/media/edinburgh/ed-leith-800.webp",
+      "width": 1600,
+      "height": 960,
+      "alt": "Old buildings facing the water on The Shore in Leith",
+      "author": "Jorge Franganillo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leith_(49374086962).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-haggis",
+      "src": "/media/edinburgh/ed-haggis.webp",
+      "srcSmall": "/media/edinburgh/ed-haggis-800.webp",
+      "width": 1800,
+      "height": 1200,
+      "alt": "A round of haggis on neeps and tatties with sauce",
+      "author": "Metukkalihis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haggis_neeps_tatties.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-cullen-skink",
+      "src": "/media/edinburgh/ed-cullen-skink.webp",
+      "srcSmall": "/media/edinburgh/ed-cullen-skink-800.webp",
+      "width": 1800,
+      "height": 1200,
+      "alt": "A bowl of Cullen skink with chives and a seeded roll",
+      "author": "Metukkalihis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cullen_Skink.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "ed-cheese",
+      "src": "/media/edinburgh/ed-cheese.webp",
+      "srcSmall": "/media/edinburgh/ed-cheese-800.webp",
+      "width": 1400,
+      "height": 933,
+      "alt": "A cheeseboard with blue, hard and soft cheeses, crackers and chutney (illustrative, photographed in England)",
+      "author": "Acabashi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheeseboard_platter_at_Black_Horse_Inn,_Nuthurst,_West_Sussex,_England.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    }
+  ],
+  "pins": [
+    {
+      "key": "waverley",
+      "name": "Waverley station",
+      "kind": "station",
+      "coordinates": [
+        -3.19042,
+        55.951902
+      ],
+      "description": "Edinburgh's main railway station, at the east end of Princes Street.",
+      "mediaKey": "ed-waverley",
+      "source": {
+        "title": "Edinburgh travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/7149998196"
+    },
+    {
+      "key": "meadows",
+      "name": "The Meadows",
+      "kind": "landmark",
+      "coordinates": [
+        -3.194293,
+        55.942342
+      ],
+      "description": "A wide park just south of the Old Town.",
+      "mediaKey": "ed-meadows",
+      "source": {
+        "title": "Torchlight Procession, 29 December",
+        "url": "https://edwinterfest.com/hogmanay/whats-on/torchlight-procession",
+        "publisher": "Edinburgh's Hogmanay",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/233760765"
+    },
+    {
+      "key": "west-end",
+      "name": "West End tram stop",
+      "kind": "station",
+      "coordinates": [
+        -3.211204,
+        55.948869
+      ],
+      "description": "Tram stop at the western end of Princes Street.",
+      "mediaKey": "ed-tram",
+      "source": {
+        "title": "Plan your travel this Hogmanay",
+        "url": "https://edinburghtrams.com/news/plan-your-travel-hogmanay-edinburgh-trams-and-lothian-buses",
+        "publisher": "Edinburgh Trams",
+        "publishedAt": "2026-12-18",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/2892442824"
+    },
+    {
+      "key": "st-andrew-square",
+      "name": "St Andrew Square tram stop",
+      "kind": "station",
+      "coordinates": [
+        -3.192458,
+        55.954705
+      ],
+      "description": "The closest tram stop to Waverley station.",
+      "mediaKey": "ed-tram",
+      "source": {
+        "title": "St Andrew Square tram stop",
+        "url": "https://edinburghtrams.com/stop/st-andrew-square",
+        "publisher": "Edinburgh Trams",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/2319609566"
+    },
+    {
+      "key": "airport",
+      "name": "Edinburgh Airport tram stop",
+      "kind": "station",
+      "coordinates": [
+        -3.360492,
+        55.947629
+      ],
+      "description": "Western end of the tram line.",
+      "mediaKey": "ed-tram",
+      "source": {
+        "title": "Edinburgh travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/668785129"
+    },
+    {
+      "key": "princes-street",
+      "name": "Princes Street",
+      "kind": "landmark",
+      "coordinates": [
+        -3.198102,
+        55.951809
+      ],
+      "description": "The city centre's main street, with tram lines and views of the castle.",
+      "mediaKey": "ed-fireworks",
+      "source": {
+        "title": "Street Party, 31 December",
+        "url": "https://edwinterfest.com/hogmanay/whats-on/street-party",
+        "publisher": "Edinburgh's Hogmanay",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/2956326"
+    },
+    {
+      "key": "old-town",
+      "name": "Old Town",
+      "kind": "neighbourhood",
+      "coordinates": [
+        -3.193769,
+        55.948651
+      ],
+      "description": "The medieval centre: castle, Royal Mile and steep closes.",
+      "mediaKey": "ed-old-town",
+      "source": {
+        "title": "Edinburgh/Old Town travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Old_Town",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/416314343"
+    },
+    {
+      "key": "stockbridge",
+      "name": "Stockbridge",
+      "kind": "neighbourhood",
+      "coordinates": [
+        -3.205005,
+        55.958103
+      ],
+      "description": "North of the New Town: independent shops and the Water of Leith.",
+      "mediaKey": "ed-stockbridge",
+      "source": {
+        "title": "Stockbridge and Canonmills travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Stockbridge_and_Canonmills",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/7841743"
+    },
+    {
+      "key": "leith",
+      "name": "Leith",
+      "kind": "neighbourhood",
+      "coordinates": [
+        -3.170949,
+        55.97255
+      ],
+      "description": "The old port, on the tram line northeast of the centre.",
+      "mediaKey": "ed-leith",
+      "source": {
+        "title": "Leith travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Leith",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/relation/17436713"
+    },
+    {
+      "key": "makars",
+      "name": "Makars Mash Bar",
+      "kind": "food",
+      "coordinates": [
+        -3.193104,
+        55.949924
+      ],
+      "description": "Haggis and mash at 12 Bank Street, on The Mound.",
+      "mediaKey": "ed-haggis",
+      "source": {
+        "title": "Makars walk-ins and bookings",
+        "url": "https://makarsmash.com/edinburgh/",
+        "publisher": "Makars Mash Bar",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/658120552"
+    },
+    {
+      "key": "ship-on-the-shore",
+      "name": "The Ship on the Shore",
+      "kind": "food",
+      "coordinates": [
+        -3.169257,
+        55.976636
+      ],
+      "description": "Seafood restaurant on The Shore in Leith with Cullen skink on the menu.",
+      "mediaKey": "ed-cullen-skink",
+      "source": {
+        "title": "Starters menu",
+        "url": "https://theshipontheshore.co.uk/menus/starters/",
+        "publisher": "The Ship on the Shore",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/574809462"
+    },
+    {
+      "key": "mellis",
+      "name": "I.J. Mellis, Stockbridge",
+      "kind": "food",
+      "coordinates": [
+        -3.207649,
+        55.957592
+      ],
+      "description": "Cheesemonger at 6 Baker's Place.",
+      "mediaKey": "ed-cheese",
+      "source": {
+        "title": "Our shops",
+        "url": "https://mellischeese.net/stores",
+        "publisher": "I.J. Mellis",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/1106076823"
+    }
+  ],
+  "cards": [
+    {
+      "key": "c-tap",
+      "chapter": "getting-around",
+      "title": "Tap on and tap off",
+      "summary": "Forgetting to tap off costs the full airport fare.",
+      "narration": "On the tram, tap the same card before you board and after you get off.",
+      "pinKey": "airport",
+      "mediaKey": "ed-tram",
+      "source": {
+        "title": "Tap On, Tap Off",
+        "url": "https://edinburghtrams.com/tap-tap",
+        "publisher": "Edinburgh Trams",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 2
+    },
+    {
+      "key": "c-old-town",
+      "chapter": "stay",
+      "title": "Old Town",
+      "summary": "Sights on the doorstep, in exchange for hills and steps.",
+      "narration": "Stay in the Old Town for the castle, if you don't mind hills.",
+      "pinKey": "old-town",
+      "mediaKey": "ed-old-town",
+      "source": {
+        "title": "Edinburgh/Old Town travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Old_Town",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 5
+    },
+    {
+      "key": "c-stockbridge",
+      "chapter": "stay",
+      "title": "Stockbridge",
+      "summary": "Village-like shopping, reached by bus or on foot.",
+      "narration": "Stockbridge has independent shops and a river path, but no tram.",
+      "pinKey": "stockbridge",
+      "mediaKey": "ed-stockbridge",
+      "source": {
+        "title": "Stockbridge and Canonmills travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Stockbridge_and_Canonmills",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 6
+    },
+    {
+      "key": "c-leith",
+      "chapter": "stay",
+      "title": "Leith",
+      "summary": "Waterside and tram, but two miles from the main station.",
+      "narration": "Leith is the old port, with a waterfront and a tram.",
+      "pinKey": "leith",
+      "mediaKey": "ed-leith",
+      "source": {
+        "title": "Leith travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Leith",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 7
+    },
+    {
+      "key": "c-haggis",
+      "chapter": "eat",
+      "title": "Haggis",
+      "summary": "Scotland's best-known dish, a short walk from Waverley.",
+      "narration": "For haggis, try Makars, on The Mound.",
+      "pinKey": "makars",
+      "mediaKey": "ed-haggis",
+      "source": {
+        "title": "Makars walk-ins and bookings",
+        "url": "https://makarsmash.com/edinburgh/",
+        "publisher": "Makars Mash Bar",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 8
+    },
+    {
+      "key": "c-cullen-skink",
+      "chapter": "eat",
+      "title": "Cullen skink",
+      "summary": "A Scottish smoked haddock soup, served by the water.",
+      "narration": "In Leith, the Ship on the Shore does Cullen skink, a smoked haddock soup.",
+      "pinKey": "ship-on-the-shore",
+      "mediaKey": "ed-cullen-skink",
+      "source": {
+        "title": "Starters menu",
+        "url": "https://theshipontheshore.co.uk/menus/starters/",
+        "publisher": "The Ship on the Shore",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 9
+    },
+    {
+      "key": "c-cheese",
+      "chapter": "eat",
+      "title": "Scottish cheese",
+      "summary": "Farmhouse cheese from a specialist cheesemonger.",
+      "narration": "And for Scottish cheese, Mellis in Stockbridge.",
+      "pinKey": "mellis",
+      "mediaKey": "ed-cheese",
+      "source": {
+        "title": "Stockbridge and Canonmills travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh/Stockbridge_and_Canonmills",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 10
+    },
+    {
+      "key": "c-rent",
+      "chapter": "living",
+      "title": "Rent",
+      "summary": "Average private rent, Lothian rental area (includes Edinburgh), November 2026: £1,038 for one bedroom, £1,408 across all sizes.",
+      "narration": "Staying longer? One-bedroom rents across Lothian averaged just over a thousand pounds in November.",
+      "source": {
+        "title": "Housing prices in Edinburgh",
+        "url": "https://www.ons.gov.uk/visualisations/housingpriceslocal/S12000036/",
+        "publisher": "Office for National Statistics",
+        "publishedAt": "2026-12-16",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 11
+    },
+    {
+      "key": "c-arrival",
+      "chapter": "today",
+      "title": "Arriving at Waverley",
+      "summary": "Edinburgh's main railway station, at the east end of Princes Street.",
+      "narration": "First, Waverley, the main station. Here's a Scottish voice saying its name.",
+      "pinKey": "waverley",
+      "mediaKey": "ed-waverley",
+      "source": {
+        "title": "Edinburgh travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Edinburgh",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "order": 0
+    },
+    {
+      "key": "c-tram-usual",
+      "chapter": "getting-around",
+      "title": "The airport tram",
+      "summary": "St Andrew Square is the closest tram stop to Waverley station.",
+      "narration": "The airport tram usually stops a short walk away, at Saint Andrew Square.",
+      "pinKey": "st-andrew-square",
+      "mediaKey": "ed-tram",
+      "source": {
+        "title": "St Andrew Square tram stop",
+        "url": "https://edinburghtrams.com/stop/st-andrew-square",
+        "publisher": "Edinburgh Trams",
+        "retrievedAt": "2026-12-27"
+      },
+      "order": 1
+    }
+  ],
+  "routes": [
+    {
+      "key": "torchlight",
+      "name": "Torchlight procession route, 29 December (traced from the official map)",
+      "kind": "procession",
+      "coordinates": [
+        [
+          -3.191581,
+          55.940349
+        ],
+        [
+          -3.19121,
+          55.945243
+        ],
+        [
+          -3.191116,
+          55.945281
+        ],
+        [
+          -3.191253,
+          55.945402
+        ],
+        [
+          -3.190978,
+          55.94632
+        ],
+        [
+          -3.190867,
+          55.946433
+        ],
+        [
+          -3.191088,
+          55.946788
+        ],
+        [
+          -3.192678,
+          55.949427
+        ],
+        [
+          -3.194208,
+          55.949148
+        ],
+        [
+          -3.19443,
+          55.949052
+        ],
+        [
+          -3.194484,
+          55.948792
+        ],
+        [
+          -3.194969,
+          55.948607
+        ],
+        [
+          -3.196258,
+          55.948278
+        ],
+        [
+          -3.197204,
+          55.948186
+        ],
+        [
+          -3.197833,
+          55.94806
+        ],
+        [
+          -3.198994,
+          55.94766
+        ],
+        [
+          -3.200017,
+          55.94756
+        ],
+        [
+          -3.20131,
+          55.947602
+        ],
+        [
+          -3.201538,
+          55.94754
+        ],
+        [
+          -3.202044,
+          55.947137
+        ],
+        [
+          -3.203211,
+          55.947517
+        ],
+        [
+          -3.204114,
+          55.947915
+        ]
+      ],
+      "source": {
+        "title": "Torchlight Procession route map 2026 (traced on OpenStreetMap geometry, ODbL)",
+        "url": "https://edwinterfest.com/img/hogmanay/torchlight-procession-route-map.webp",
+        "publisher": "Edinburgh's Hogmanay",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      }
+    },
+    {
+      "key": "tram-airport-west-end",
+      "name": "Trams still running: Airport to West End",
+      "kind": "tram",
+      "coordinates": [
+        [
+          -3.360382,
+          55.947653
+        ],
+        [
+          -3.35676,
+          55.943048
+        ],
+        [
+          -3.356356,
+          55.942359
+        ],
+        [
+          -3.355569,
+          55.940272
+        ],
+        [
+          -3.355311,
+          55.940058
+        ],
+        [
+          -3.354939,
+          55.939962
+        ],
+        [
+          -3.354558,
+          55.939968
+        ],
+        [
+          -3.352227,
+          55.940452
+        ],
+        [
+          -3.351065,
+          55.940534
+        ],
+        [
+          -3.334863,
+          55.940474
+        ],
+        [
+          -3.334392,
+          55.940311
+        ],
+        [
+          -3.333874,
+          55.939554
+        ],
+        [
+          -3.333816,
+          55.939239
+        ],
+        [
+          -3.333949,
+          55.938672
+        ],
+        [
+          -3.333843,
+          55.938333
+        ],
+        [
+          -3.333412,
+          55.937913
+        ],
+        [
+          -3.333025,
+          55.937855
+        ],
+        [
+          -3.329844,
+          55.938662
+        ],
+        [
+          -3.324756,
+          55.939634
+        ],
+        [
+          -3.32296,
+          55.940294
+        ],
+        [
+          -3.320981,
+          55.940554
+        ],
+        [
+          -3.320592,
+          55.940508
+        ],
+        [
+          -3.320302,
+          55.940334
+        ],
+        [
+          -3.319746,
+          55.939584
+        ],
+        [
+          -3.319674,
+          55.939064
+        ],
+        [
+          -3.319465,
+          55.938715
+        ],
+        [
+          -3.317353,
+          55.937495
+        ],
+        [
+          -3.316939,
+          55.937033
+        ],
+        [
+          -3.316289,
+          55.93441
+        ],
+        [
+          -3.315977,
+          55.933703
+        ],
+        [
+          -3.312203,
+          55.927755
+        ],
+        [
+          -3.311613,
+          55.927282
+        ],
+        [
+          -3.310948,
+          55.927071
+        ],
+        [
+          -3.310354,
+          55.926999
+        ],
+        [
+          -3.309455,
+          55.927051
+        ],
+        [
+          -3.296877,
+          55.928474
+        ],
+        [
+          -3.288217,
+          55.929612
+        ],
+        [
+          -3.285883,
+          55.930063
+        ],
+        [
+          -3.278282,
+          55.931832
+        ],
+        [
+          -3.276058,
+          55.932249
+        ],
+        [
+          -3.271582,
+          55.932924
+        ],
+        [
+          -3.2677,
+          55.933678
+        ],
+        [
+          -3.266955,
+          55.934022
+        ],
+        [
+          -3.26622,
+          55.935069
+        ],
+        [
+          -3.26549,
+          55.935472
+        ],
+        [
+          -3.262525,
+          55.935918
+        ],
+        [
+          -3.259707,
+          55.93645
+        ],
+        [
+          -3.239773,
+          55.940914
+        ],
+        [
+          -3.238779,
+          55.941249
+        ],
+        [
+          -3.237881,
+          55.941807
+        ],
+        [
+          -3.236983,
+          55.942212
+        ],
+        [
+          -3.235166,
+          55.942886
+        ],
+        [
+          -3.233092,
+          55.942949
+        ],
+        [
+          -3.230855,
+          55.943367
+        ],
+        [
+          -3.228827,
+          55.943439
+        ],
+        [
+          -3.225931,
+          55.943991
+        ],
+        [
+          -3.221969,
+          55.944865
+        ],
+        [
+          -3.221576,
+          55.945002
+        ],
+        [
+          -3.221218,
+          55.945419
+        ],
+        [
+          -3.220336,
+          55.945768
+        ],
+        [
+          -3.218452,
+          55.945809
+        ],
+        [
+          -3.217377,
+          55.946026
+        ],
+        [
+          -3.211204,
+          55.948869
+        ]
+      ],
+      "source": {
+        "title": "Plan your travel this Hogmanay (line geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://edinburghtrams.com/news/plan-your-travel-hogmanay-edinburgh-trams-and-lothian-buses",
+        "publisher": "Edinburgh Trams",
+        "publishedAt": "2026-12-18",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      }
+    },
+    {
+      "key": "tram-not-served",
+      "name": "No trams from 30 December evening: West End to Picardy Place",
+      "kind": "tram",
+      "coordinates": [
+        [
+          -3.211204,
+          55.948869
+        ],
+        [
+          -3.208163,
+          55.950137
+        ],
+        [
+          -3.207202,
+          55.950224
+        ],
+        [
+          -3.205197,
+          55.950553
+        ],
+        [
+          -3.191763,
+          55.952881
+        ],
+        [
+          -3.191548,
+          55.953001
+        ],
+        [
+          -3.19151,
+          55.95316
+        ],
+        [
+          -3.192053,
+          55.953923
+        ],
+        [
+          -3.192857,
+          55.955463
+        ],
+        [
+          -3.192917,
+          55.95565
+        ],
+        [
+          -3.192841,
+          55.955782
+        ],
+        [
+          -3.192544,
+          55.955905
+        ],
+        [
+          -3.188025,
+          55.956655
+        ],
+        [
+          -3.186417,
+          55.956868
+        ]
+      ],
+      "source": {
+        "title": "Plan your travel this Hogmanay (line geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://edinburghtrams.com/news/plan-your-travel-hogmanay-edinburgh-trams-and-lothian-buses",
+        "publisher": "Edinburgh Trams",
+        "publishedAt": "2026-12-18",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      }
+    },
+    {
+      "key": "tram-picardy-newhaven",
+      "name": "Trams still running: Picardy Place to Newhaven",
+      "kind": "tram",
+      "coordinates": [
+        [
+          -3.186417,
+          55.956868
+        ],
+        [
+          -3.185846,
+          55.957018
+        ],
+        [
+          -3.185241,
+          55.957469
+        ],
+        [
+          -3.18357,
+          55.959184
+        ],
+        [
+          -3.178748,
+          55.962918
+        ],
+        [
+          -3.176862,
+          55.964713
+        ],
+        [
+          -3.171898,
+          55.970431
+        ],
+        [
+          -3.169526,
+          55.971806
+        ],
+        [
+          -3.167905,
+          55.973639
+        ],
+        [
+          -3.165718,
+          55.976672
+        ],
+        [
+          -3.165229,
+          55.977541
+        ],
+        [
+          -3.165536,
+          55.977779
+        ],
+        [
+          -3.16816,
+          55.978789
+        ],
+        [
+          -3.170319,
+          55.979051
+        ],
+        [
+          -3.173047,
+          55.979672
+        ],
+        [
+          -3.174424,
+          55.9802
+        ],
+        [
+          -3.175933,
+          55.980977
+        ],
+        [
+          -3.176283,
+          55.98091
+        ],
+        [
+          -3.179174,
+          55.979407
+        ],
+        [
+          -3.179566,
+          55.979449
+        ],
+        [
+          -3.180368,
+          55.979901
+        ],
+        [
+          -3.180873,
+          55.979996
+        ],
+        [
+          -3.18677,
+          55.97981
+        ],
+        [
+          -3.188666,
+          55.979923
+        ]
+      ],
+      "source": {
+        "title": "Plan your travel this Hogmanay (line geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://edinburghtrams.com/news/plan-your-travel-hogmanay-edinburgh-trams-and-lothian-buses",
+        "publisher": "Edinburgh Trams",
+        "publishedAt": "2026-12-18",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      }
+    }
+  ],
+  "clips": [
+    {
+      "key": "waverley-scottish",
+      "place": "Edinburgh Waverley Station",
+      "accent": "Scottish",
+      "pinKey": "waverley",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://www.openslr.org/83/",
+      "attribution": "UK and Ireland English Dialect speech data set, Google (OpenSLR 83), recording scm_03397_00482685875, resampled to 24 kHz",
+      "file": "content/audio/edinburgh/scm_03397_00482685875.wav",
+      "datasetTranscript": "Take the Edinburgh Trams from Edinburgh Waverley Station"
+    },
+    {
+      "key": "waverley-southern-english",
+      "place": "Edinburgh Waverley Station",
+      "accent": "Southern English",
+      "pinKey": "waverley",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://www.openslr.org/83/",
+      "attribution": "UK and Ireland English Dialect speech data set, Google (OpenSLR 83), recording sof_02484_01363271807, resampled to 24 kHz",
+      "file": "content/audio/edinburgh/sof_02484_01363271807.wav",
+      "datasetTranscript": "Take Edinburgh Trams from Edinburgh Waverley Station"
+    },
+    {
+      "key": "waverley-welsh",
+      "place": "Edinburgh Waverley Station",
+      "accent": "Welsh",
+      "pinKey": "waverley",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://www.openslr.org/83/",
+      "attribution": "UK and Ireland English Dialect speech data set, Google (OpenSLR 83), recording wem_04310_01544731034, resampled to 24 kHz",
+      "file": "content/audio/edinburgh/wem_04310_01544731034.wav",
+      "datasetTranscript": "Take Edinburgh Trams from Edinburgh Waverley Station"
+    }
+  ],
+  "stories": [
+    {
+      "key": "s-torchlight",
+      "headline": "Torchlight procession opens Hogmanay on Tuesday 29 December",
+      "summary": "The procession gathers at The Meadows from 6.30pm, sets off at 7.30pm and walks through the Old Town to finish below the castle. City-centre streets on the route close for the evening.",
+      "source": {
+        "title": "Torchlight Procession, 29 December",
+        "url": "https://edwinterfest.com/hogmanay/whats-on/torchlight-procession",
+        "publisher": "Edinburgh's Hogmanay",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "eventStart": "2026-12-29",
+      "eventEnd": "2026-12-29",
+      "pinKey": "meadows",
+      "affectsPinKey": "old-town",
+      "impact": "Expect closed streets around The Meadows and the Old Town on Tuesday evening.",
+      "sourceExcerpt": "29 Dec 2026 - 18:30 ... created by 15,000 torch bearers and friends from around the world."
+    },
+    {
+      "key": "s-tram-split",
+      "headline": "No trams on Princes Street or St Andrew Square from Wednesday evening",
+      "summary": "After 6pm on Wednesday 30 December the line splits for the street party closures: Airport to West End, and Picardy Place to Newhaven. Princes Street is due to reopen on the morning of New Year's Day.",
+      "source": {
+        "title": "Plan your travel this Hogmanay",
+        "url": "https://edinburghtrams.com/news/plan-your-travel-hogmanay-edinburgh-trams-and-lothian-buses",
+        "publisher": "Edinburgh Trams",
+        "publishedAt": "2026-12-18",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "eventStart": "2026-12-30",
+      "eventEnd": "2027-01-01",
+      "pinKey": "west-end",
+      "affectsPinKey": "st-andrew-square",
+      "impact": "From Wednesday evening, airport trams end at the West End, not near Waverley.",
+      "sourceExcerpt": "After 6pm on Wednesday 30 December, trams will stop serving Princes Street and St Andrew Square due to street party road closures."
+    },
+    {
+      "key": "s-street-party",
+      "headline": "Hogmanay Street Party on Princes Street is ticketed",
+      "summary": "The New Year's Eve party in the city centre starts at 8pm on 31 December. Entry is by ticket, from £33, for ages 12 and over.",
+      "source": {
+        "title": "Street Party, 31 December",
+        "url": "https://edwinterfest.com/hogmanay/whats-on/street-party",
+        "publisher": "Edinburgh's Hogmanay",
+        "retrievedAt": "2026-12-26T20:20:00Z"
+      },
+      "eventStart": "2026-12-31",
+      "eventEnd": "2027-01-01",
+      "pinKey": "princes-street",
+      "impact": "Do not plan to stroll Princes Street on New Year's Eve without a ticket.",
+      "sourceExcerpt": "31 Dec 2026 - 20:00 ... 45,000 revellers from around the globe ... Prices from: £33"
+    }
+  ],
+  "editions": {
+    "localDate": "2026-12-27",
+    "teaser": "Torches through the Old Town on Tuesday, then airport trams stop short from Wednesday.",
+    "discover": [
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Welcome to Edinburgh. You picked quite a week.",
+        "mediaKey": "ed-hero",
+        "camera": {
+          "zoom": 12.8,
+          "pitch": 30,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "First, Waverley, the main station. Here's a Scottish voice saying its name.",
+        "cardKey": "c-arrival",
+        "pinKey": "waverley",
+        "mediaKey": "ed-waverley",
+        "camera": {
+          "zoom": 15.2,
+          "pitch": 45,
+          "bearing": -20
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "local",
+        "text": "Take the Edinburgh Trams from Edinburgh Waverley Station",
+        "pinKey": "waverley",
+        "mediaKey": "ed-waverley",
+        "clipKey": "waverley-scottish",
+        "camera": {
+          "zoom": 15.8,
+          "pitch": 50,
+          "bearing": -20
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "On Tuesday the twenty-ninth, thousands will carry torches from The Meadows, through the Old Town.",
+        "pinKey": "meadows",
+        "mediaKey": "ed-procession",
+        "routeKey": "torchlight",
+        "storyKey": "s-torchlight",
+        "camera": {
+          "zoom": 14.4,
+          "pitch": 45,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "The airport tram usually stops a short walk away, at Saint Andrew Square.",
+        "cardKey": "c-tram-usual",
+        "pinKey": "st-andrew-square",
+        "mediaKey": "ed-tram",
+        "camera": {
+          "zoom": 15.0,
+          "pitch": 35,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "But from Wednesday evening until New Year's morning, airport trams stop at the West End instead.",
+        "pinKey": "west-end",
+        "mediaKey": "ed-tram",
+        "routeKey": "tram-not-served",
+        "storyKey": "s-tram-split",
+        "camera": {
+          "zoom": 14.2,
+          "pitch": 35,
+          "bearing": -15
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "That's the far end of Princes Street, so leave extra time.",
+        "pinKey": "west-end",
+        "mediaKey": "ed-tram",
+        "routeKey": "tram-not-served",
+        "storyKey": "s-tram-split",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 35,
+          "bearing": -15
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "On the tram, tap the same card before you board and after you get off.",
+        "cardKey": "c-tap",
+        "pinKey": "airport",
+        "mediaKey": "ed-tram",
+        "routeKey": "tram-airport-west-end",
+        "camera": {
+          "zoom": 11.2,
+          "pitch": 0,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Stay in the Old Town for the castle, if you don't mind hills.",
+        "cardKey": "c-old-town",
+        "pinKey": "old-town",
+        "mediaKey": "ed-old-town",
+        "camera": {
+          "zoom": 15.4,
+          "pitch": 50,
+          "bearing": 20
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Stockbridge has independent shops and a river path, but no tram.",
+        "cardKey": "c-stockbridge",
+        "pinKey": "stockbridge",
+        "mediaKey": "ed-stockbridge",
+        "camera": {
+          "zoom": 15.2,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Leith is the old port, with a waterfront and a tram.",
+        "cardKey": "c-leith",
+        "pinKey": "leith",
+        "mediaKey": "ed-leith",
+        "camera": {
+          "zoom": 14.4,
+          "pitch": 45,
+          "bearing": 30
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "For haggis, try Makars, on The Mound.",
+        "cardKey": "c-haggis",
+        "pinKey": "makars",
+        "mediaKey": "ed-haggis",
+        "camera": {
+          "zoom": 16.2,
+          "pitch": 45,
+          "bearing": -20
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "In Leith, the Ship on the Shore does Cullen skink, a smoked haddock soup.",
+        "cardKey": "c-cullen-skink",
+        "pinKey": "ship-on-the-shore",
+        "mediaKey": "ed-cullen-skink",
+        "camera": {
+          "zoom": 16.2,
+          "pitch": 45,
+          "bearing": 20
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "And for Scottish cheese, Mellis in Stockbridge.",
+        "cardKey": "c-cheese",
+        "pinKey": "mellis",
+        "mediaKey": "ed-cheese",
+        "camera": {
+          "zoom": 16.2,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "living",
+        "speaker": "host",
+        "text": "Staying longer? One-bedroom rents across Lothian averaged just over a thousand pounds in November.",
+        "cardKey": "c-rent",
+        "mediaKey": "ed-hero",
+        "camera": {
+          "zoom": 11.6,
+          "pitch": 0,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Hogmanay's Princes Street party, on New Year's Eve, is ticket only.",
+        "pinKey": "princes-street",
+        "mediaKey": "ed-fireworks",
+        "storyKey": "s-street-party",
+        "camera": {
+          "zoom": 14.9,
+          "pitch": 45,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "And Tuesday looks wet, so bring a waterproof. That's Edinburgh.",
+        "pinKey": "meadows",
+        "mediaKey": "ed-meadows",
+        "camera": {
+          "zoom": 13.4,
+          "pitch": 30,
+          "bearing": 0
+        }
+      }
+    ],
+    "today": [
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Here's Edinburgh on Sunday the twenty-seventh of December. It's a wet one, with a high of ten degrees.",
+        "mediaKey": "ed-hero",
+        "camera": {
+          "zoom": 12.8,
+          "pitch": 30,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Trams run normally today, but that changes this week.",
+        "pinKey": "st-andrew-square",
+        "mediaKey": "ed-tram",
+        "camera": {
+          "zoom": 14.2,
+          "pitch": 35,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "On Tuesday the twenty-ninth, thousands will carry torches from The Meadows, through the Old Town.",
+        "pinKey": "meadows",
+        "mediaKey": "ed-procession",
+        "routeKey": "torchlight",
+        "storyKey": "s-torchlight",
+        "camera": {
+          "zoom": 14.4,
+          "pitch": 45,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "The airport tram usually stops a short walk away, at Saint Andrew Square.",
+        "cardKey": "c-tram-usual",
+        "pinKey": "st-andrew-square",
+        "mediaKey": "ed-tram",
+        "camera": {
+          "zoom": 15.0,
+          "pitch": 35,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "But from Wednesday evening until New Year's morning, airport trams stop at the West End instead.",
+        "pinKey": "west-end",
+        "mediaKey": "ed-tram",
+        "routeKey": "tram-not-served",
+        "storyKey": "s-tram-split",
+        "camera": {
+          "zoom": 14.2,
+          "pitch": 35,
+          "bearing": -15
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "That's the far end of Princes Street, so leave extra time.",
+        "pinKey": "west-end",
+        "mediaKey": "ed-tram",
+        "routeKey": "tram-not-served",
+        "storyKey": "s-tram-split",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 35,
+          "bearing": -15
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Hogmanay's Princes Street party, on New Year's Eve, is ticket only.",
+        "pinKey": "princes-street",
+        "mediaKey": "ed-fireworks",
+        "storyKey": "s-street-party",
+        "camera": {
+          "zoom": 14.9,
+          "pitch": 45,
+          "bearing": -10
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Tuesday looks wet too, so take a waterproof. That's today in Edinburgh.",
+        "pinKey": "meadows",
+        "mediaKey": "ed-meadows",
+        "camera": {
+          "zoom": 13.4,
+          "pitch": 30,
+          "bearing": 0
+        }
+      }
+    ]
+  }
+}

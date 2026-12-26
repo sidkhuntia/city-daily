@@ -341,7 +341,7 @@ function Briefing({
         </span>
       )}
       <span>
-        {bundle.edition.localDate === today
+        {bundle.edition.localDate >= today
           ? longDate(bundle.edition.localDate)
           : `Edition from ${longDate(bundle.edition.localDate)}`}
       </span>
@@ -441,6 +441,7 @@ function Briefing({
       status={status}
       disabled={!mine}
       captionsOn={captionsOn}
+      hasNext={spans.slice(1).some((s) => s.startMs > positionMs)}
       onToggle={toggle}
       onPrevious={() => {
         followAgain();
@@ -631,7 +632,10 @@ function Briefing({
                 <figcaption>
                   <div className="min-w-0">
                     <h2 className="now-title">{moment.title}</h2>
-                    <p className="now-why">{moment.why}</p>
+                    {/* A tapped place prints this in full below the photo. */}
+                    {!(selected && captionsOn) && (
+                      <p className="now-why">{moment.why}</p>
+                    )}
                   </div>
                   {clips[0] && (
                     <button

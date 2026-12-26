@@ -9,6 +9,7 @@ import type { Id } from "../_generated/dataModel";
 import { internalAction, type ActionCtx } from "../_generated/server";
 import { resolveScript, type ResolvedLine } from "../lib/script";
 import { editionScript, track, type TrackDoc } from "../schema";
+import { nameExcerpt } from "./excerpt";
 import { speechHash } from "./hash";
 import { encodeMp3 } from "./mp3";
 import { parseWav, pcmFromBytes } from "./pcm";
@@ -43,8 +44,8 @@ export const assemble = internalAction({
         if (!clip?.transcriptId) {
           throw new Error(`Recording ${line.clipKey} is not transcribed`);
         }
-        const pcm = parseWav(await fileBytes(ctx, clip.storageId));
-        return { chapter, speaker, pcm, words: clip.words };
+        const wav = parseWav(await fileBytes(ctx, clip.storageId));
+        return { chapter, speaker, ...nameExcerpt(wav, clip) };
       }
       const hash = await speechHash(catalog.city.voiceId, line.text);
       const [cached] = await ctx.runQuery(internal.audio.speechCache.lookup, {
@@ -60,7 +61,7 @@ export const assemble = internalAction({
       const { lines, problems } = resolveScript(script[mode], catalog);
       if (problems.length > 0) throw new Error(problems.join("; "));
 
-      const audio: LineAudio[] = [];
+      const audio: Array<LineAudio & { text?: string }> = [];
       for (const line of lines) audio.push(await audioOf(line));
       const { pcm, placed, durationMs } = buildTimeline(audio);
 
@@ -73,6 +74,8 @@ export const assemble = internalAction({
         durationMs,
         segments: lines.map((line, i) => ({
           ...line,
+          // A recording is captioned with only the part that is played.
+          text: audio[i].text ?? line.text,
           id: `${mode}-${i + 1}`,
           ...placed[i],
         })),

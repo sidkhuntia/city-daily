@@ -91,6 +91,9 @@ export function momentForSegment(
     media = mediaFor(bundle, track.segments[i].mediaKey);
   }
   const chapter = segment?.chapter ?? "today";
+  // A generated edition speaks the impact word for word; don't print it twice.
+  const impact =
+    story?.impact === segment?.text ? story?.headline : story?.impact;
   return {
     title:
       pin?.name ??
@@ -98,7 +101,7 @@ export function momentForSegment(
       card?.title ??
       `Welcome to ${bundle.city.name}`,
     why:
-      story?.impact ??
+      impact ??
       card?.summary ??
       story?.summary ??
       pin?.description ??

@@ -15,6 +15,8 @@ interface Props {
   status: PlayerStatus;
   disabled: boolean;
   captionsOn: boolean;
+  /** False on the last chapter, where skipping forward has nowhere to go. */
+  hasNext: boolean;
   onToggle: () => void;
   onPrevious: () => void;
   onNext: () => void;
@@ -72,7 +74,7 @@ export function Transport(props: Props) {
         type="button"
         className="icon-button"
         onClick={props.onNext}
-        disabled={props.disabled}
+        disabled={props.disabled || !props.hasNext}
         aria-label="Next chapter"
         title="Next chapter"
       >

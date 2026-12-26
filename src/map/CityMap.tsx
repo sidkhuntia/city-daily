@@ -25,6 +25,7 @@ setWorkerUrl(workerUrl);
 
 /** Give up waiting for the first tile after this long (it can still arrive). */
 const TILE_TIMEOUT_MS = 10_000;
+const ATTRIBUTION_MS = 5_000;
 const DRAW_MS = 900;
 /** Room around a fitted route. */
 const ROUTE_MARGIN = 48;
@@ -165,6 +166,12 @@ export default function CityMap(props: CityMapProps) {
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new AttributionControl({ compact: true }), "bottom-right");
+    // The credit is readable for a few seconds, then folds behind its button.
+    const fold = window.setTimeout(() => {
+      const credit = element.querySelector(".maplibregl-ctrl-attrib");
+      credit?.classList.remove("maplibregl-compact-show");
+      credit?.removeAttribute("open");
+    }, ATTRIBUTION_MS);
 
     let hasTiles = false;
     const giveUp = () => {
@@ -202,6 +209,7 @@ export default function CityMap(props: CityMapProps) {
     const markerStore = markers.current;
     return () => {
       window.clearTimeout(timeout);
+      window.clearTimeout(fold);
       element.removeEventListener("scroll", unscroll, true);
       markerStore.forEach((marker) => marker.remove());
       markerStore.clear();

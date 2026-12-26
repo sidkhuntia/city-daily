@@ -1,0 +1,1291 @@
+{
+  "city": {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "country": "India",
+    "timezone": "Asia/Kolkata",
+    "center": [
+      77.5946,
+      12.9716
+    ],
+    "zoom": 11.6,
+    "heroMediaKey": "blr-hero",
+    "order": 2
+  },
+  "voiceId": "aai-selena",
+  "newsQueries": [
+    "Bengaluru Namma Metro service change",
+    "Bengaluru traffic advisory this week",
+    "Bengaluru New Year's Eve restrictions",
+    "BMRCL press release",
+    "Bengaluru weather warning IMD",
+    "Bengaluru festival OR event this week"
+  ],
+  "trustedSources": [
+    {
+      "url": "https://bcp.karnataka.gov.in/112/newyear-2027",
+      "publisher": "Bengaluru City Police"
+    },
+    {
+      "url": "https://english.bmrc.co.in/",
+      "publisher": "BMRCL (Namma Metro)"
+    },
+    {
+      "url": "https://mybmtc.karnataka.gov.in/en",
+      "publisher": "BMTC"
+    },
+    {
+      "url": "https://www.thehindu.com/news/cities/bangalore/",
+      "publisher": "The Hindu"
+    }
+  ],
+  "guidePages": [
+    "https://en.wikivoyage.org/wiki/Bangalore",
+    "https://en.wikivoyage.org/wiki/Bangalore/East"
+  ],
+  "media": [
+    {
+      "key": "blr-hero",
+      "src": "/media/bengaluru/blr-hero.webp",
+      "srcSmall": "/media/bengaluru/blr-hero-800.webp",
+      "width": 1800,
+      "height": 1201,
+      "alt": "The Vidhana Soudha, Karnataka's legislature building, under a clear blue sky, February 2022",
+      "author": "Wilhelm Tell DCCXLVI",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vidhana_Soudha,_14_February_2022.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-mg-road",
+      "src": "/media/bengaluru/blr-mg-road.webp",
+      "srcSmall": "/media/bengaluru/blr-mg-road-800.webp",
+      "width": 1800,
+      "height": 1200,
+      "alt": "Archive photo, August 2017: M.G. Road metro station and the city lights at night, seen from above",
+      "author": "StoriesofKabeera",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MG_Road_Metro_Station,_Bangalore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-brigade",
+      "src": "/media/bengaluru/blr-brigade.webp",
+      "srcSmall": "/media/bengaluru/blr-brigade-800.webp",
+      "width": 1600,
+      "height": 1205,
+      "alt": "Strings of lights over a busy Brigade Road at night, November 2024",
+      "author": "Gpkp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brigade_Road,_Bangalore_at_night_(2024)_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-airport",
+      "src": "/media/bengaluru/blr-airport.webp",
+      "srcSmall": "/media/bengaluru/blr-airport-800.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The kerbside and branching white columns of Kempegowda airport's terminal, June 2019",
+      "author": "Pinakpani",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kempegowda_International_Airport_in_Bangalore_03.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed",
+      "focal": "55% 45%"
+    },
+    {
+      "key": "blr-indiranagar",
+      "src": "/media/bengaluru/blr-indiranagar.webp",
+      "srcSmall": "/media/bengaluru/blr-indiranagar-800.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": "Low apartment blocks and trees in Defence Colony, Indiranagar, October 2020",
+      "author": "Shaivikshetty",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apartments_and_houses.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-jayanagar",
+      "src": "/media/bengaluru/blr-jayanagar.webp",
+      "srcSmall": "/media/bengaluru/blr-jayanagar-800.webp",
+      "width": 1800,
+      "height": 1356,
+      "alt": "A food truck serving customers on a Jayanagar pavement in the evening, July 2026",
+      "author": "Gpkp",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food_truck,_Jayanagar,_Bengaluru_(2026).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-koramangala",
+      "src": "/media/bengaluru/blr-koramangala.webp",
+      "srcSmall": "/media/bengaluru/blr-koramangala-800.webp",
+      "width": 1800,
+      "height": 737,
+      "alt": "A rooftop beer garden in Koramangala, January 2020",
+      "author": "Slyronit",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biergarten_Koramangala,_Bengaluru.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    },
+    {
+      "key": "blr-dosa",
+      "src": "/media/bengaluru/blr-dosa.webp",
+      "srcSmall": "/media/bengaluru/blr-dosa-800.webp",
+      "width": 1350,
+      "height": 1800,
+      "alt": "A crisp golden ghee masala dosa with two chutneys at CTR, May 2019",
+      "author": "Harikrishnan N",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghee_Masala_Dosa_-_CTR_Shri_Sagar,_Bangalore_-_Karnataka_-_PXL4702.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed",
+      "focal": "40% 55%"
+    },
+    {
+      "key": "blr-mtr",
+      "src": "/media/bengaluru/blr-mtr.webp",
+      "srcSmall": "/media/bengaluru/blr-mtr-800.webp",
+      "width": 1800,
+      "height": 1350,
+      "alt": "Archive photo, November 2017: the MTR building on Lalbagh Road, with scooters passing",
+      "author": "Vengolis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mavalli_Tiffin_Room,_Lalbagh_Road,_Bangalore_(2017).jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Resized and re-encoded as WebP; metadata removed"
+    }
+  ],
+  "pins": [
+    {
+      "key": "mg-road-station",
+      "name": "M.G. Road metro station",
+      "kind": "station",
+      "coordinates": [
+        77.60679,
+        12.975526
+      ],
+      "description": "Purple Line station in the middle of the city centre.",
+      "mediaKey": "blr-mg-road",
+      "source": {
+        "title": "20,300 police personnel, 2,201 CCTV cameras for Bengaluru New Year; Metro services extended till 3 a.m.",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/6400857554"
+    },
+    {
+      "key": "cubbon-park",
+      "name": "Cubbon Park metro station",
+      "kind": "station",
+      "coordinates": [
+        77.597576,
+        12.980958
+      ],
+      "description": "Purple Line station one stop west of M.G. Road.",
+      "source": {
+        "title": "20,300 police personnel, 2,201 CCTV cameras for Bengaluru New Year; Metro services extended till 3 a.m.",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/6400857555"
+    },
+    {
+      "key": "trinity",
+      "name": "Trinity metro station",
+      "kind": "station",
+      "coordinates": [
+        77.617021,
+        12.973022
+      ],
+      "description": "Purple Line station one stop east of M.G. Road.",
+      "source": {
+        "title": "20,300 police personnel, 2,201 CCTV cameras for Bengaluru New Year; Metro services extended till 3 a.m.",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/6400857553"
+    },
+    {
+      "key": "brigade-road",
+      "name": "Brigade Road",
+      "kind": "landmark",
+      "coordinates": [
+        77.606571,
+        12.969899
+      ],
+      "description": "A busy shopping street off M.G. Road.",
+      "mediaKey": "blr-brigade",
+      "source": {
+        "title": "New Year 2027 traffic advisory (PDF)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/23029284"
+    },
+    {
+      "key": "airport",
+      "name": "Kempegowda International Airport",
+      "kind": "station",
+      "coordinates": [
+        77.707486,
+        13.197605
+      ],
+      "description": "North of the city. No metro yet; BMTC's Vayu Vajra buses run into town.",
+      "mediaKey": "blr-airport",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/way/252746837"
+    },
+    {
+      "key": "indiranagar",
+      "name": "Indiranagar",
+      "kind": "neighbourhood",
+      "coordinates": [
+        77.640467,
+        12.973291
+      ],
+      "description": "An eastern neighbourhood on the Purple Line.",
+      "mediaKey": "blr-indiranagar",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/448991617"
+    },
+    {
+      "key": "jayanagar",
+      "name": "Jayanagar",
+      "kind": "neighbourhood",
+      "coordinates": [
+        77.582423,
+        12.929273
+      ],
+      "description": "A southern neighbourhood on the Green Line, with traditional markets.",
+      "mediaKey": "blr-jayanagar",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/429853334"
+    },
+    {
+      "key": "koramangala",
+      "name": "Koramangala",
+      "kind": "neighbourhood",
+      "coordinates": [
+        77.624081,
+        12.935737
+      ],
+      "description": "A southern neighbourhood; 80 Feet Road is its eating street.",
+      "mediaKey": "blr-koramangala",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/429918282"
+    },
+    {
+      "key": "ctr",
+      "name": "CTR (Shri Sagar)",
+      "kind": "food",
+      "coordinates": [
+        77.569495,
+        12.998257
+      ],
+      "description": "Benne masala dosa, 7th Cross Road at Margosa Road, Malleshwaram.",
+      "mediaKey": "blr-dosa",
+      "source": {
+        "title": "CTR (Central Tiffin Room)",
+        "url": "https://karnatakatourism.org/en/experiences/ctr-central-tiffin-room/",
+        "publisher": "Karnataka Tourism",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/1289833985"
+    },
+    {
+      "key": "mtr",
+      "name": "MTR, Lalbagh Road",
+      "kind": "food",
+      "coordinates": [
+        77.585523,
+        12.955168
+      ],
+      "description": "Mavalli Tiffin Rooms, serving South Indian food since the 1920s.",
+      "mediaKey": "blr-mtr",
+      "source": {
+        "title": "MTR, since 1924",
+        "url": "https://mavallitiffinrooms.com/",
+        "publisher": "Mavalli Tiffin Rooms",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/429833271"
+    },
+    {
+      "key": "corner-house",
+      "name": "Corner House, Indiranagar",
+      "kind": "food",
+      "coordinates": [
+        77.637341,
+        12.97011
+      ],
+      "description": "Ice cream parlour known for the Death by Chocolate sundae.",
+      "source": {
+        "title": "Our menu",
+        "url": "https://cornerhouseicecreams.com/our-menu/",
+        "publisher": "Corner House",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "coordinateSource": "https://www.openstreetmap.org/node/1420105706"
+    }
+  ],
+  "cards": [
+    {
+      "key": "c-airport",
+      "chapter": "getting-around",
+      "title": "From the airport",
+      "summary": "There is no metro to the airport yet. BMTC's Vayu Vajra buses serve it.",
+      "narration": "From the airport there's no metro yet, so take a Vayu Vajra bus, or a taxi.",
+      "pinKey": "airport",
+      "mediaKey": "blr-airport",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 1
+    },
+    {
+      "key": "c-indiranagar",
+      "chapter": "stay",
+      "title": "Indiranagar",
+      "summary": "Quick metro access to the centre, in an area police expect to be crowded for New Year.",
+      "narration": "Indiranagar is three stops from M.G. Road, and a New Year crowd spot.",
+      "pinKey": "indiranagar",
+      "mediaKey": "blr-indiranagar",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 5
+    },
+    {
+      "key": "c-jayanagar",
+      "chapter": "stay",
+      "title": "Jayanagar",
+      "summary": "Lively traditional markets and the Green Line; the centre needs a change of train.",
+      "narration": "Jayanagar has traditional markets and the Green Line.",
+      "pinKey": "jayanagar",
+      "mediaKey": "blr-jayanagar",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 6
+    },
+    {
+      "key": "c-koramangala",
+      "chapter": "stay",
+      "title": "Koramangala",
+      "summary": "80 Feet Road is its eating street.",
+      "narration": "Koramangala's Eighty Feet Road is where to eat out.",
+      "pinKey": "koramangala",
+      "mediaKey": "blr-koramangala",
+      "source": {
+        "title": "Bengaluru travel guide",
+        "url": "https://en.wikivoyage.org/wiki/Bangalore",
+        "publisher": "Wikivoyage (CC BY-SA 4.0)",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 7
+    },
+    {
+      "key": "c-dosa",
+      "chapter": "eat",
+      "title": "Benne masala dosa",
+      "summary": "A crisp masala dosa made with plenty of butter.",
+      "narration": "For butter masala dosa, try C.T.R. in Malleshwaram.",
+      "pinKey": "ctr",
+      "mediaKey": "blr-dosa",
+      "source": {
+        "title": "CTR (Central Tiffin Room)",
+        "url": "https://karnatakatourism.org/en/experiences/ctr-central-tiffin-room/",
+        "publisher": "Karnataka Tourism",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 8
+    },
+    {
+      "key": "c-mtr",
+      "chapter": "eat",
+      "title": "A South Indian breakfast",
+      "summary": "A long-running tiffin room near Lalbagh.",
+      "narration": "M.T.R., on Lalbagh Road, has served South Indian food since the nineteen twenties.",
+      "pinKey": "mtr",
+      "mediaKey": "blr-mtr",
+      "source": {
+        "title": "MTR, since 1924",
+        "url": "https://mavallitiffinrooms.com/",
+        "publisher": "Mavalli Tiffin Rooms",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 9
+    },
+    {
+      "key": "c-dbc",
+      "chapter": "eat",
+      "title": "Death by Chocolate",
+      "summary": "Corner House's best-known sundae.",
+      "narration": "And Corner House does a sundae called Death by Chocolate.",
+      "pinKey": "corner-house",
+      "source": {
+        "title": "Our menu",
+        "url": "https://cornerhouseicecreams.com/our-menu/",
+        "publisher": "Corner House",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 10
+    },
+    {
+      "key": "c-mg-road",
+      "chapter": "getting-around",
+      "title": "Into the centre",
+      "summary": "The Purple Line stops on M.G. Road itself.",
+      "narration": "M.G. Road is the heart of town, and the Purple Line stops right on it.",
+      "pinKey": "mg-road-station",
+      "source": {
+        "title": "20,300 police personnel, 2,201 CCTV cameras for Bengaluru New Year; Metro services extended till 3 a.m.",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "order": 0
+    }
+  ],
+  "routes": [
+    {
+      "key": "closed-mg-road",
+      "name": "No vehicles, 8pm on 31 December to 2am: M.G. Road",
+      "kind": "walk",
+      "coordinates": [
+        [
+          77.601799,
+          12.976518
+        ],
+        [
+          77.602285,
+          12.976439
+        ],
+        [
+          77.602543,
+          12.976381
+        ],
+        [
+          77.604303,
+          12.975966
+        ],
+        [
+          77.604539,
+          12.975909
+        ],
+        [
+          77.604876,
+          12.975827
+        ],
+        [
+          77.605335,
+          12.975718
+        ],
+        [
+          77.605682,
+          12.975636
+        ],
+        [
+          77.606505,
+          12.975429
+        ],
+        [
+          77.607364,
+          12.97522
+        ],
+        [
+          77.607804,
+          12.975112
+        ],
+        [
+          77.607934,
+          12.975085
+        ],
+        [
+          77.608042,
+          12.975057
+        ],
+        [
+          77.60818,
+          12.975015
+        ],
+        [
+          77.608727,
+          12.974892
+        ],
+        [
+          77.608919,
+          12.974849
+        ],
+        [
+          77.609284,
+          12.974763
+        ],
+        [
+          77.610081,
+          12.974575
+        ],
+        [
+          77.611014,
+          12.974356
+        ],
+        [
+          77.612127,
+          12.974084
+        ],
+        [
+          77.612337,
+          12.974036
+        ],
+        [
+          77.612606,
+          12.973977
+        ],
+        [
+          77.612909,
+          12.973904
+        ],
+        [
+          77.613124,
+          12.973854
+        ],
+        [
+          77.613627,
+          12.973735
+        ]
+      ],
+      "source": {
+        "title": "New Year 2027 traffic advisory (road geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      }
+    },
+    {
+      "key": "closed-brigade-road",
+      "name": "No vehicles, 8pm on 31 December to 2am: Brigade Road",
+      "kind": "walk",
+      "coordinates": [
+        [
+          77.607934,
+          12.975085
+        ],
+        [
+          77.607925,
+          12.974956
+        ],
+        [
+          77.607733,
+          12.974327
+        ],
+        [
+          77.607518,
+          12.973598
+        ],
+        [
+          77.60733,
+          12.973069
+        ],
+        [
+          77.607276,
+          12.972921
+        ],
+        [
+          77.607146,
+          12.972534
+        ],
+        [
+          77.607083,
+          12.972331
+        ],
+        [
+          77.607084,
+          12.971719
+        ],
+        [
+          77.607053,
+          12.971539
+        ],
+        [
+          77.60694,
+          12.971094
+        ],
+        [
+          77.606909,
+          12.970979
+        ],
+        [
+          77.606683,
+          12.970259
+        ],
+        [
+          77.606643,
+          12.970137
+        ],
+        [
+          77.606509,
+          12.969687
+        ],
+        [
+          77.606458,
+          12.969532
+        ],
+        [
+          77.606381,
+          12.969287
+        ],
+        [
+          77.606261,
+          12.96875
+        ],
+        [
+          77.606245,
+          12.968562
+        ],
+        [
+          77.606226,
+          12.968346
+        ],
+        [
+          77.606276,
+          12.968146
+        ],
+        [
+          77.606404,
+          12.967816
+        ],
+        [
+          77.606436,
+          12.967712
+        ],
+        [
+          77.606568,
+          12.967277
+        ],
+        [
+          77.606615,
+          12.967118
+        ],
+        [
+          77.606672,
+          12.966883
+        ],
+        [
+          77.606789,
+          12.96638
+        ],
+        [
+          77.606804,
+          12.966325
+        ]
+      ],
+      "source": {
+        "title": "New Year 2027 traffic advisory (road geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      }
+    },
+    {
+      "key": "closed-church-street",
+      "name": "No vehicles, 8pm on 31 December to 2am: Church Street",
+      "kind": "walk",
+      "coordinates": [
+        [
+          77.601668,
+          12.975799
+        ],
+        [
+          77.602365,
+          12.975622
+        ],
+        [
+          77.602557,
+          12.975579
+        ],
+        [
+          77.602786,
+          12.975526
+        ],
+        [
+          77.603062,
+          12.975457
+        ],
+        [
+          77.603363,
+          12.975382
+        ],
+        [
+          77.603563,
+          12.975332
+        ],
+        [
+          77.604073,
+          12.975205
+        ],
+        [
+          77.604281,
+          12.975152
+        ],
+        [
+          77.604668,
+          12.975054
+        ],
+        [
+          77.605135,
+          12.974943
+        ],
+        [
+          77.605344,
+          12.974889
+        ],
+        [
+          77.605521,
+          12.974846
+        ],
+        [
+          77.605712,
+          12.974803
+        ],
+        [
+          77.605951,
+          12.974747
+        ],
+        [
+          77.606131,
+          12.974703
+        ],
+        [
+          77.606261,
+          12.974673
+        ],
+        [
+          77.606542,
+          12.974608
+        ],
+        [
+          77.606813,
+          12.974544
+        ],
+        [
+          77.606951,
+          12.974511
+        ]
+      ],
+      "source": {
+        "title": "New Year 2027 traffic advisory (road geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      }
+    },
+    {
+      "key": "metro-around-mg-road",
+      "name": "Purple Line: use Cubbon Park or Trinity instead of M.G. Road",
+      "kind": "metro",
+      "coordinates": [
+        [
+          77.597576,
+          12.980979
+        ],
+        [
+          77.598424,
+          12.980689
+        ],
+        [
+          77.598644,
+          12.980614
+        ],
+        [
+          77.599765,
+          12.980179
+        ],
+        [
+          77.599944,
+          12.980109
+        ],
+        [
+          77.600101,
+          12.980013
+        ],
+        [
+          77.600257,
+          12.979878
+        ],
+        [
+          77.600361,
+          12.979767
+        ],
+        [
+          77.600465,
+          12.979635
+        ],
+        [
+          77.600593,
+          12.979462
+        ],
+        [
+          77.600722,
+          12.979298
+        ],
+        [
+          77.600838,
+          12.979119
+        ],
+        [
+          77.600984,
+          12.978837
+        ],
+        [
+          77.601436,
+          12.977589
+        ],
+        [
+          77.601586,
+          12.97724
+        ],
+        [
+          77.601765,
+          12.976972
+        ],
+        [
+          77.60193,
+          12.976833
+        ],
+        [
+          77.602176,
+          12.976691
+        ],
+        [
+          77.602375,
+          12.976604
+        ],
+        [
+          77.602615,
+          12.97654
+        ],
+        [
+          77.603426,
+          12.976352
+        ],
+        [
+          77.604822,
+          12.976027
+        ],
+        [
+          77.605032,
+          12.975979
+        ],
+        [
+          77.605666,
+          12.975826
+        ],
+        [
+          77.607265,
+          12.975429
+        ],
+        [
+          77.607994,
+          12.975255
+        ],
+        [
+          77.608254,
+          12.975186
+        ],
+        [
+          77.608513,
+          12.975088
+        ],
+        [
+          77.60887,
+          12.974974
+        ],
+        [
+          77.609262,
+          12.974875
+        ],
+        [
+          77.611301,
+          12.97439
+        ],
+        [
+          77.611583,
+          12.974326
+        ],
+        [
+          77.61192,
+          12.974245
+        ],
+        [
+          77.612384,
+          12.974119
+        ],
+        [
+          77.612754,
+          12.974017
+        ],
+        [
+          77.617024,
+          12.973039
+        ]
+      ],
+      "source": {
+        "title": "Metro stations for New Year's Eve (line geometry © OpenStreetMap contributors, ODbL)",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      }
+    }
+  ],
+  "clips": [],
+  "stories": [
+    {
+      "key": "s-roads",
+      "headline": "No vehicles on M.G. Road and Brigade Road on New Year's Eve night",
+      "summary": "Police restrict vehicles on M.G. Road, Brigade Road, Church Street and Residency Road from 8pm on 31 December until 2am on 1 January, with parking at places including U.B. City and Garuda Mall.",
+      "source": {
+        "title": "New Year 2027 traffic advisory (PDF)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "eventStart": "2026-12-31",
+      "eventEnd": "2027-01-01",
+      "pinKey": "brigade-road",
+      "impact": "A cab or your own car will not get you to the door around M.G. Road that night.",
+      "sourceExcerpt": "Location: MG Road, Brigade Road, Church Street, & Residency Road. Date & Time: 31-12-2026 08:00 PM to 01-01-2027 02:00 AM."
+    },
+    {
+      "key": "s-metro",
+      "headline": "Metro runs until 3am but skips M.G. Road station",
+      "summary": "The Home Minister says metro services will run until 3am on 1 January. Trains will not stop at M.G. Road from 10pm on 31 December until the celebrations end; Cubbon Park and Trinity stay available.",
+      "source": {
+        "title": "20,300 police personnel, 2,201 CCTV cameras for Bengaluru New Year; Metro services extended till 3 a.m.",
+        "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece",
+        "publisher": "The Hindu",
+        "publishedAt": "2026-12-25",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "eventStart": "2026-12-31",
+      "eventEnd": "2027-01-01",
+      "pinKey": "cubbon-park",
+      "affectsPinKey": "mg-road-station",
+      "impact": "The obvious station for the celebrations is the one not to aim for.",
+      "sourceExcerpt": "trains will not stop at M.G. Road station between 10 pm on December 31 and the end of the celebrations. Commuters can use Cubbon Park or Trinity stations."
+    },
+    {
+      "key": "s-koramangala",
+      "headline": "Parts of Koramangala close to vehicles until 3am",
+      "summary": "Police have mapped no-vehicle stretches around 80 Feet Road and Someshwara Temple Road from 8pm on 31 December to 3am on 1 January.",
+      "source": {
+        "title": "New Year 2027 traffic advisory (PDF)",
+        "url": "https://bcp.karnataka.gov.in/uploads/Traffic_advisory_1_1798133914.pdf",
+        "publisher": "Bengaluru City Police",
+        "retrievedAt": "2026-12-26T21:55:00Z"
+      },
+      "eventStart": "2026-12-31",
+      "eventEnd": "2027-01-01",
+      "pinKey": "koramangala",
+      "impact": "Dinner near 80 Feet Road that night means walking the last stretch.",
+      "sourceExcerpt": "Location: Koramangala (12.934888, 77.616045). Date & Time: 31-12-2026 08:00 PM to 01-01-2027 03:00 AM. Vehicle Movement Not Allowed."
+    }
+  ],
+  "editions": {
+    "localDate": "2026-12-27",
+    "teaser": "On New Year's Eve, trains skip M.G. Road and the streets around it close.",
+    "discover": [
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Welcome to Bengaluru. You've arrived in New Year's week.",
+        "mediaKey": "blr-hero",
+        "camera": {
+          "zoom": 11.8,
+          "pitch": 30,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "M.G. Road is the heart of town, and the Purple Line stops right on it.",
+        "cardKey": "c-mg-road",
+        "pinKey": "mg-road-station",
+        "mediaKey": "blr-mg-road",
+        "camera": {
+          "zoom": 15.0,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "But on Thursday the thirty-first, trains skip it from ten at night. Use Cubbon Park or Trinity instead.",
+        "pinKey": "cubbon-park",
+        "mediaKey": "blr-mg-road",
+        "routeKey": "metro-around-mg-road",
+        "storyKey": "s-metro",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "Vehicles are barred around it from eight, so expect to walk.",
+        "pinKey": "brigade-road",
+        "mediaKey": "blr-brigade",
+        "routeKey": "closed-brigade-road",
+        "storyKey": "s-roads",
+        "camera": {
+          "zoom": 15.4,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "getting-around",
+        "speaker": "host",
+        "text": "From the airport there's no metro yet, so take a Vayu Vajra bus, or a taxi.",
+        "cardKey": "c-airport",
+        "pinKey": "airport",
+        "mediaKey": "blr-airport",
+        "camera": {
+          "zoom": 10.6,
+          "pitch": 0,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Indiranagar is three stops from M.G. Road, and a New Year crowd spot.",
+        "cardKey": "c-indiranagar",
+        "pinKey": "indiranagar",
+        "mediaKey": "blr-indiranagar",
+        "camera": {
+          "zoom": 14.4,
+          "pitch": 45,
+          "bearing": 20
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Jayanagar has traditional markets and the Green Line.",
+        "cardKey": "c-jayanagar",
+        "pinKey": "jayanagar",
+        "mediaKey": "blr-jayanagar",
+        "camera": {
+          "zoom": 14.4,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "stay",
+        "speaker": "host",
+        "text": "Koramangala's Eighty Feet Road is where to eat out.",
+        "cardKey": "c-koramangala",
+        "pinKey": "koramangala",
+        "mediaKey": "blr-koramangala",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 45,
+          "bearing": -20
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "For butter masala dosa, try C.T.R. in Malleshwaram.",
+        "cardKey": "c-dosa",
+        "pinKey": "ctr",
+        "mediaKey": "blr-dosa",
+        "camera": {
+          "zoom": 16.0,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "M.T.R., on Lalbagh Road, has served South Indian food since the nineteen twenties.",
+        "cardKey": "c-mtr",
+        "pinKey": "mtr",
+        "mediaKey": "blr-mtr",
+        "camera": {
+          "zoom": 16.0,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "eat",
+        "speaker": "host",
+        "text": "And Corner House does a sundae called Death by Chocolate.",
+        "cardKey": "c-dbc",
+        "pinKey": "corner-house",
+        "camera": {
+          "zoom": 16.0,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Parts of Koramangala close to vehicles that night too.",
+        "pinKey": "koramangala",
+        "mediaKey": "blr-koramangala",
+        "storyKey": "s-koramangala",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "That's Bengaluru. Do plan your way home before Thursday night gets going.",
+        "mediaKey": "blr-hero",
+        "camera": {
+          "zoom": 12.0,
+          "pitch": 30,
+          "bearing": 0
+        }
+      }
+    ],
+    "today": [
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Here's Bengaluru on Sunday the twenty-seventh of December. New Year's Eve is the one to plan for.",
+        "mediaKey": "blr-hero",
+        "camera": {
+          "zoom": 12.0,
+          "pitch": 30,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "M.G. Road is the heart of town, and the Purple Line stops right on it.",
+        "cardKey": "c-mg-road",
+        "pinKey": "mg-road-station",
+        "mediaKey": "blr-mg-road",
+        "camera": {
+          "zoom": 15.0,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "But on Thursday the thirty-first, trains skip it from ten at night. Use Cubbon Park or Trinity instead.",
+        "pinKey": "cubbon-park",
+        "mediaKey": "blr-mg-road",
+        "routeKey": "metro-around-mg-road",
+        "storyKey": "s-metro",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Vehicles are barred around it from eight, so expect to walk.",
+        "pinKey": "brigade-road",
+        "mediaKey": "blr-brigade",
+        "routeKey": "closed-brigade-road",
+        "storyKey": "s-roads",
+        "camera": {
+          "zoom": 15.4,
+          "pitch": 45,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Parts of Koramangala close to vehicles that night too.",
+        "pinKey": "koramangala",
+        "mediaKey": "blr-koramangala",
+        "storyKey": "s-koramangala",
+        "camera": {
+          "zoom": 14.6,
+          "pitch": 40,
+          "bearing": 0
+        }
+      },
+      {
+        "chapter": "today",
+        "speaker": "host",
+        "text": "Police expect big crowds, so give yourself time.",
+        "pinKey": "brigade-road",
+        "mediaKey": "blr-brigade",
+        "camera": {
+          "zoom": 14.0,
+          "pitch": 30,
+          "bearing": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,40 +1,77 @@
-# Welcome to your Convex + React (Vite) app
+# City Daily
 
-This is a [Convex](https://convex.dev/) project created with [`npm create convex`](https://www.npmjs.com/package/create-convex).
+Tap a city and hear what you need to know before you arrive, including what is
+happening there today. A one-minute radio briefing, with a map that follows
+every word.
 
-After the initial setup (<2 minutes) you'll have a working full-stack app using:
+**Live app:** not deployed yet.
 
-- Convex as your backend (database, server logic)
-- [React](https://react.dev/) as your frontend (web page interactivity)
-- [Vite](https://vitest.dev/) for optimized web hosting
-- [Tailwind](https://tailwindcss.com/) for building great looking accessible UI
+| Desktop | Phone |
+| --- | --- |
+| ![Edinburgh today on a desktop screen](docs/screenshots/desktop.webp) | <img src="docs/screenshots/mobile.webp" alt="Edinburgh briefing on a phone" width="260"> |
 
-## Get started
+## What happens when you tap
 
-If you just cloned this codebase and didn't use `npm create convex`, run:
+- The briefing starts at once from a prepared audio file.
+- The map moves to each place as it is named, and the photograph changes.
+- A recorded Scottish voice says "Edinburgh Waverley Station".
+- Today's news changes the advice: the tram you would normally take stops
+  somewhere else this week.
+- Every fact has a source you can open.
+
+## Architecture
 
 ```
-npm install
-npm run dev
+crons ─► Convex workflow ─► gather ─► edit ─► transcribe ─► narrate ─► assemble ─► publish
+                            Firecrawl  Mastra      AssemblyAI              MP3 + timings
+React 19 + Vite + Tailwind 4 ◄── public queries (reactive) ◄── published editions
+MapLibre over OpenFreeMap        one audio element drives captions, map and photos
 ```
 
-If you're reading this README on GitHub and want to use this template, run:
+- **Convex** stores content, audio and editions, runs the pipeline with the
+  Workflow and Rate Limiter components, and serves two read-only public queries.
+- **Firecrawl** fetches local pages, cached, on a daily credit budget.
+- **Mastra** agents act as news, city and guide editors. Generated numbers and
+  dates are checked against the sources.
+- **AssemblyAI** narrates the host with word timings and transcribes the
+  recordings.
+- **Sentry** receives server job failures when a DSN is set.
 
+The integrations are wired in code; they have not yet run against live keys.
+Build details and limitations are in [hackathon.md](hackathon.md).
+
+## Run it
+
+```sh
+pnpm install
+pnpm dev            # Convex backend and Vite
+node scripts/seed/seed.mjs edinburgh bengaluru
+pnpm test
+pnpm build
 ```
-npm create convex@latest -- -t react-vite
+
+Seeding publishes a briefing only when `ASSEMBLYAI_API_KEY` is set, because the
+host has to be narrated.
+
+To generate a fresh edition:
+
+```sh
+npx convex run jobs:startEdition '{"citySlug":"edinburgh"}'
 ```
 
-## Learn more
+## Environment variables
 
-To learn more about developing your project with Convex, check out:
+Web client: `VITE_CONVEX_URL`, `CONVEX_DEPLOYMENT`.
 
-- The [Tour of Convex](https://docs.convex.dev/get-started) for a thorough introduction to Convex principles.
-- The rest of [Convex docs](https://docs.convex.dev/) to learn about all Convex features.
-- [Stack](https://stack.convex.dev/) for in-depth articles on advanced topics.
+Server, set with `npx convex env set NAME value`: `ASSEMBLYAI_API_KEY`,
+`FIRECRAWL_API_KEY`, one of `GROQ_API_KEY` or `GOOGLE_GENERATIVE_AI_API_KEY`,
+and optionally `EDITORIAL_MODEL` and `SENTRY_DSN`.
 
-## Join the community
+## Credits
 
-Join thousands of developers building full-stack apps with Convex:
-
-- Join the [Convex Discord community](https://convex.dev/community) to get help in real-time.
-- Follow [Convex on GitHub](https://github.com/convex/), star and contribute to the open-source implementation of Convex.
+Photographs are from Wikimedia Commons; authors and licences are listed in
+[public/media/CREDITS.md](public/media/CREDITS.md) and in the app. Recordings
+are from the UK and Ireland English Dialect speech data set, Google
+([OpenSLR 83](https://www.openslr.org/83/), CC BY-SA 4.0). Travel facts draw on
+Wikivoyage (CC BY-SA 4.0). Map data © OpenStreetMap contributors, tiles by
+OpenFreeMap. Weather by [Open-Meteo](https://open-meteo.com/).

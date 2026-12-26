@@ -45,6 +45,14 @@ export function composeScripts(input: ComposeInput): {
     extra: Partial<ScriptLineDoc> = {},
   ): ScriptLineDoc => ({ chapter, speaker: "host", text, ...extra });
 
+  // A transport tip that today's news changes is told as "usually X, but now Y",
+  // so it is spoken with the story rather than again later.
+  const told = new Set<string>();
+  const usualFor = (pinKey: string) =>
+    input.cards.find(
+      (c) => c.pinKey === pinKey && c.chapter === "getting-around",
+    );
+
   const news = input.spoken.flatMap((spoken) => {
     const story = input.stories.find((s) => s.key === spoken.key);
     if (!story) return [];
@@ -56,16 +64,29 @@ export function composeScripts(input: ComposeInput): {
       }),
     ];
     if (spoken.changeLine && story.affectsPinKey) {
+      const usual = usualFor(story.affectsPinKey);
+      if (usual && !told.has(usual.key)) {
+        told.add(usual.key);
+        lines.push(host("today", "", { cardKey: usual.key }));
+      }
       lines.push(
         host("today", spoken.changeLine, {
           storyKey: story.key,
-          pinKey: story.affectsPinKey,
+          pinKey: story.pinKey ?? story.affectsPinKey,
           ...(spoken.routeKey ? { routeKey: spoken.routeKey } : {}),
         }),
       );
     }
     return lines;
   });
+
+  // The arrival card: a "today" card for a place a local has been recorded saying.
+  const arrival = input.cards.find(
+    (card) =>
+      card.chapter === "today" &&
+      input.clips.some((clip) => clip.pinKey === card.pinKey),
+  );
+  const welcome = arrival ? [host("today", "", { cardKey: arrival.key })] : [];
 
   const forecast = input.weather?.days.find((d) => d.date === input.localDate);
   const weather = forecast ? [host("today", weatherLine(forecast))] : [];
@@ -81,7 +102,7 @@ export function composeScripts(input: ComposeInput): {
   };
   const guide = CARDS_PER_CHAPTER.flatMap(([chapter, count]) =>
     input.cards
-      .filter((card) => card.chapter === chapter)
+      .filter((card) => card.chapter === chapter && !told.has(card.key))
       .sort((a, b) => rank(a) - rank(b))
       .slice(0, count)
       // The text is replaced by the card's reviewed narration when resolved.
@@ -114,8 +135,9 @@ export function composeScripts(input: ComposeInput): {
   return {
     discover: [
       host("today", input.opening),
-      ...withClips([...news, ...guide]),
-      host(guide[guide.length - 1]?.chapter ?? "today", input.closing),
+      ...withClips([...welcome, ...news, ...guide]),
+      ...weather,
+      host("today", input.closing),
     ],
     today: [
       host("today", input.opening),

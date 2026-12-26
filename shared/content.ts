@@ -14,8 +14,15 @@ import type {
   Story,
 } from "./types";
 
-export interface ContentClip
-  extends Omit<PronunciationClip, "audioUrl" | "words" | "durationMs" | "nameStartMs" | "nameEndMs" | "transcript"> {
+export interface ContentClip extends Omit<
+  PronunciationClip,
+  | "audioUrl"
+  | "words"
+  | "durationMs"
+  | "nameStartMs"
+  | "nameEndMs"
+  | "transcript"
+> {
   /** Repo-relative path to a 24 kHz mono 16-bit PCM WAV. */
   file: string;
   /** Transcript as published by the dataset index. */
