@@ -2,7 +2,7 @@
  * Pure timeline logic: everything the player and captions derive from the audio
  * clock. No DOM, no state.
  */
-import type { Chapter, Segment, Track, Word } from "../../shared/types";
+import type { ChapterId, Segment, Track, Word } from "../../shared/types";
 
 /** Captions lead the voice slightly, which reads as "in sync". */
 export const CAPTION_LEAD_MS = 60;
@@ -67,7 +67,7 @@ export function locate(
 }
 
 export interface ChapterRun {
-  chapter: Chapter;
+  chapter: ChapterId;
   startMs: number;
   /** First segment of the run. */
   segmentIndex: number;
@@ -89,7 +89,7 @@ export function chapterRuns(segments: readonly Segment[]): ChapterRun[] {
 
 export function chapterStart(
   segments: readonly Segment[],
-  chapter: Chapter,
+  chapter: ChapterId,
 ): number | null {
   return (
     segments.find((segment) => segment.chapter === chapter)?.startMs ?? null

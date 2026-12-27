@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Chapter } from "../../../shared/types";
+import type { ChapterId } from "../../../shared/types";
 import type { PlayerStatus } from "../../player/types";
 import { chapterLabel, type ChapterSpan } from "../../lib/story";
 import {
@@ -17,6 +17,8 @@ interface Props {
   captionsOn: boolean;
   /** False on the last chapter, where skipping forward has nowhere to go. */
   hasNext: boolean;
+  /** What the skip buttons move by. */
+  unit?: "chapter" | "stop";
   onToggle: () => void;
   onPrevious: () => void;
   onNext: () => void;
@@ -27,6 +29,7 @@ interface Props {
 export function Transport(props: Props) {
   const playing = props.status === "playing";
   const loading = props.status === "loading";
+  const unit = props.unit ?? "chapter";
   const playLabel = playing
     ? "Pause"
     : props.status === "ended"
@@ -49,8 +52,8 @@ export function Transport(props: Props) {
         className="icon-button"
         onClick={props.onPrevious}
         disabled={props.disabled}
-        aria-label="Previous chapter"
-        title="Previous chapter"
+        aria-label={`Previous ${unit}`}
+        title={`Previous ${unit}`}
       >
         <PreviousIcon />
       </button>
@@ -75,8 +78,8 @@ export function Transport(props: Props) {
         className="icon-button"
         onClick={props.onNext}
         disabled={props.disabled || !props.hasNext}
-        aria-label="Next chapter"
-        title="Next chapter"
+        aria-label={`Next ${unit}`}
+        title={`Next ${unit}`}
       >
         <NextIcon />
       </button>
@@ -100,8 +103,8 @@ export function ChapterBar({
   onSelect,
 }: {
   spans: ChapterSpan[];
-  current: Chapter | null;
-  onSelect: (chapter: Chapter) => void;
+  current: ChapterId | null;
+  onSelect: (chapter: ChapterId) => void;
 }) {
   const chapters = [...new Set(spans.map((s) => s.chapter))];
   const bar = useRef<HTMLElement>(null);

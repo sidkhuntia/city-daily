@@ -90,6 +90,34 @@ async function synthesize(ctx: ActionCtx, voiceId: string, lines: Line[]) {
   }
 }
 
+/** Makes sure every text is in the narration cache, and returns its rows. */
+export async function narrate(
+  ctx: ActionCtx,
+  voiceId: string,
+  texts: string[],
+): Promise<{ rows: Doc<"speech">[]; synthesized: number }> {
+  const wanted: Line[] = await Promise.all(
+    [...new Set(texts)].map(async (text) => ({
+      text,
+      hash: await speechHash(voiceId, text),
+    })),
+  );
+  const lookup = async (): Promise<Doc<"speech">[]> =>
+    await ctx.runQuery(internal.audio.speechCache.lookup, {
+      hashes: wanted.map((l) => l.hash),
+    });
+
+  const cached = await lookup();
+  await ctx.runMutation(internal.audio.speechCache.touch, {
+    ids: cached.map((row) => row._id),
+  });
+  const known = new Set(cached.map((row) => row.hash));
+  const missing = wanted.filter((l) => !known.has(l.hash));
+  if (missing.length === 0) return { rows: cached, synthesized: 0 };
+  await synthesize(ctx, voiceId, missing);
+  return { rows: await lookup(), synthesized: missing.length };
+}
+
 export const synthesizeScript = internalAction({
   args: {
     citySlug: v.string(),
@@ -111,30 +139,12 @@ export const synthesizeScript = internalAction({
     );
     if (problems.length > 0) throw new Error(problems.join("; "));
 
-    const { voiceId } = catalog.city;
-    const texts = [
-      ...new Set(lines.filter((l) => l.speaker === "host").map((l) => l.text)),
-    ];
-    const wanted: Line[] = await Promise.all(
-      texts.map(async (text) => ({
-        text,
-        hash: await speechHash(voiceId, text),
-      })),
+    const texts = lines.filter((l) => l.speaker === "host").map((l) => l.text);
+    const { rows, synthesized } = await narrate(
+      ctx,
+      catalog.city.voiceId,
+      texts,
     );
-
-    const cached: Doc<"speech">[] = await ctx.runQuery(
-      internal.audio.speechCache.lookup,
-      {
-        hashes: wanted.map((l) => l.hash),
-      },
-    );
-    await ctx.runMutation(internal.audio.speechCache.touch, {
-      ids: cached.map((row) => row._id),
-    });
-
-    const known = new Set(cached.map((row) => row.hash));
-    const missing = wanted.filter((l) => !known.has(l.hash));
-    if (missing.length > 0) await synthesize(ctx, voiceId, missing);
-    return { synthesized: missing.length, cached: cached.length };
+    return { synthesized, cached: rows.length - synthesized };
   },
 });

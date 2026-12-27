@@ -3,6 +3,7 @@ import {
   CHAPTERS,
   type Card,
   type Chapter,
+  type ChapterId,
   type CityBundle,
   type MediaAsset,
   type Pin,
@@ -21,7 +22,7 @@ export interface Moment {
   chapter: Chapter;
 }
 
-export function chapterLabel(chapter: Chapter): string {
+export function chapterLabel(chapter: ChapterId): string {
   return CHAPTERS.find((c) => c.id === chapter)?.label ?? chapter;
 }
 
@@ -90,7 +91,8 @@ export function momentForSegment(
   for (let i = index - 1; !media && i >= 0; i--) {
     media = mediaFor(bundle, track.segments[i].mediaKey);
   }
-  const chapter = segment?.chapter ?? "today";
+  // Briefings have no walk stops; those play on their own screen.
+  const chapter = (segment?.chapter ?? "today") as Chapter;
   // A generated edition speaks the impact word for word; don't print it twice.
   const impact =
     story?.impact === segment?.text ? story?.headline : story?.impact;
@@ -119,7 +121,7 @@ export function momentForSegment(
 }
 
 export interface ChapterSpan {
-  chapter: Chapter;
+  chapter: ChapterId;
   startMs: number;
   endMs: number;
 }

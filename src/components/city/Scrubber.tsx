@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import type { ChapterId } from "../../../shared/types";
 import { clock } from "../../lib/format";
 import { chapterLabel, type ChapterSpan } from "../../lib/story";
 
@@ -7,9 +8,16 @@ interface Props {
   positionMs: number;
   durationMs: number;
   onSeek: (ms: number) => void;
+  label?: (chapter: ChapterId) => string;
 }
 
-export function Scrubber({ spans, positionMs, durationMs, onSeek }: Props) {
+export function Scrubber({
+  spans,
+  positionMs,
+  durationMs,
+  onSeek,
+  label = chapterLabel,
+}: Props) {
   const track = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<number | null>(null);
   const duration = Math.max(1, durationMs);
@@ -54,11 +62,11 @@ export function Scrubber({ spans, positionMs, durationMs, onSeek }: Props) {
         className="scrubber-hit"
         role="slider"
         tabIndex={0}
-        aria-label="Position in the briefing"
+        aria-label="Position in the recording"
         aria-valuemin={0}
         aria-valuemax={Math.round(duration / 1000)}
         aria-valuenow={Math.round(position / 1000)}
-        aria-valuetext={`${clock(position)} of ${clock(durationMs)}${current ? `, ${chapterLabel(current.chapter)}` : ""}`}
+        aria-valuetext={`${clock(position)} of ${clock(durationMs)}${current ? `, ${label(current.chapter)}` : ""}`}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={(event) => drag !== null && setDrag(msAt(event.clientX))}
@@ -76,7 +84,7 @@ export function Scrubber({ spans, positionMs, durationMs, onSeek }: Props) {
                 key={span.startMs}
                 className="scrubber-span"
                 style={{ flexGrow: span.endMs - span.startMs }}
-                title={chapterLabel(span.chapter)}
+                title={label(span.chapter)}
               >
                 <span
                   style={{

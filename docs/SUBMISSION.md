@@ -3,17 +3,18 @@
 Live: https://citydaily.sidkhuntia.in
 Code: https://github.com/sidkhuntia/city-daily
 
-**City Daily** — ask a city anything, and get an answer from pages searched just
-now.
+**City Daily** — a narrated walk through any neighbourhood, before you visit or
+move there.
 
-Type or speak a question about any city: is anything closed today, how do I get
-in from the airport, will I need a coat. The answer arrives in seconds with the
-pages it used, flags any figure it could not find in them, shows places on the
-map, and the host can read it aloud. For Edinburgh and Bengaluru there is also a
-one-minute radio briefing, with a map that follows every sentence and today's
-news changing the advice.
+Search a place and choose Visiting or Moving here. Visitors hear its stories in
+walking order. Movers hear where the station, supermarket and pharmacy are, how
+long the commute takes, what residents complain about, the rent, and what their
+salary is worth there. The map, photographs and captions follow the voice. Any
+area works: the first person to open it sees it surveyed, written, checked and
+recorded in about a minute. Every stop links its sources, and you can ask
+anything else, by typing or speaking.
 
 Built on Convex (live queries, scheduled functions, workflow, rate limiter,
-crons, file storage), with Firecrawl for live search and the day's news, Mastra
-agents that edit the briefing and answer questions, AssemblyAI for spoken
+crons, file storage), with Firecrawl for live search, rents and the day's news, Mastra
+agents that write and check the walks and answer questions, AssemblyAI for spoken
 questions, narration and transcription, and Sentry for failed jobs.

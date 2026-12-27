@@ -2,7 +2,7 @@
  * Lays spoken lines end to end with natural pauses and reports where every
  * segment and word lands on the finished track.
  */
-import type { Chapter, Word } from "../../shared/types";
+import type { ChapterId, Word } from "../../shared/types";
 import { normalizeLoudness } from "./loudness";
 import { msToSamples, samplesToMs } from "./pcm";
 
@@ -24,7 +24,7 @@ export const PAUSE_MS = {
 const SPEECH_PADDING = { beforeMs: 80, afterMs: 180 };
 
 export interface LineAudio {
-  chapter: Chapter;
+  chapter: ChapterId;
   speaker: "host" | "local";
   pcm: Int16Array;
   /** Relative to the start of `pcm`. */

@@ -5,6 +5,10 @@
 
 export type Chapter = "today" | "getting-around" | "stay" | "eat" | "living";
 
+/** A stop on a neighbourhood walk, which plays like a chapter. */
+export type StopChapter = `stop:${number}`;
+export type ChapterId = Chapter | StopChapter;
+
 export const CHAPTERS: readonly { id: Chapter; label: string }[] = [
   { id: "today", label: "Today" },
   { id: "getting-around", label: "Getting around" },
@@ -14,7 +18,16 @@ export const CHAPTERS: readonly { id: Chapter; label: string }[] = [
 ];
 
 export type PinKind =
-  "station" | "neighbourhood" | "food" | "event" | "news" | "landmark";
+  | "station"
+  | "neighbourhood"
+  | "food"
+  | "event"
+  | "news"
+  | "landmark"
+  | "grocery"
+  | "cafe"
+  | "pharmacy"
+  | "park";
 
 export type LngLat = [number, number];
 
@@ -112,7 +125,7 @@ export interface Camera {
 
 export interface Segment {
   id: string;
-  chapter: Chapter;
+  chapter: ChapterId;
   speaker: "host" | "local";
   text: string;
   startMs: number;
@@ -127,7 +140,7 @@ export interface Segment {
   sources: SourceRef[];
 }
 
-export type TrackMode = "discover" | "today";
+export type TrackMode = "discover" | "today" | "visit" | "move";
 
 export interface Track {
   mode: TrackMode;

@@ -13,6 +13,11 @@ const ICONS: Record<PinKind, string> = {
   news: '<path d="M4 10v4h3l8 4.500v-13L7 10zM8 14v5.500h3v-4M18.500 9.500a4 4 0 0 1 0 5"/>',
   landmark:
     '<path d="M3.500 8.500 12 3.500l8.500 5zM6 11.500v6M10 11.500v6M14 11.500v6M18 11.500v6M3.500 20.500h17"/>',
+  grocery:
+    '<path d="M3.500 9.500h17l-1.600 9.200a1.800 1.800 0 0 1-1.800 1.500H6.900a1.800 1.800 0 0 1-1.800-1.500zM8 9.500l3-6M16 9.500l-3-6M9.500 13v3.800M14.500 13v3.800"/>',
+  cafe: '<path d="M4.500 9.500h12v5.500a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM16.500 11h1.500a2.500 2.500 0 0 1 0 5h-1.800M8.500 3.500v2.500M12.500 3.500v2.500"/>',
+  pharmacy: '<path d="M9 3.500h6V9h5.500v6H15v5.500H9V15H3.500V9H9z"/>',
+  park: '<path d="M12 3.500 6 11h3l-4 5.500h14L15 11h3zM12 16.500v4.500"/>',
 };
 
 const KIND_NAMES: Record<PinKind, string> = {
@@ -22,6 +27,10 @@ const KIND_NAMES: Record<PinKind, string> = {
   event: "event",
   news: "news",
   landmark: "landmark",
+  grocery: "food shop",
+  cafe: "café",
+  pharmacy: "health",
+  park: "park",
 };
 
 export function createPinElement(): HTMLButtonElement {

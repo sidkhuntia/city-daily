@@ -3,7 +3,7 @@
  * exports `player: Player` and `usePlayer(): PlayerSnapshot`.
  */
 import type {
-  Chapter,
+  ChapterId,
   PronunciationClip,
   Track,
   TrackMode,
@@ -54,7 +54,7 @@ export interface Player {
   seek(positionMs: number): void;
   nextChapter(): void;
   previousChapter(): void;
-  goToChapter(chapter: Chapter): void;
+  goToChapter(chapter: ChapterId): void;
   replaySentence(): void;
   /** Pauses the briefing, plays the recording, leaves the position alone. */
   playClip(

@@ -21,6 +21,17 @@ export const rateLimiter = new RateLimiter(components.rateLimiter, {
   asksPerDay: { kind: "fixed window", rate: 200, period: 24 * HOUR },
   /** A live search costs 2 Firecrawl credits, so at most 160 a day. */
   askSearches: { kind: "fixed window", rate: 80, period: 24 * HOUR },
+  /**
+   * New walks. Each costs up to three model calls and two or three minutes of
+   * speech, and a mover's walk one web search.
+   */
+  walksPerVisitor: {
+    kind: "token bucket",
+    rate: 6,
+    period: HOUR,
+    capacity: 6,
+  },
+  walksPerDay: { kind: "fixed window", rate: 90, period: 24 * HOUR },
   /** Spoken questions and answers, on AssemblyAI's free credit. */
   voiceTokens: { kind: "fixed window", rate: 150, period: 24 * HOUR },
   spokenAnswers: { kind: "fixed window", rate: 80, period: 24 * HOUR },

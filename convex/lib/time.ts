@@ -2,6 +2,7 @@
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const HOUR_MS = 60 * 60 * 1000;
+export const MINUTE_MS = 60 * 1000;
 
 export const WEEKDAYS = [
   "Sunday",
@@ -85,4 +86,25 @@ export function ordinal(n: number): string {
 export function spokenDate(date: string): string {
   const { weekday, day } = dateParts(date);
   return `${weekday} the ${ordinal(day)}`;
+}
+
+/** Epoch ms of a clock time (8.5 is half past eight) on a date in a timezone. */
+export function zonedTime(date: string, hour: number, timezone: string) {
+  const asUtc = Date.parse(`${date}T00:00:00Z`) + hour * HOUR_MS;
+  const shown = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(new Date(asUtc));
+  const part = (type: string) =>
+    shown.find((p) => p.type === type)?.value ?? "00";
+  const offset =
+    Date.parse(
+      `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}:00Z`,
+    ) - asUtc;
+  return asUtc - offset;
 }

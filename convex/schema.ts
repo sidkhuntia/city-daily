@@ -156,7 +156,207 @@ export const questionStatus = v.union(
   v.literal("failed"),
 );
 
+export const walkKind = v.union(v.literal("visit"), v.literal("move"));
+
+const spotKind = v.union(
+  v.literal("station"),
+  v.literal("neighbourhood"),
+  v.literal("food"),
+  v.literal("event"),
+  v.literal("news"),
+  v.literal("landmark"),
+  v.literal("grocery"),
+  v.literal("cafe"),
+  v.literal("pharmacy"),
+  v.literal("park"),
+);
+
+export const photo = v.object({
+  key: v.string(),
+  src: v.string(),
+  srcSmall: v.string(),
+  width: v.number(),
+  height: v.number(),
+  alt: v.string(),
+  author: v.string(),
+  sourceUrl: v.string(),
+  license: v.string(),
+  licenseUrl: v.string(),
+  modifications: v.string(),
+});
+
+export const spot = v.object({
+  key: v.string(),
+  name: v.string(),
+  kind: spotKind,
+  coordinates: lngLat,
+  what: v.string(),
+  minutes: v.number(),
+  hours: v.optional(v.string()),
+  website: v.optional(v.string()),
+  price: v.optional(v.string()),
+  note: v.optional(v.string()),
+  article: v.optional(v.string()),
+  media: v.optional(photo),
+  source: sourceRef,
+});
+
+const transitMode = v.union(
+  v.literal("metro"),
+  v.literal("train"),
+  v.literal("tram"),
+  v.literal("bus"),
+  v.literal("ferry"),
+);
+
+export const nearby = v.object({
+  sights: v.array(spot),
+  food: v.array(spot),
+  groceries: v.array(spot),
+  services: v.array(spot),
+  stops: v.array(spot),
+  lines: v.array(v.object({ mode: transitMode, name: v.string() })),
+  counts: v.object({
+    supermarkets: v.number(),
+    otherGroceries: v.number(),
+    restaurants: v.number(),
+    cafes: v.number(),
+    pharmacies: v.number(),
+    parks: v.number(),
+  }),
+  areas: v.array(
+    v.object({ key: v.string(), name: v.string(), minutes: v.number() }),
+  ),
+});
+
+const journey = v.object({
+  from: v.string(),
+  to: v.string(),
+  minutes: v.number(),
+  legs: v.array(
+    v.object({
+      mode: v.union(transitMode, v.literal("walk"), v.literal("other")),
+      line: v.optional(v.string()),
+      minutes: v.number(),
+      to: v.optional(v.string()),
+    }),
+  ),
+});
+
+export const arrival = v.object({
+  fromAirport: v.union(journey, v.null()),
+  toCentre: v.union(journey, v.null()),
+});
+
+export const rent = v.union(
+  v.object({ summary: v.string(), sources: v.array(sourceRef) }),
+  v.literal("none"),
+);
+
+export const walkStop = v.object({
+  key: v.string(),
+  name: v.string(),
+  what: v.string(),
+  kind: spotKind,
+  coordinates: lngLat,
+  minutesFromLast: v.number(),
+  text: v.string(),
+  media: v.optional(photo),
+  sources: v.array(sourceRef),
+});
+
+/** What the writer may use about one stop. */
+export const stopEvidence = v.object({
+  spot,
+  minutesFromLast: v.number(),
+  /** Everything known about the place, in plain prose. */
+  text: v.string(),
+  sources: v.array(sourceRef),
+  media: v.optional(photo),
+});
+
+/** One spoken line and its stop. -1 opens; one past the last stop closes. */
+export const walkLine = v.object({
+  stop: v.number(),
+  text: v.string(),
+  sources: v.array(sourceRef),
+});
+
+export const walkSegment = v.object({
+  id: v.string(),
+  stop: v.number(),
+  text: v.string(),
+  startMs: v.number(),
+  endMs: v.number(),
+  words: v.array(word),
+  pinKey: v.optional(v.string()),
+  sources: v.array(sourceRef),
+});
+
+export const walkStatus = v.union(
+  v.literal("queued"),
+  v.literal("surveying"),
+  v.literal("writing"),
+  v.literal("recording"),
+  v.literal("ready"),
+  v.literal("failed"),
+);
+
+export const economy = v.object({
+  code: v.string(),
+  name: v.string(),
+  currency: v.string(),
+  ppp: v.number(),
+  year: v.string(),
+  rate: v.number(),
+});
+
 export default defineSchema({
+  /** A neighbourhood anyone has opened, and what the open maps say about it. */
+  areas: defineTable({
+    /** OpenStreetMap element, e.g. "w945061630". */
+    key: v.string(),
+    name: v.string(),
+    city: v.string(),
+    country: v.string(),
+    countryCode: v.string(),
+    timezone: v.string(),
+    center: lngLat,
+    nearby: v.optional(nearby),
+    arrival: v.optional(arrival),
+    rent: v.optional(rent),
+    surveyedAt: v.optional(v.number()),
+    /** Position on the home page. */
+    featured: v.optional(v.number()),
+  })
+    .index("by_key", ["key"])
+    .index("by_featured", ["featured"]),
+
+  /** One narrated walk per area and kind of listener. */
+  walks: defineTable({
+    areaKey: v.string(),
+    kind: walkKind,
+    status: walkStatus,
+    updatedAt: v.number(),
+    opening: v.optional(v.string()),
+    closing: v.optional(v.string()),
+    stops: v.optional(v.array(walkStop)),
+    route: v.optional(v.array(lngLat)),
+    distance: v.optional(v.number()),
+    audioStorageId: v.optional(v.id("_storage")),
+    durationMs: v.optional(v.number()),
+    segments: v.optional(v.array(walkSegment)),
+    error: v.optional(v.string()),
+  })
+    .index("by_area_and_kind", ["areaKey", "kind"])
+    .index("by_updatedAt", ["updatedAt"]),
+
+  /** Purchasing power and exchange rates for every country, one row. */
+  economies: defineTable({
+    list: v.array(economy),
+    retrievedAt: v.number(),
+  }),
+
   cities: defineTable({
     slug: v.string(),
     name: v.string(),

@@ -19,6 +19,16 @@ export function navigate(path: string) {
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 
+/** The same screen seen another way: Back should not step through these. */
+export function replacePath(path: string) {
+  window.history.replaceState(
+    window.history.state,
+    "",
+    path + window.location.search,
+  );
+  window.dispatchEvent(new PopStateEvent("popstate"));
+}
+
 /** Uses the back stack when we put the city there, so Back stays predictable. */
 export function goHome() {
   const state = window.history.state as { fromApp?: boolean } | null;

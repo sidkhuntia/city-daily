@@ -3,7 +3,7 @@
  * conversation, and rate limits keep the free tiers from running out.
  */
 import { ConvexError, v } from "convex/values";
-import { MAX_QUESTION, placeKey, type Question } from "../shared/ask";
+import { MAX_QUESTION, SESSION, placeKey, type Question } from "../shared/ask";
 import { internal } from "./_generated/api";
 import {
   internalMutation,
@@ -15,34 +15,18 @@ import type { Briefing } from "./answer/brief";
 import { cityBySlug, guideOf } from "./catalog";
 import { rateLimiter } from "./limits";
 import { sourceRef } from "./schema";
+import { areaBriefing } from "./tour/facts";
+import { areaByKey } from "./walks";
 
 export const askPlace = v.union(
   v.object({ kind: v.literal("guide"), slug: v.string() }),
-  v.object({
-    kind: v.literal("place"),
-    id: v.number(),
-    name: v.string(),
-    country: v.string(),
-    timezone: v.string(),
-    lat: v.number(),
-    lng: v.number(),
-  }),
+  v.object({ kind: v.literal("walk"), key: v.string() }),
 );
 
 /** An answer that has not arrived by now never will. */
 const ANSWER_TIMEOUT_MS = 90_000;
 const THREAD = 20;
 const HISTORY = 2;
-const SESSION = /^[\w-]{16,64}$/;
-
-function isTimezone(timezone: string): boolean {
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: timezone });
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 export const ask = mutation({
   args: { sessionId: v.string(), place: askPlace, text: v.string() },
@@ -58,14 +42,7 @@ export const ask = mutation({
     if (place.kind === "guide") {
       const city = await cityBySlug(ctx, place.slug);
       if (!city?.active) throw new ConvexError("Unknown city.");
-    } else if (
-      !Number.isSafeInteger(place.id) ||
-      !place.name.trim() ||
-      place.name.length > 80 ||
-      place.country.length > 80 ||
-      !isTimezone(place.timezone) ||
-      !(Math.abs(place.lat) <= 90 && Math.abs(place.lng) <= 180)
-    ) {
+    } else if (!(await areaByKey(ctx, place.key))?.name) {
       throw new ConvexError("Unknown place.");
     }
 
@@ -133,8 +110,12 @@ export const thread = query({
 
 /** The question and everything already stored that may help answer it. */
 export const context = internalQuery({
-  args: { questionId: v.id("questions"), citySlug: v.optional(v.string()) },
-  handler: async (ctx, { questionId, citySlug }) => {
+  args: {
+    questionId: v.id("questions"),
+    citySlug: v.optional(v.string()),
+    areaKey: v.optional(v.string()),
+  },
+  handler: async (ctx, { questionId, citySlug, areaKey }) => {
     const question = await ctx.db.get("questions", questionId);
     if (!question) return null;
     const earlier = await ctx.db
@@ -200,6 +181,12 @@ export const context = internalQuery({
         ),
         weather,
       };
+    }
+    if (areaKey) {
+      const area = await areaByKey(ctx, areaKey);
+      if (!area) return null;
+      center = area.center;
+      guide = { ...areaBriefing(area), weather: null };
     }
     return { text: question.text, history, guide, center };
   },

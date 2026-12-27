@@ -5,29 +5,25 @@ import { player } from "./player/player";
 import { HomeScreen } from "./screens/HomeScreen";
 
 const CityScreen = lazy(() => import("./screens/CityScreen"));
-const PlaceScreen = lazy(() => import("./screens/PlaceScreen"));
+const WalkScreen = lazy(() => import("./screens/WalkScreen"));
 
 export default function App() {
-  const [slug, id] = usePath().split("/").filter(Boolean);
-  const place = slug === "place" ? Number(id) : null;
-
-  useEffect(() => {
-    if (place !== null) player.stop();
-  }, [place]);
+  const [slug, area, kind] = usePath().split("/").filter(Boolean);
+  const walk = slug === "walk" ? (area ?? "") : null;
 
   useEffect(() => {
     if (slug) return;
     player.stop();
-    // Warm the city screen so a tap opens it at once.
-    void import("./screens/CityScreen");
+    // Warm the walk screen so a tap opens it at once.
+    void import("./screens/WalkScreen");
   }, [slug]);
 
   if (!slug) return <HomeScreen />;
   return (
-    <ErrorBoundary key={`${slug}/${id}`} fallback={<LoadFailed />}>
+    <ErrorBoundary key={`${slug}/${area}`} fallback={<LoadFailed />}>
       <Suspense fallback={<div className="city" />}>
-        {place !== null ? (
-          <PlaceScreen key={place} id={place} />
+        {walk !== null ? (
+          <WalkScreen slug={walk} kind={kind === "move" ? "move" : "visit"} />
         ) : (
           <CityScreen slug={slug} />
         )}

@@ -1,13 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { walkPath, type WalkKind } from "../../../shared/walk";
 import { searchPlaces, type Place } from "../../lib/places";
 import { navigate } from "../../lib/router";
 
-interface Props {
-  /** Cities with a briefing open that instead. */
-  guides: { slug: string; name: string }[];
-}
-
-export function PlaceSearch({ guides }: Props) {
+export function PlaceSearch({ kind }: { kind: WalkKind }) {
   const [name, setName] = useState("");
   const [found, setFound] = useState<{
     name: string;
@@ -25,7 +21,7 @@ export function PlaceSearch({ guides }: Props) {
           if (!abort.signal.aborted) setFound({ name: query, places: null });
         },
       );
-    }, 250);
+    }, 300);
     return () => {
       window.clearTimeout(timer);
       abort.abort();
@@ -33,13 +29,7 @@ export function PlaceSearch({ guides }: Props) {
   }, [query]);
 
   const results = query.length >= 2 ? found : null;
-
-  const open = (place: Place) => {
-    const guide = guides.find(
-      (g) => g.name.toLowerCase() === place.name.toLowerCase(),
-    );
-    navigate(guide ? `/${guide.slug}` : `/place/${place.id}`);
-  };
+  const open = (place: Place) => navigate(walkPath(place, kind));
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -49,34 +39,32 @@ export function PlaceSearch({ guides }: Props) {
 
   return (
     <form className="finder" onSubmit={submit} role="search">
-      <label htmlFor="finder-input">Going somewhere else?</label>
+      <label htmlFor="finder-input">Which neighbourhood or city?</label>
       <input
         id="finder-input"
         type="search"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        placeholder="Type any city"
+        placeholder="Try Shoreditch, Lisbon or Bandra"
         autoComplete="off"
         enterKeyHint="go"
       />
       {results && (
         <ul className="finder-results">
           {results.places?.map((place) => (
-            <li key={place.id}>
+            <li key={place.key}>
               <button type="button" onClick={() => open(place)}>
                 <span>{place.name}</span>
-                <span className="fine">
-                  {[place.region, place.country].filter(Boolean).join(", ")}
-                </span>
+                <span className="fine">{place.where}</span>
               </button>
             </li>
           ))}
           {results.places?.length === 0 && results.name === query && (
-            <li className="finder-none">No city by that name.</li>
+            <li className="finder-none">No place by that name.</li>
           )}
           {results.places === null && (
             <li className="finder-none" role="alert">
-              City search isn’t reachable. Try again.
+              Place search isn’t reachable. Try again.
             </li>
           )}
         </ul>

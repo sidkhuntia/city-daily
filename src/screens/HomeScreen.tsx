@@ -1,8 +1,12 @@
-import { useEffect } from "react";
+import { useQuery } from "convex/react";
+import { useEffect, useState } from "react";
+import { api } from "../../convex/_generated/api";
 import type { HomeCity } from "../../shared/types";
+import { walkPath, type FeaturedArea, type WalkKind } from "../../shared/walk";
 import { PlaceSearch } from "../components/ask/PlaceSearch";
 import { PlayIcon, WeatherGlyph } from "../components/Icons";
 import { Photo } from "../components/Photo";
+import { KindSwitch } from "../components/walk/KindSwitch";
 import { Wordmark } from "../components/Wordmark";
 import { loadBriefing } from "../lib/briefing";
 import { useCityData, useHomeData } from "../lib/data";
@@ -10,6 +14,7 @@ import { dateIn, localTime, longDate, spokenLength } from "../lib/format";
 import { useAfter, useNow, useOnline } from "../lib/hooks";
 import { requestPlay } from "../lib/intent";
 import { navigate } from "../lib/router";
+import { rememberedKind, rememberKind } from "../lib/walk";
 import { describeWeather, useWeather } from "../lib/weather";
 import { player } from "../player/player";
 
@@ -43,7 +48,7 @@ function CityTile({
 
   return (
     <li className="tile-cell">
-      <h2 className="sr-only">{city.name}</h2>
+      <h3 className="sr-only">{city.name}</h3>
       <button type="button" className="tile" onClick={open}>
         <span className="tile-photo">
           <Photo asset={hero} eager={eager} />
@@ -84,33 +89,131 @@ function CityTile({
   );
 }
 
-function Masthead({ date }: { date: string | null }) {
+/** One neighbourhood whose walk is already recorded. */
+function WalkTile({
+  area,
+  kind,
+  now,
+  eager,
+}: {
+  area: FeaturedArea;
+  kind: WalkKind;
+  now: number;
+  eager: boolean;
+}) {
+  const walk = area.walks.find((w) => w.kind === kind);
+  return (
+    <li className="tile-cell">
+      <button
+        type="button"
+        className="tile walk-tile"
+        onClick={() => navigate(walkPath(area, kind))}
+      >
+        <span className="tile-photo">
+          <Photo asset={area.hero} eager={eager} alt="" />
+        </span>
+        <span className="tile-text">
+          <span className="tile-title">
+            <span className="tile-city">{area.name}</span>
+            <span className="tile-country">
+              {[area.city, area.country].filter(Boolean).join(", ")}
+            </span>
+          </span>
+          <span className="tile-facts">
+            {walk && <span>{spokenLength(walk.durationMs)} walk</span>}
+            <span>
+              <span className="sr-only">Local time </span>
+              {localTime(area.timezone, now)}
+            </span>
+          </span>
+          {area.highlights.length > 0 && (
+            <span className="tile-teaser">{area.highlights.join(", ")}</span>
+          )}
+        </span>
+      </button>
+    </li>
+  );
+}
+
+function Walks({ now }: { now: number }) {
+  const [kind, setKind] = useState<WalkKind>(rememberedKind);
+  const featured = useQuery(api.walks.featured);
+  const ready = featured?.filter((a) => a.walks.some((w) => w.kind === kind));
+
+  const choose = (next: WalkKind) => {
+    setKind(next);
+    rememberKind(next);
+  };
+
+  return (
+    <section className="walks" aria-label="Neighbourhood walks">
+      <div className="walks-start">
+        <KindSwitch kind={kind} onChange={choose} />
+        <PlaceSearch kind={kind} />
+      </div>
+      {!featured && <Skeleton />}
+      {ready && ready.length > 0 && (
+        <ul className="tiles walk-tiles" aria-label="Walks ready to play">
+          {ready.map((area, i) => (
+            <WalkTile
+              key={area.key}
+              area={area}
+              kind={kind}
+              now={now}
+              eager={i < 3}
+            />
+          ))}
+        </ul>
+      )}
+      {ready && ready.length > 0 && (
+        <p className="fine walks-credit">
+          Photographs:{" "}
+          {ready
+            .filter((a) => a.hero)
+            .map(({ key, name, hero }, i) => (
+              <span key={key}>
+                {i > 0 && "; "}
+                {name} by{" "}
+                <a href={hero?.sourceUrl} target="_blank" rel="noreferrer">
+                  {hero?.author}
+                </a>{" "}
+                (
+                <a href={hero?.licenseUrl} target="_blank" rel="noreferrer">
+                  {hero?.license}
+                </a>
+                )
+              </span>
+            ))}
+          .
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Masthead() {
   return (
     <header className="masthead">
       <h1>
         <Wordmark />
       </h1>
-      <div className="masthead-side">
-        {date && <p className="masthead-date">{longDate(date)}</p>}
-        <p className="masthead-line">
-          Hear a city’s briefing, then ask it anything.
-        </p>
-      </div>
+      <p className="masthead-side masthead-line">
+        A narrated walk through any neighbourhood, for a visit or a move.
+      </p>
     </header>
   );
 }
 
 function Skeleton() {
   return (
-    <ul className="tiles" data-count="2" aria-hidden="true">
-      {[0, 1].map((i) => (
+    <ul className="tiles walk-tiles" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
         <li key={i} className="tile-cell">
-          <div className="tile">
+          <div className="tile walk-tile">
             <span className="tile-photo skeleton" />
             <span className="tile-text">
               <span className="skeleton skeleton-title" />
               <span className="skeleton skeleton-line" />
-              <span className="skeleton skeleton-line short" />
             </span>
           </div>
         </li>
@@ -127,78 +230,47 @@ export function HomeScreen() {
   const cities = data
     ? [...data].sort((a, b) => a.city.order - b.city.order)
     : undefined;
-  const date = cities?.length
-    ? cities.reduce(
-        (latest, c) =>
-          c.edition.localDate > latest ? c.edition.localDate : latest,
-        "",
-      )
-    : null;
 
   useEffect(() => {
-    document.title = "City Daily: hear a city before you arrive";
+    document.title = "City Daily: walk a neighbourhood before you arrive";
   }, []);
 
   return (
     <div className="home">
-      <Masthead date={date} />
+      <Masthead />
       <main>
         {!online && (
           <p className="notice wide" role="status">
-            You’re offline.{" "}
-            {cities
-              ? "Briefings that haven’t downloaded may not play."
-              : "Reconnect to see today’s editions."}
+            You’re offline. Reconnect to open a walk.
           </p>
         )}
-        {!cities && (
-          <>
-            <Skeleton />
-            <p className="sr-only" role="status">
-              Loading today’s editions
-            </p>
-            {slow && online && (
-              <p className="notice wide" role="status">
-                Still trying to reach the newsroom.{" "}
-                <button
-                  type="button"
-                  className="text-button"
-                  onClick={() => window.location.reload()}
-                >
-                  Try again
-                </button>
-              </p>
-            )}
-          </>
-        )}
-        {cities?.length === 0 && (
-          <div className="empty">
-            <p className="empty-title">No editions yet</p>
-            <p>
-              The first briefing is still being prepared. This page updates by
-              itself when it arrives.
-            </p>
-          </div>
+        <Walks now={now} />
+        {!cities && slow && online && (
+          <p className="notice wide" role="status">
+            Still trying to reach the server.{" "}
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => window.location.reload()}
+            >
+              Try again
+            </button>
+          </p>
         )}
         {cities && cities.length > 0 && (
-          <ul className="tiles" data-count={Math.min(cities.length, 6)}>
-            {cities.map((entry, i) => (
-              <CityTile
-                key={entry.city.slug}
-                entry={entry}
-                now={now}
-                eager={i < 3}
-              />
-            ))}
-          </ul>
-        )}
-        {cities && (
-          <PlaceSearch
-            guides={cities.map(({ city }) => ({
-              slug: city.slug,
-              name: city.name,
-            }))}
-          />
+          <section className="radio" aria-labelledby="radio-title">
+            <h2 id="radio-title">Daily radio briefings</h2>
+            <ul className="tiles" data-count={Math.min(cities.length, 6)}>
+              {cities.map((entry) => (
+                <CityTile
+                  key={entry.city.slug}
+                  entry={entry}
+                  now={now}
+                  eager={false}
+                />
+              ))}
+            </ul>
+          </section>
         )}
       </main>
       <footer className="home-footer">
@@ -223,17 +295,38 @@ export function HomeScreen() {
           </p>
         )}
         <p>
-          Every briefing lists its sources. Weather by{" "}
-          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
-            Open-Meteo
-          </a>
-          . The host voice is synthetic. Map data ©{" "}
+          Every walk and briefing lists its sources, and the host voice is
+          synthetic. Map data ©{" "}
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
             rel="noreferrer"
           >
             OpenStreetMap contributors
+          </a>
+          . Text from Wikipedia and Wikivoyage under{" "}
+          <a
+            href="https://creativecommons.org/licenses/by-sa/4.0/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY-SA 4.0
+          </a>
+          , rewritten for the ear. Timetables by{" "}
+          <a href="https://transitous.org/" target="_blank" rel="noreferrer">
+            Transitous
+          </a>
+          , prices by the{" "}
+          <a
+            href="https://data.worldbank.org/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            World Bank
+          </a>
+          , weather by{" "}
+          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+            Open-Meteo
           </a>
           .
         </p>

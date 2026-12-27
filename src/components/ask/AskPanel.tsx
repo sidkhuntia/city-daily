@@ -20,9 +20,11 @@ interface Props {
   /** Places on the map an answer can point to. */
   pins?: { key: string; name: string }[];
   onShowPin?: (key: string) => void;
+  /** First questions to offer. */
+  suggestions?: string[];
 }
 
-const suggestions = (city: string) => [
+const usual = (city: string) => [
   "Is anything closed or disrupted today?",
   `How do I get into ${city} from the airport?`,
   "What’s on this week?",
@@ -34,7 +36,13 @@ const PENDING = {
   writing: "Writing the answer",
 };
 
-export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
+export function AskPanel({
+  place,
+  cityName,
+  pins = [],
+  onShowPin,
+  suggestions = usual(cityName),
+}: Props) {
   const session = sessionId();
   const thread = useQuery(api.ask.thread, {
     sessionId: session,
@@ -113,7 +121,7 @@ export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
 
   const next =
     thread?.length === 0
-      ? suggestions(cityName)
+      ? suggestions
       : last?.status === "answered"
         ? last.followUps
         : [];

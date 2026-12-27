@@ -3,22 +3,17 @@ import type { SourceRef } from "./types";
 
 export const MAX_QUESTION = 300;
 
-/** A city with a briefing, or any other place found by name in the browser. */
+/** A city with a radio briefing, or a neighbourhood that has been surveyed. */
 export type AskPlace =
   | { kind: "guide"; slug: string }
   | {
-      kind: "place";
-      /** Open-Meteo geocoding id. */
-      id: number;
-      name: string;
-      country: string;
-      timezone: string;
-      lat: number;
-      lng: number;
+      kind: "walk";
+      /** OpenStreetMap area key, e.g. "w945061630". */
+      key: string;
     };
 
 export const placeKey = (place: AskPlace): string =>
-  place.kind === "guide" ? place.slug : `place-${place.id}`;
+  place.kind === "guide" ? place.slug : `walk-${place.key}`;
 
 export type QuestionStatus = "searching" | "writing" | "answered" | "failed";
 
@@ -38,3 +33,6 @@ export interface Question {
   /** The answer read aloud in the host's voice, once someone asked for it. */
   speechUrl: string | null;
 }
+
+/** The shape of a browser's random session id. */
+export const SESSION = /^[\w-]{16,64}$/;

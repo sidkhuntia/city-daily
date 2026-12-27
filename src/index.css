@@ -611,58 +611,449 @@
     padding: 0.625rem 0;
   }
 
-  .place {
+  /* ---------- Neighbourhood walks ---------- */
+
+  .walks-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .walks-start .modes {
+    box-shadow: none;
+  }
+  .walks-start .finder {
+    flex: 1 1 20rem;
+    max-width: 44rem;
+    margin-top: 0;
+  }
+  .walk-tiles {
+    --photo-h: clamp(170px, 27svh, 280px);
+  }
+  .walk-tile .tile-city {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+  .walk-tile .tile-teaser {
+    font-size: var(--m);
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .walks-credit {
+    margin: 1.25rem 0 0;
+  }
+  .radio {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-ink);
+  }
+  .radio > h2,
+  .walk-section > h2 {
+    margin: 0 0 0.75rem;
+    font-size: var(--l);
+    font-weight: 750;
+    line-height: 1.2;
+  }
+  .radio .tiles {
+    --photo-h: clamp(170px, 24svh, 260px);
+  }
+  .radio .tile-city {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+  .radio .tile-teaser {
+    font-size: var(--m);
+  }
+  @media (min-width: 640px) {
+    .walk-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .walk-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .walk {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "map" "ask";
     align-content: start;
+    min-height: 100dvh;
+    padding-bottom: var(--dock, 0px);
   }
-  .place-head {
-    grid-area: head;
-    padding: 0.5rem 1rem 1rem;
+  .walk-head {
+    padding: calc(0.25rem + env(safe-area-inset-top)) 1rem 0.75rem;
   }
-  .place-map {
-    grid-area: map;
+  .walk-head .rail-city {
+    font-size: clamp(2.25rem, 9.5vw, 3.75rem);
+  }
+  .walk-head .modes {
+    margin-top: 0.75rem;
+    box-shadow: none;
+  }
+  .walk-map {
     position: relative;
-    height: 32svh;
+    height: 34svh;
+    overflow: hidden;
+    background: #e9eeec;
   }
-  .place-ask {
-    grid-area: ask;
-    padding: 1rem 1rem 0;
-  }
-  .forecast {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin: 0.875rem 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--s);
-  }
-  .forecast li {
+  .walk-over {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.125rem;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem 2.25rem;
+    pointer-events: none;
   }
+  .walk-over > * {
+    pointer-events: auto;
+  }
+  .walk-recentre {
+    min-height: 2.75rem;
+    background: var(--color-paper);
+    box-shadow: var(--shadow);
+    font-size: var(--s);
+  }
+  .walk-over .captions {
+    box-sizing: content-box;
+    height: calc(var(--l) * 1.42 * 2);
+    width: min(100% - 3rem, 44rem);
+    padding: 0 1.5rem;
+    border: solid var(--color-paper);
+    border-width: 0.875rem 0;
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow);
+  }
+  .walk .walk-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+  }
+  .walk-tabs button {
+    min-height: 2.75rem;
+  }
+  .walk-body {
+    padding: 1rem 1rem 2rem;
+  }
+  .walk-body .ask-form {
+    bottom: var(--dock, 0px);
+  }
+  .walk-body > p {
+    margin: 0 0 1rem;
+  }
+  .walk-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    padding: 0.375rem 0.75rem calc(0.375rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-hairline);
+    background: var(--color-paper);
+  }
+  .walk-dock .captions {
+    height: calc(var(--l) * 1.42 * 2);
+    margin: 0.25rem 0.25rem 0.375rem;
+  }
+  .walk-controls {
+    display: flex;
+    flex-direction: column;
+  }
+  .walk-controls[hidden] {
+    display: none;
+  }
+  .walk-dock > .start-button {
+    display: flex;
+    width: fit-content;
+    margin: 0.25rem auto;
+  }
+  .walk-controls .transport {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto;
+  }
+
+  .walk-lead,
+  .walk-opening,
+  .stop-text {
+    font-family: var(--font-serif);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .walk-lead {
+    margin: 0 0 0.75rem;
+  }
+  .walk-opening {
+    font-size: var(--l);
+    line-height: 1.35;
+  }
+  .walk-section {
+    margin-top: 1.5rem;
+  }
+  .walk-section:first-child {
+    margin-top: 0;
+  }
+  .walk-progress {
+    margin-bottom: 1.5rem;
+  }
+  .walk-progress ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .walk-progress li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 650;
+  }
+  .walk-progress li[data-state="next"] {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+
+  .stops,
+  .spots,
+  .legs,
+  .areas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stops > li,
+  .spots > li {
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--color-hairline);
+    scroll-margin: 4.5rem 0 1rem;
+  }
+  .spots > li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .stops .now-photo {
+    height: clamp(11rem, 26dvh, 20rem);
+    margin-bottom: 0.75rem;
+  }
+  .stop,
+  .spot {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: 100%;
+    min-height: 2.75rem;
+    text-align: left;
+  }
+  .spot {
+    align-items: flex-start;
+  }
+  .stop:hover .spot-name,
+  .spot:hover .spot-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .stop[aria-current="step"] .spot-name,
+  .spot[aria-pressed="true"] .spot-name {
+    background: var(--color-signal);
+    box-shadow: 0 0 0 3px var(--color-signal);
+  }
+  .spot-photo {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-water);
+  }
+  .spot-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .spot-name {
+    font-weight: 750;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .spot-note {
+    margin-top: 0.25rem;
+    font-family: var(--font-serif);
+  }
+  .stop-text {
+    margin: 0.5rem 0 0;
+  }
+  .spot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0.25rem 0 0;
+    overflow-wrap: anywhere;
+  }
+  .spot-links a {
+    padding: 0.25rem 0;
+  }
+  .areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .areas .secondary-button {
+    border-color: var(--color-hairline);
+    font-size: var(--s);
+  }
+
+  .legs li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .leg-mode {
+    flex: none;
+    font-weight: 750;
+  }
+  .leg-to {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .leg-time {
+    flex: none;
+    color: var(--color-muted);
+    font-size: var(--s);
+    font-variant-numeric: tabular-nums;
+  }
+  .lines {
+    margin: 0;
+  }
+  .lines > div {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .lines dt {
+    flex: none;
+    width: 3.5rem;
+    font-weight: 750;
+  }
+  .lines dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .converter {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+  }
+  .converter label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    font-size: var(--s);
+    font-weight: 650;
+  }
+  .converter select,
+  .converter input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 12px;
+    background: #fff;
+    font: inherit;
+    font-size: var(--m);
+    font-weight: 400;
+  }
+  .worth {
+    margin: 1rem 0;
+  }
+  .worth > div + div {
+    margin-top: 0.75rem;
+  }
+  .worth dt {
+    font-family: var(--font-serif);
+  }
+  .worth dd {
+    margin: 0;
+    font-size: var(--l);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+
   @media (min-width: 1024px) {
-    .place {
-      grid-template-columns: clamp(23rem, 31vw, 28rem) minmax(0, 1fr);
-      grid-template-rows: auto minmax(0, 1fr);
-      grid-template-areas: "head map" "ask map";
+    .walk {
+      grid-template-columns: clamp(25rem, 34vw, 31rem) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      grid-template-areas: "head map" "tabs map" "body map" "dock dock";
+      align-content: stretch;
       height: 100dvh;
+      padding-bottom: 0;
     }
-    .place-head,
-    .place-ask {
-      border-right: 1px solid var(--color-hairline);
-      padding-inline: 1.5rem;
+    .walk-head {
+      grid-area: head;
+      padding: 0.5rem 1.5rem 0.75rem;
     }
-    .place-map {
+    .walk-map {
+      grid-area: map;
       height: auto;
+      border-left: 1px solid var(--color-hairline);
     }
-    .place-ask {
+    .walk .walk-tabs {
+      position: static;
+      flex-wrap: wrap;
+      grid-area: tabs;
+      padding: 0 1.25rem 0.625rem;
+    }
+    .walk-tabs button {
+      min-height: 2.375rem;
+      padding: 0 0.625rem;
+    }
+    .walk-body {
+      grid-area: body;
       overflow-y: auto;
       overscroll-behavior: contain;
+      padding: 1rem 1.5rem 2rem;
+    }
+    .walk-dock {
+      position: static;
+      grid-area: dock;
+      padding: 0.625rem 1.5rem;
+    }
+    .walk-controls {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .walk-controls .transport {
+      width: auto;
+      max-width: none;
+      margin: 0;
+      gap: 0.375rem;
+    }
+    .walk-body .ask-form {
+      bottom: -2rem;
     }
   }
 

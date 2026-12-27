@@ -56,19 +56,9 @@ describe("asking", () => {
     await expect(
       ask({ place: { kind: "guide", slug: "nowhere" } }),
     ).rejects.toThrow("Unknown city");
-    await expect(
-      ask({
-        place: {
-          kind: "place",
-          id: 1,
-          name: "X",
-          country: "Y",
-          timezone: "Not/AZone",
-          lat: 0,
-          lng: 0,
-        },
-      }),
-    ).rejects.toThrow("Unknown place");
+    await expect(ask({ place: { kind: "walk", key: "w404" } })).rejects.toThrow(
+      "Unknown place",
+    );
   });
 
   test("one browser cannot ask without pause", async () => {

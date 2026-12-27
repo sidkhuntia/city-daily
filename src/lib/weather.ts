@@ -28,7 +28,9 @@ export function describeWeather(code: number): {
 
 const asked = new Map<string, Promise<Weather | null>>();
 
-function askForecast(city: City): Promise<Weather | null> {
+type WeatherPlace = Pick<City, "slug" | "center" | "timezone">;
+
+function askForecast(city: WeatherPlace): Promise<Weather | null> {
   let answer = asked.get(city.slug);
   if (!answer) {
     answer = fetch(forecastUrl(city.center, city.timezone))
@@ -46,7 +48,7 @@ function askForecast(city: City): Promise<Weather | null> {
  * coordinates are sent.
  */
 export function useWeather(
-  city: City | undefined,
+  city: WeatherPlace | undefined,
   stored: Weather | null | undefined,
 ): Weather | null {
   const [asked, setAsked] = useState<{ slug: string; weather: Weather } | null>(

@@ -18,6 +18,7 @@
     "@fontsource-variable/bricolage-grotesque": "^6.0.0",
     "@fontsource-variable/newsreader": "^6.0.0",
     "@mastra/core": "^1.91.0",
+    "@photostructure/tz-lookup": "^11.8.0",
     "assemblyai": "^4.45.0",
     "convex": "^1.52.0",
     "firecrawl": "^4.61.0",
