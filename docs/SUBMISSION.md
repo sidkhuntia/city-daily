@@ -13,5 +13,5 @@ works with your eyes closed, and every fact has a source.
 
 Built on Convex (workflow, rate limiter, crons, file storage, live queries),
 with Firecrawl for the day's news, Mastra editor agents, and AssemblyAI for
-narration and transcription. Editions are prepared ahead of time, so the app
+narration and transcription, and Sentry for failed jobs. Editions are prepared ahead of time, so the app
 keeps working when an AI provider is down.

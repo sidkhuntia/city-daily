@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set; AssemblyAI speech to text and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-27T16:00:00Z
+- **Last updated:** 2026-12-27T16:20:00Z
 
 ## Partner evidence
 
@@ -21,11 +21,11 @@
 - **Firecrawl:** fetches the day's local pages for each city, cached and on a daily credit budget (`convex/sources/firecrawl.ts`, `convex/sources/gather.ts`)
 - **Mastra:** news, city and guide editor agents with structured output, a number check and a standards editor that compares each claim with its source (`convex/editorial/agents.ts`, `convex/editorial/run.ts`)
 - **AssemblyAI:** host narration with word timings, and transcription of the human recordings (`convex/audio/speech.ts`, `convex/audio/transcribe.ts`)
-- **Sentry:** reports failed generation jobs from the server, off until `SENTRY_DSN` is set (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
+- **Sentry:** reports failed generation jobs from the server; a test event from production arrived (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
 
 AssemblyAI narrates the production editions. Firecrawl and Mastra (on Groq) have
-run end to end against live keys on the development deployment. Sentry is wired
-in code and has no DSN yet.
+run end to end against live keys on the development deployment. Sentry is set on
+both deployments.
 
 ## The project
 
@@ -133,3 +133,9 @@ Deployed to Convex and to Cloudflare at citydaily.sidkhuntia.in. Added the
 standards editor and the hold on hand-checked briefings, a browser fallback for
 weather, and a 404 with recovery for code files that fail to load
 (`convex/editorial/`, `convex/jobs.ts`, `src/lib/weather.ts`, `worker/index.js`).
+
+### 2026-12-27 - working tree
+Created the Sentry project, set its DSN on both Convex deployments and sent a
+test event from production, which showed up as an issue
+(`convex/monitoring.ts`). No browser-side reporting.
+

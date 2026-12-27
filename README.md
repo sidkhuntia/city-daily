@@ -35,7 +35,7 @@ MapLibre over OpenFreeMap        one audio element drives captions, map and phot
   dates are checked against the sources.
 - **AssemblyAI** narrates the host with word timings and transcribes the
   recordings.
-- **Sentry** receives server job failures when a DSN is set.
+- **Sentry** receives failed generation jobs from the server.
 
 A standards editor reads generated claims against their sources, and
 hand-checked briefings are held until their dated events pass. Build details and
