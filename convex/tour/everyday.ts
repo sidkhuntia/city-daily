@@ -4,6 +4,7 @@
  */
 import type { SourceRef } from "../../shared/types";
 import type { Arrival, Nearby, Spot } from "../../shared/walk";
+import { legible } from "./places";
 
 export const TRANSIT_SOURCE: SourceRef = {
   title: "Public transport routes",
@@ -80,7 +81,7 @@ function others(
   const names = list
     .filter((o) => o.what === spot.what && o.name !== spot.name)
     .filter((o, i, all) => all.findIndex((x) => x.name === o.name) === i)
-    .filter((o) => o.name.length <= 36)
+    .filter((o) => o.name.length <= 36 && legible(o.name))
     .slice(0, most)
     .map((o) => `${o.name}, ${walkOf(o.minutes)} from the middle of the area`);
   return names.length > 0 ? `${say} ${names.join(", or ")}.` : "";
@@ -124,7 +125,7 @@ function station(
     );
   }
   const next = nearby.stops.find(
-    (s) => s.name !== spot.name && s.what === spot.what,
+    (s) => s.name !== spot.name && s.what === spot.what && legible(s.name),
   );
   if (lines.length < 3 && next) {
     lines.push(
@@ -141,6 +142,7 @@ export function everyday(
   arrival: Arrival | null,
   city: string,
 ): { text: string; sources: SourceRef[] } | null {
+  if (spot.kind === "park" && spot.article) return null;
   const { counts } = nearby;
   const sources: SourceRef[] = [];
   const hours = spokenHours(spot.hours) ?? "";

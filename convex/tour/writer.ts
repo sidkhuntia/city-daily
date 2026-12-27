@@ -145,7 +145,11 @@ export const writeWalk = internalAction({
     ];
     const spoken = stops.map((stop, i) => {
       const story =
-        composed[i]?.text ?? (said(told.indexOf(i) + 1) || fallback(stop.text));
+        composed[i]?.text ??
+        (said(told.indexOf(i) + 1) ||
+          fallback(
+            stop.spot.article ? stop.text : (stop.spot.note ?? stop.text),
+          ));
       const text =
         `${leadIn(i, stops.length, { name: stop.spot.name, minutesFromLast: stop.minutesFromLast })} ${story}`.trim();
       const sources = [...stop.sources, ...(composed[i]?.sources ?? [])];

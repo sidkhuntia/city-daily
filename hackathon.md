@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text (streaming for spoken questions) and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-27T17:55:00Z
+- **Last updated:** 2026-12-27T18:15:45Z
 
 ## Partner evidence
 
@@ -97,7 +97,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 147 tests covering who may open a walk, stop choice, opening
+**Tests.** `pnpm test` runs 149 tests covering who may open a walk, stop choice, opening
 hours, invented facts being dropped, timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place, and who may ask

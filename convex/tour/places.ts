@@ -635,7 +635,10 @@ export function moveStops(nearby: Nearby): Spot[] {
     food.find((s) => s.kind === "cafe" && legible(s.name)),
     pick(services, "Park", "Library"),
     sights.find((s) => legible(s.name) && (s.note?.length ?? 0) >= 20),
-  ].filter((s) => s !== undefined);
+  ]
+    .filter((s) => s !== undefined)
+    // A famous park is also a sight, and that entry has its story.
+    .map((s) => sights.find((o) => o.key === s.key) ?? s);
   return chosen.filter(
     (s, i) =>
       chosen.findIndex((o) => o.key === s.key || o.name === s.name) === i,

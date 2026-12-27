@@ -164,7 +164,27 @@ describe("what a mover hears", () => {
     expect(said?.text).toContain("try Lidl, 6 minutes");
   });
 
+  test("names a listener cannot read are not offered", () => {
+    const shop = spot({ kind: "pharmacy", what: "Pharmacy", name: "Boots" });
+    const other = spot({ what: "Pharmacy", name: "あけぼの薬局" });
+    const said = everyday(
+      shop,
+      { ...empty, services: [shop, other] },
+      null,
+      "Tokyo",
+    );
+    expect(said?.text).not.toContain("薬");
+  });
+
   test("a place with a story is left to the writer", () => {
+    expect(
+      everyday(
+        spot({ kind: "park", article: "Lalbagh" }),
+        nearby,
+        null,
+        "Bengaluru",
+      ),
+    ).toBeNull();
     expect(everyday(spot({}), nearby, null, "Berlin")).toBeNull();
   });
 
@@ -252,6 +272,11 @@ describe("only what the source says is read out", () => {
       "1.1",
       "1.2",
     ]);
+  });
+
+  test("a stop does not open with someone the listener has not met", () => {
+    const all = [{ stop: 1, id: "1.1", text: "She was arrested in 1943." }];
+    expect(standing(all, new Set(["1.1"]))).toEqual([]);
   });
 
   test("the closing figures come from data", () => {
