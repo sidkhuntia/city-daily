@@ -296,10 +296,18 @@ export const surveyArea = internalAction({
   },
 });
 
-/** The next Monday to Friday, so a commute is planned on a working day. */
-export function nextWeekday(timezone: string, now: number): string {
-  let date = addDays(localDate(timezone, now), 1);
-  while (/^S/.test(dateParts(date).weekday)) date = addDays(date, 1);
+/**
+ * A plain Wednesday at least a week ahead. The days around Christmas and New
+ * Year run on holiday timetables, which would misstate an ordinary commute.
+ */
+export function ordinaryDay(timezone: string, now: number): string {
+  let date = addDays(localDate(timezone, now), 7);
+  while (
+    !/^W/.test(dateParts(date).weekday) ||
+    /-(12-(1[89]|2\d|3\d)|01-0[1-5])$/.test(date)
+  ) {
+    date = addDays(date, 1);
+  }
   return date;
 }
 
@@ -311,7 +319,7 @@ export const planArrival = internalAction({
     const area = await areaOf(ctx, key);
     if (area.arrival?.fromAirport || area.arrival?.toCentre) return null;
     const here = { name: area.name, at: area.center as LngLat };
-    const day = nextWeekday(area.timezone, Date.now());
+    const day = ordinaryDay(area.timezone, Date.now());
     const result: Arrival = { fromAirport: null, toCentre: null };
 
     const airport = nearestAirport(here.at);

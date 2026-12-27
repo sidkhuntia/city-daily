@@ -16,13 +16,13 @@ import {
 } from "./places";
 
 const AGENT = "neighbourhood-walks/1.0";
-/** The main service, two independent mirrors, then the main one's machines. */
+/**
+ * Public map servers whose owners allow use in any project. The best known
+ * one, overpass-api.de, is for people editing the map, so it is not asked.
+ */
 const OVERPASS = [
-  "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-  "https://z.overpass-api.de/api/interpreter",
-  "https://lz4.overpass-api.de/api/interpreter",
+  "https://maps.vk.com/osm/tools/overpass/api/interpreter",
 ];
 
 async function getJson<T>(url: string, init: RequestInit = {}, ms = 12_000) {
@@ -41,15 +41,13 @@ async function getJson<T>(url: string, init: RequestInit = {}, ms = 12_000) {
 export async function readMap(query: string): Promise<OsmElement[]> {
   const failures: string[] = [];
   const started = Date.now();
-  for (const [i, server] of [...OVERPASS, OVERPASS[0]].entries()) {
-    // The main server refuses overlapping requests; a short wait clears it.
-    if (i === OVERPASS.length) await new Promise((r) => setTimeout(r, 5000));
+  for (const server of OVERPASS) {
     try {
       const body = await getJson<{ elements?: OsmElement[]; remark?: string }>(
         server,
         { method: "POST", body: new URLSearchParams({ data: query }) },
         // One server sometimes hangs while the next would answer in a second.
-        18_000,
+        22_000,
       );
       if (body.elements?.length || !body.remark) {
         console.log(

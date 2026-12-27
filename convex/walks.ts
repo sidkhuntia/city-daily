@@ -217,13 +217,25 @@ export const open = mutation({
 
 /** Makes (or remakes) a walk for the front page. Run from the command line. */
 export const feature = internalMutation({
-  args: { key: v.string(), kind: walkKind, order: v.number() },
+  args: {
+    key: v.string(),
+    kind: walkKind,
+    order: v.number(),
+    resurvey: v.optional(v.boolean()),
+  },
   returns: v.null(),
-  handler: async (ctx, { key, kind, order }) => {
+  handler: async (ctx, { key, kind, order, resurvey }) => {
     if (!AREA_KEY.test(key)) throw new Error(`${key} is not an area key`);
     const row = await areaByKey(ctx, key);
-    if (row) await ctx.db.patch("areas", row._id, { featured: order });
-    else {
+    if (row) {
+      // Survey again: the point of remaking a walk is fresh facts.
+      await ctx.db.patch("areas", row._id, {
+        featured: order,
+        ...(resurvey
+          ? { name: "", nearby: undefined, arrival: undefined }
+          : {}),
+      });
+    } else {
       // Filled in by the survey; the order is kept.
       await ctx.db.insert("areas", {
         key,
@@ -362,6 +374,11 @@ export const fail = internalMutation({
   handler: async (ctx, { key, kind, error }) => {
     const row = await walkOf(ctx, key, kind);
     if (!row || row.status === "ready") return null;
+    // Remaking a walk failed before its text was touched: the old one stands.
+    if (row.audioStorageId && /^(queued|surveying)$/.test(row.status)) {
+      await ctx.db.patch("walks", row._id, { status: "ready" });
+      return null;
+    }
     await ctx.db.patch("walks", row._id, {
       status: "failed",
       error: error.slice(0, 500),

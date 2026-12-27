@@ -184,7 +184,7 @@ const DULL_AMENITY =
 const DULL_BUILDING =
   /^(office|commercial|apartments|residential|school|hospital)$/;
 const DULL_DESCRIPTION =
-  /\b(research|laborator(?:y|ies)|agency|headquarters|company|manufacturer|institute|ministry|railway station|metro station|bus station|school|hospital|hotel)\b/i;
+  /\b(research|laborator(?:y|ies)|agency|headquarters|company|manufacturer|institute|ministry|railway station|metro station|bus station|school|hospital|hotel|charity|charities|charitable)\b/i;
 
 const TEMPLES: Record<string, string> = {
   christian: "Church",
@@ -367,6 +367,15 @@ export interface Listing {
   source: SourceRef;
 }
 
+/** Guidebook prices are templates, such as {{EUR|5}}. */
+const MONEY_SIGNS: Record<string, string> = {
+  EUR: "€",
+  GBP: "£",
+  USD: "US$",
+  JPY: "¥",
+  INR: "₹",
+};
+
 /** Wikitext to plain words. */
 export function plainText(wikitext: string): string {
   return wikitext
@@ -374,6 +383,11 @@ export function plainText(wikitext: string): string {
     .replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "")
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
     .replace(/\[https?:\S+\s*([^\]]*)\]/g, "$1")
+    .replace(
+      /\{\{\s*([A-Z]{3})\s*\|\s*([^{}|]+)[^{}]*\}\}/g,
+      (_, code: string, amount: string) =>
+        `${MONEY_SIGNS[code] ?? `${code} `}${amount.trim()}`,
+    )
     .replace(/\{\{[^{}]*\}\}/g, "")
     .replace(/'{2,}/g, "")
     .replace(/<[^>]+>/g, " ")

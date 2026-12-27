@@ -97,7 +97,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 146 tests covering who may open a walk, stop choice, opening
+**Tests.** `pnpm test` runs 147 tests covering who may open a walk, stop choice, opening
 hours, invented facts being dropped, timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place, and who may ask
@@ -130,7 +130,10 @@ private browser session, sound started about 50 ms after tapping a city.
   it now has to give a quote for each, which code looks up.
 - A model writing about shops invented tiny tables and carts in narrow lanes, so
   code words those stops from map data.
-- The main map server refused the backend's address; two mirrors take over.
+- The best-known map server turned out to be reserved for map editors, so walks
+  use two public servers that allow any project.
+- Airport times were planned on a bank holiday timetable and came out twice as
+  long; journeys now use an ordinary Wednesday.
 - An answer gave the airport route in the wrong direction; the reverse trip is
   now spelled out for it.
 

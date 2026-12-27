@@ -14,7 +14,7 @@ import { zonedTime } from "../lib/time";
 import { wayBack } from "./facts";
 import { everyday, listed, spokenHours } from "./everyday";
 import { metresBetween, shortestOrder, walkMinutes } from "./geo";
-import { moveStops, readableHours, visitStops } from "./places";
+import { moveStops, plainText, readableHours, visitStops } from "./places";
 import {
   closingLines,
   screen,
@@ -22,7 +22,7 @@ import {
   vouched,
   type WalkBrief,
 } from "./script";
-import { nextWeekday } from "./survey";
+import { ordinaryDay } from "./survey";
 
 const source: SourceRef = {
   title: "Map",
@@ -303,9 +303,11 @@ describe("money", () => {
 
 describe("dates and addresses", () => {
   test("commutes are planned for a working day at local time", () => {
-    // A Saturday afternoon in Lisbon.
-    const saturday = Date.parse("2026-12-26T15:00:00Z");
-    expect(nextWeekday("Europe/Lisbon", saturday)).toBe("2026-12-28");
+    const on = (date: string) =>
+      ordinaryDay("Europe/Lisbon", Date.parse(`${date}T15:00:00Z`));
+    expect(on("2026-06-06")).toBe("2026-06-17");
+    // Not the Wednesday between Christmas and New Year.
+    expect(on("2026-12-19")).toBe("2027-01-06");
     expect(
       new Date(zonedTime("2026-12-28", 8.5, "Asia/Kolkata")).toISOString(),
     ).toBe("2026-12-28T03:00:00.000Z");
@@ -335,4 +337,11 @@ test("the way back to the airport is spelled out, ride by ride", () => {
   ).toBe(
     "Going to Berlin Airport instead, take the metro U3 from Kottbusser Tor to Ostkreuz, then the train RB24 from Ostkreuz to Flughafen.",
   );
+});
+
+test("prices written as guidebook templates are kept", () => {
+  expect(plainText("{{EUR|5}}, children 7–12 {{EUR|3}}")).toBe(
+    "€5, children 7–12 €3",
+  );
+  expect(plainText("Open {{dead link|date=May}} daily")).toBe("Open daily");
 });
