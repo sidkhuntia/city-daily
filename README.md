@@ -8,7 +8,7 @@ map that follows every word.
 
 | Desktop | Phone |
 | --- | --- |
-| ![Edinburgh today on a desktop screen](docs/screenshots/desktop.webp) | <img src="docs/screenshots/mobile.webp" alt="Edinburgh briefing on a phone" width="260"> |
+| ![An answered question about Edinburgh beside the map](docs/screenshots/desktop.webp) | <img src="docs/screenshots/mobile.webp" alt="The same answer on a phone, with sources and follow-up questions" width="260"> |
 
 ## Ask it
 
