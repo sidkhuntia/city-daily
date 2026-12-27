@@ -4,7 +4,7 @@ Tap a city and hear what you need to know before you arrive, including what is
 happening there today. A one-minute radio briefing, with a map that follows
 every word.
 
-**Live app:** not deployed yet.
+**Live app:** https://citydaily.sidkhuntia.in
 
 | Desktop | Phone |
 | --- | --- |
@@ -37,8 +37,9 @@ MapLibre over OpenFreeMap        one audio element drives captions, map and phot
   recordings.
 - **Sentry** receives server job failures when a DSN is set.
 
-Firecrawl, Mastra and AssemblyAI have run end to end with live keys on a local
-backend. Build details and limitations are in [hackathon.md](hackathon.md).
+A standards editor reads generated claims against their sources, and
+hand-checked briefings are held until their dated events pass. Build details and
+limitations are in [hackathon.md](hackathon.md).
 
 ## Run it
 

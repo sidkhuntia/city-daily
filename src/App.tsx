@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { usePath } from "./lib/router";
 import { player } from "./player/player";
 import { HomeScreen } from "./screens/HomeScreen";
@@ -17,8 +18,25 @@ export default function App() {
 
   if (!slug) return <HomeScreen />;
   return (
-    <Suspense fallback={<div className="city" />}>
-      <CityScreen key={slug} slug={slug} />
-    </Suspense>
+    <ErrorBoundary key={slug} fallback={<LoadFailed />}>
+      <Suspense fallback={<div className="city" />}>
+        <CityScreen slug={slug} />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
+
+function LoadFailed() {
+  return (
+    <main className="grid min-h-dvh place-content-center gap-4 p-6 text-center">
+      <p>This screen did not load.</p>
+      <button
+        type="button"
+        className="secondary-button"
+        onClick={() => location.reload()}
+      >
+        Try again
+      </button>
+    </main>
   );
 }

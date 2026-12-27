@@ -48,7 +48,7 @@ import {
   sortedCards,
   type Moment,
 } from "../lib/story";
-import { describeWeather } from "../lib/weather";
+import { describeWeather, useWeather } from "../lib/weather";
 import { player } from "../player/player";
 import { usePlayer } from "../player/usePlayer";
 
@@ -159,6 +159,7 @@ function Briefing({
   bundle: CityBundle;
   newer: CityBundle | null;
 }) {
+  const weather = useWeather(bundle.city, bundle.weather);
   const snapshot = usePlayer();
   const now = useNow();
   const online = useOnline();
@@ -323,17 +324,17 @@ function Briefing({
     />
   );
 
-  const sky = bundle.weather ? describeWeather(bundle.weather.code) : null;
+  const sky = weather ? describeWeather(weather.code) : null;
   const facts = (
     <p className="city-facts">
       <span>
         <span className="sr-only">Local time </span>
         {localTime(bundle.city.timezone, now)}
       </span>
-      {bundle.weather && sky && (
+      {weather && sky && (
         <span className="inline-flex items-center gap-1">
           <WeatherGlyph icon={sky.icon} size={18} />
-          {Math.round(bundle.weather.temperatureC)}°
+          {Math.round(weather.temperatureC)}°
           <span className="sr-only"> {sky.label}</span>
           {desktop && (
             <span aria-hidden="true"> {sky.label.toLowerCase()}</span>

@@ -66,7 +66,11 @@ export function validateEdition(edition: EditionCandidate): string[] {
   for (const story of stories) {
     const where = `Story "${story.key}"`;
     const url = normalizeUrl(story.source.url);
-    if (urls.has(url)) problems.push(`${where} repeats a source URL`);
+    // Editors may write two hand-checked stories from one advisory; a model
+    // doing so has reported the same thing twice.
+    if (edition.origin === "generated" && urls.has(url)) {
+      problems.push(`${where} repeats a source URL`);
+    }
     urls.add(url);
     if (!/^https?:\/\//.test(story.source.url)) {
       problems.push(`${where} has no source URL`);

@@ -60,10 +60,22 @@ export type NewsSelection = z.infer<typeof newsSelection>;
 export type CityScript = z.infer<typeof cityScript>;
 export type GuideExtraction = z.infer<typeof guideExtraction>;
 
-/** The three editors, so tests can stand in for the model. */
+export const claimChecks = z.object({
+  checks: z.array(
+    z.object({
+      key: z.string(),
+      lineSupported: z.boolean(),
+      changeSupported: z.boolean(),
+    }),
+  ),
+});
+export type ClaimChecks = z.infer<typeof claimChecks>;
+
+/** The four editors, so tests can stand in for the model. */
 export interface Editors {
   selectStories(prompt: string): Promise<NewsSelection>;
   writeScript(prompt: string): Promise<CityScript>;
+  checkClaims(prompt: string): Promise<ClaimChecks>;
   extractGuide(prompt: string): Promise<GuideExtraction>;
 }
 

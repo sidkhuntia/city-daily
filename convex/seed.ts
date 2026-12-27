@@ -50,6 +50,7 @@ export const importCity = internalMutation({
     newsQueries: v.array(v.string()),
     trustedSources: tables.cities.validator.fields.trustedSources,
     guidePages: v.array(v.string()),
+    holdUntil: v.optional(v.string()),
     media: v.array(tables.media.validator.omit("citySlug")),
     pins: v.array(tables.pins.validator.omit("citySlug")),
     cards: v.array(tables.cards.validator.omit("citySlug")),
@@ -69,6 +70,7 @@ export const importCity = internalMutation({
       newsQueries: args.newsQueries,
       trustedSources: args.trustedSources,
       guidePages: args.guidePages,
+      holdUntil: args.holdUntil,
     };
     const existing = await cityBySlug(ctx, slug);
     if (existing) await ctx.db.replace("cities", existing._id, settings);

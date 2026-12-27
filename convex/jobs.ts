@@ -163,6 +163,7 @@ export const startDue = internalMutation({
       const hour = localHour(city.timezone, now);
       if (hour < MORNING.from || hour >= MORNING.to) continue;
       const date = localDate(city.timezone, now);
+      if (city.holdUntil && date <= city.holdUntil) continue;
       const job = await findJob(ctx, city.slug, "edition", date);
       if (refusal(job, "edition", false)) continue;
       // A later date already on air would only be skipped at publication.

@@ -1,10 +1,16 @@
 "use node";
-/** The three Mastra agents, each answering with schema-checked objects. */
+/** The four Mastra agents, each answering with schema-checked objects. */
 import { Agent } from "@mastra/core/agent";
 import type { z } from "zod";
-import { CITY_EDITOR, GUIDE_EDITOR, NEWS_EDITOR } from "./prompts";
+import {
+  CITY_EDITOR,
+  GUIDE_EDITOR,
+  NEWS_EDITOR,
+  STANDARDS_EDITOR,
+} from "./prompts";
 import {
   cityScript,
+  claimChecks,
   guideExtraction,
   newsSelection,
   type Editors,
@@ -42,6 +48,12 @@ export function createEditors(model: EditorModel): Editors {
       newsSelection,
     ),
     writeScript: editor("city-editor", "City editor", CITY_EDITOR, cityScript),
+    checkClaims: editor(
+      "standards-editor",
+      "Standards editor",
+      STANDARDS_EDITOR,
+      claimChecks,
+    ),
     extractGuide: editor(
       "guide-editor",
       "Guide editor",

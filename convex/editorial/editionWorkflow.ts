@@ -10,7 +10,12 @@ import type { SpokenStory } from "../lib/compose";
 import { ungroundedFacts } from "../lib/grounding";
 import { spokenDate } from "../lib/time";
 import { verifySelection } from "./newsDesk";
-import { newsPrompt, scriptPrompt, type EditionContext } from "./prompts";
+import {
+  newsPrompt,
+  scriptPrompt,
+  type EditionContext,
+  claimPrompt,
+} from "./prompts";
 import {
   cityScript,
   newsSelection,
@@ -164,6 +169,36 @@ export function settleDraft(
   };
 }
 
+/**
+ * Numbers can be checked by code; "use this station instead" cannot, so a second
+ * editor reads each claim against its source. If it cannot, no advice is given.
+ */
+async function checkedByStandards(
+  editors: Editors,
+  context: z.infer<typeof contextSchema>,
+  stories: StoryDoc[],
+  draft: CityScript,
+  pauseMs: number,
+): Promise<CityScript> {
+  if (stories.length === 0) return draft;
+  await new Promise((resolve) => setTimeout(resolve, pauseMs));
+  const checks = await editors
+    .checkClaims(claimPrompt(context, stories, draft.stories))
+    .then((result) => result.checks)
+    .catch(() => []);
+  return {
+    ...draft,
+    stories: draft.stories.map((spoken) => {
+      const check = checks.find((c) => c.key === spoken.key);
+      return {
+        ...spoken,
+        line: check?.lineSupported === false ? "" : spoken.line,
+        changeLine: check?.changeSupported ? spoken.changeLine : null,
+      };
+    }),
+  };
+}
+
 export async function writeEditionCopy(
   editors: Editors,
   context: z.infer<typeof contextSchema>,
@@ -225,7 +260,11 @@ export async function writeEditionCopy(
           scriptPrompt(init, stories, problems),
         );
       }
-      return settleDraft(draft, stories, init);
+      return settleDraft(
+        await checkedByStandards(editors, init, stories, draft, pauseMs),
+        stories,
+        init,
+      );
     },
   });
 

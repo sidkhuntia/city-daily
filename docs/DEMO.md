@@ -1,18 +1,19 @@
 # 60-second demo script
 
-Start on the home page with sound on. Do not sign in; there is nothing to sign
-in to. Timings are approximate until the real narration is generated, and the
-dated lines hold only until 31 December 2026.
+Start on the home page with sound on. There is nothing to sign in to. Times are
+from the live edition dated 28 December; its lines about Tuesday and Wednesday
+go stale after those days.
 
-| Time | Do | Say |
+| Time | Do | Say or let play |
 | --- | --- | --- |
 | 0:00 | Show the home page. | "City Daily: hear a city before you arrive." |
-| 0:05 | Tap Edinburgh. | Say nothing; let the host start. |
-| 0:08 | Let the map move to Waverley and the Scottish voice play. | "That's a real person saying the station's name." |
-| 0:15 | Tap "Getting around". | "Here's the usual tram stop, and here's what changes this week." |
-| 0:30 | Point at the West End pin and the dotted line. | "The news changed the advice, and the map shows where." |
-| 0:38 | Open Sources. | "Every fact and photograph is credited." |
-| 0:45 | Close it and switch to "Edinburgh today". | "The same city, only what's new." |
-| 0:52 | Show the architecture line in the README. | "Convex runs it daily: Firecrawl finds, Mastra edits, AssemblyAI speaks and listens. Nothing is generated while you wait." |
+| 0:04 | Tap Edinburgh. | Say nothing; the host starts at once. |
+| 0:07 | Watch the map move to Waverley. | A Scottish voice says the station's name. |
+| 0:13 | | Torches from The Meadows; the route draws on the map. |
+| 0:19 | | The usual tram stop. |
+| 0:23 | Point at the West End pin. | "But from Wednesday evening... trams stop at the West End instead." |
+| 0:34 | Pause. Open Sources. | "Every fact, photograph and recording is credited." |
+| 0:42 | Close it, tap "Edinburgh today". | "The same city, only what's new." |
+| 0:50 | Show the README diagram. | "Convex runs it daily: Firecrawl finds, Mastra edits and checks, AssemblyAI speaks and listens. Nothing is generated while you wait." |
 
-Before recording, check that the edition date on the city screen is current.
+Before recording, check the date on the city screen.

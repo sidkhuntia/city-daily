@@ -155,6 +155,15 @@ describe("edition workflow", () => {
         prompts.push(prompt);
         return goodScript;
       },
+      checkClaims: async () => ({
+        checks: [
+          {
+            key: "trams-stop-early-at-old-square",
+            lineSupported: true,
+            changeSupported: true,
+          },
+        ],
+      }),
       extractGuide: async () => {
         throw new Error("unused");
       },
@@ -183,6 +192,30 @@ describe("edition workflow", () => {
     expect(scripts.today.every((l) => !l.cardKey)).toBe(true);
   });
 
+  test("drops advice the standards editor cannot find in the source", async () => {
+    const editors: Editors = {
+      selectStories: async () => ({ stories: [pick(0)] }),
+      writeScript: async () => goodScript,
+      checkClaims: async () => ({
+        checks: [
+          {
+            key: "trams-stop-early-at-old-square",
+            lineSupported: true,
+            changeSupported: false,
+          },
+        ],
+      }),
+      extractGuide: async () => {
+        throw new Error("unused");
+      },
+    };
+
+    const copy = await writeEditionCopy(editors, desk);
+
+    expect(copy.spoken[0].changeLine).toBeUndefined();
+    expect(copy.stories[0].affectsPinKey).toBeUndefined();
+  });
+
   test("asks once for a fix, then replaces unsupported lines", async () => {
     const drafts: string[] = [];
     const editors: Editors = {
@@ -195,6 +228,15 @@ describe("edition workflow", () => {
           stories: [{ ...goodScript.stories[0], line: "Trams stop at 5pm." }],
         };
       },
+      checkClaims: async () => ({
+        checks: [
+          {
+            key: "trams-stop-early-at-old-square",
+            lineSupported: true,
+            changeSupported: true,
+          },
+        ],
+      }),
       extractGuide: async () => {
         throw new Error("unused");
       },

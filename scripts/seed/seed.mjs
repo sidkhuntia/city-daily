@@ -99,6 +99,7 @@ async function seed(slug) {
     newsQueries: content.newsQueries,
     trustedSources: content.trustedSources,
     guidePages: content.guidePages,
+    ...(content.holdUntil ? { holdUntil: content.holdUntil } : {}),
     media: content.media,
     pins: content.pins,
     cards: content.cards,

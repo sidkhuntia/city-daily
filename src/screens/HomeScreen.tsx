@@ -9,7 +9,7 @@ import { dateIn, localTime, longDate, spokenLength } from "../lib/format";
 import { useAfter, useNow, useOnline } from "../lib/hooks";
 import { requestPlay } from "../lib/intent";
 import { navigate } from "../lib/router";
-import { describeWeather } from "../lib/weather";
+import { describeWeather, useWeather } from "../lib/weather";
 import { player } from "../player/player";
 
 function CityTile({
@@ -21,7 +21,8 @@ function CityTile({
   now: number;
   eager: boolean;
 }) {
-  const { city, hero, weather, edition } = entry;
+  const { city, hero, edition } = entry;
+  const weather = useWeather(city, entry.weather);
   const bundle = useCityData(city.slug);
   const discover =
     edition.tracks.find((t) => t.mode === "discover") ?? edition.tracks[0];

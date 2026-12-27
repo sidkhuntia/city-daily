@@ -1,4 +1,5 @@
 {
+  "holdUntil": "2026-12-31",
   "city": {
     "slug": "bengaluru",
     "name": "Bengaluru",
@@ -1038,7 +1039,7 @@
     }
   ],
   "editions": {
-    "localDate": "2026-12-27",
+    "localDate": "2026-12-28",
     "teaser": "On New Year's Eve, trains skip M.G. Road and the streets around it close.",
     "discover": [
       {
@@ -1212,7 +1213,7 @@
       {
         "chapter": "today",
         "speaker": "host",
-        "text": "Here's Bengaluru on Sunday the twenty-seventh of December. New Year's Eve is the one to plan for.",
+        "text": "Here's Bengaluru on Monday the twenty-eighth of December. New Year's Eve is the one to plan for.",
         "mediaKey": "blr-hero",
         "camera": {
           "zoom": 12.0,

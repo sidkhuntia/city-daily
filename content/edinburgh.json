@@ -1,4 +1,5 @@
 {
+  "holdUntil": "2026-12-29",
   "city": {
     "slug": "edinburgh",
     "name": "Edinburgh",
@@ -1230,7 +1231,7 @@
     }
   ],
   "editions": {
-    "localDate": "2026-12-27",
+    "localDate": "2026-12-28",
     "teaser": "Torches through the Old Town on Tuesday, then airport trams stop short from Wednesday.",
     "discover": [
       {
@@ -1460,7 +1461,7 @@
       {
         "chapter": "today",
         "speaker": "host",
-        "text": "Here's Edinburgh on Sunday the twenty-seventh of December. It's a wet one, with a high of ten degrees.",
+        "text": "Here's Edinburgh on Monday the twenty-eighth of December. Cool and damp, with a high of nine degrees.",
         "weather": true,
         "mediaKey": "ed-hero",
         "camera": {

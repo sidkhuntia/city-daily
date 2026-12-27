@@ -56,6 +56,7 @@ export interface CityContent {
   trustedSources: { url: string; publisher: string }[];
   /** Wikivoyage pages the guide was built from. */
   guidePages: string[];
+  holdUntil?: string;
   media: MediaAsset[];
   pins: Pin[];
   cards: Card[];

@@ -1,6 +1,7 @@
 # Submission description
 
-Use this only once the integrations have run against live keys.
+Live: https://citydaily.sidkhuntia.in
+Code: https://github.com/sidkhuntia/city-daily
 
 **City Daily** — hear what you need to know before you arrive, including what is
 happening there today.

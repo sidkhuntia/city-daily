@@ -166,6 +166,8 @@ export default defineSchema({
       v.object({ url: v.string(), publisher: v.string() }),
     ),
     guidePages: v.array(v.string()),
+    /** The morning run leaves the hand-checked briefing on air up to this date. */
+    holdUntil: v.optional(v.string()),
   })
     .index("by_slug", ["slug"])
     .index("by_active_and_order", ["active", "order"]),
