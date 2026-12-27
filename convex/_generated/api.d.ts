@@ -10,6 +10,7 @@
 
 import type * as answer_brief from "../answer/brief.js";
 import type * as answer_desk from "../answer/desk.js";
+import type * as answer_speak from "../answer/speak.js";
 import type * as ask from "../ask.js";
 import type * as audio_assemble from "../audio/assemble.js";
 import type * as audio_clips from "../audio/clips.js";
@@ -55,6 +56,7 @@ import type * as sources_documents from "../sources/documents.js";
 import type * as sources_firecrawl from "../sources/firecrawl.js";
 import type * as sources_gather from "../sources/gather.js";
 import type * as sources_pages from "../sources/pages.js";
+import type * as voice from "../voice.js";
 import type * as weather from "../weather.js";
 
 import type {
@@ -66,6 +68,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   "answer/brief": typeof answer_brief;
   "answer/desk": typeof answer_desk;
+  "answer/speak": typeof answer_speak;
   ask: typeof ask;
   "audio/assemble": typeof audio_assemble;
   "audio/clips": typeof audio_clips;
@@ -111,6 +114,7 @@ declare const fullApi: ApiFromModules<{
   "sources/firecrawl": typeof sources_firecrawl;
   "sources/gather": typeof sources_gather;
   "sources/pages": typeof sources_pages;
+  voice: typeof voice;
   weather: typeof weather;
 }>;
 

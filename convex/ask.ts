@@ -250,3 +250,32 @@ export const fail = internalMutation({
     return null;
   },
 });
+
+/** The answer still to be read aloud, for the browser that asked. */
+export const unspoken = internalQuery({
+  args: { sessionId: v.string(), questionId: v.id("questions") },
+  returns: v.union(v.string(), v.null()),
+  handler: async (ctx, { sessionId, questionId }) => {
+    const question = await ctx.db.get("questions", questionId);
+    if (question?.sessionId !== sessionId || question.speechStorageId) {
+      return null;
+    }
+    return question.answer ?? null;
+  },
+});
+
+export const saveSpeech = internalMutation({
+  args: { questionId: v.id("questions"), storageId: v.id("_storage") },
+  returns: v.null(),
+  handler: async (ctx, { questionId, storageId }) => {
+    const question = await ctx.db.get("questions", questionId);
+    if (!question || question.speechStorageId) {
+      await ctx.storage.delete(storageId);
+      return null;
+    }
+    await ctx.db.patch("questions", questionId, {
+      speechStorageId: storageId,
+    });
+    return null;
+  },
+});

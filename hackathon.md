@@ -11,16 +11,16 @@
 - **Partner stack:** convex, firecrawl, mastra, assemblyai, sentry
 - **Convex features:** schema, tables, indexes, queries, mutations, actions, internal functions, crons, scheduled functions, file storage, realtime queries, components
 - **Auth:** none
-- **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text and text to speech
+- **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text (streaming for spoken questions) and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-27T16:32:19Z
+- **Last updated:** 2026-12-27T16:39:10Z
 
 ## Partner evidence
 
 - **Convex:** data, audio files, durable edition pipeline and live queries (`convex/schema.ts`, `convex/public.ts`, `convex/editorial/editionWorkflow.ts`, `convex/crons.ts`)
 - **Firecrawl:** fetches the day's local pages for each city and searches the live web for each visitor question, cached and on daily credit budgets (`convex/sources/firecrawl.ts`, `convex/sources/gather.ts`, `convex/answer/desk.ts`)
 - **Mastra:** news, city and guide editor agents with structured output, a number check, a standards editor that compares each claim with its source, and an answer desk agent for visitor questions (`convex/editorial/agents.ts`, `convex/editorial/run.ts`, `convex/answer/desk.ts`)
-- **AssemblyAI:** host narration with word timings, and transcription of the human recordings (`convex/audio/speech.ts`, `convex/audio/transcribe.ts`)
+- **AssemblyAI:** host narration with word timings, transcription of the human recordings, live transcription of spoken questions with a short-lived token, and answers read aloud (`convex/audio/speech.ts`, `convex/audio/transcribe.ts`, `convex/voice.ts`, `src/lib/listen.ts`, `convex/answer/speak.ts`)
 - **Sentry:** reports failed generation jobs from the server; a test event from production arrived (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
 
 AssemblyAI narrates the production editions. Firecrawl and Mastra (on Groq) have
@@ -40,7 +40,8 @@ A recorded local voice says a place name. Then the news changes the advice.
 
 Then ask. Type a question about that city, or search for any other city, and the
 answer is written from pages searched at that moment, with its sources, places to
-show on the map and follow-up questions.
+show on the map and follow-up questions. You can also speak the question and have
+the host read the answer.
 
 **How it works.**
 
@@ -80,7 +81,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 121 tests covering timeline sync, seeking and
+**Tests.** `pnpm test` runs 122 tests covering timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place, and who may ask
 and read questions. The screens were
@@ -117,6 +118,8 @@ private browser session, sound started about 50 ms after tapping a city.
   run to run, can miss the most useful story and can still word things loosely.
 - No browser-side error reporting.
 - Background playback with the screen off has not been tested on a phone.
+- Voice was tested with a simulated microphone in a headless browser, not yet
+  on a real phone.
 
 ## Log
 
@@ -163,3 +166,8 @@ other city with live time, weather and map, and city search on the home page.
 Answers come from a Firecrawl web search plus the guide, written by a Mastra
 answer desk and followed live through Convex (`convex/ask.ts`, `convex/answer/`,
 `src/components/ask/`, `src/screens/PlaceScreen.tsx`).
+
+### 2026-12-27 - working tree
+Added voice to questions. The microphone streams to AssemblyAI and the words
+appear as they are heard; the host can read any answer aloud (`convex/voice.ts`,
+`src/lib/listen.ts`, `public/pcm-worklet.js`, `convex/answer/speak.ts`).

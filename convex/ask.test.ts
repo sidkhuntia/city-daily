@@ -83,6 +83,27 @@ describe("asking", () => {
     await expect(ask()).rejects.toThrow("Try again in a minute");
   });
 
+  test("only the asker can have an answer read aloud", async () => {
+    const t = await seeded();
+    const questionId = await t.mutation(api.ask.ask, {
+      sessionId: MINE,
+      place,
+      text: "Is it raining?",
+    });
+    await t.mutation(internal.ask.finish, {
+      questionId,
+      answer: "No.",
+      sources: [],
+      pinKeys: [],
+      followUps: [],
+      unchecked: [],
+    });
+    const unspoken = (sessionId: string) =>
+      t.query(internal.ask.unspoken, { sessionId, questionId });
+    expect(await unspoken(THEIRS)).toBeNull();
+    expect(await unspoken(MINE)).toBe("No.");
+  });
+
   test("a late timeout does not undo an answer", async () => {
     const t = await seeded();
     const questionId = await t.mutation(api.ask.ask, {

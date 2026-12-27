@@ -16,6 +16,7 @@ map that follows every word.
 - The web is searched at that moment; the answer lists the pages it used.
 - Figures that no source contains are flagged.
 - Places in the answer can be shown on the map.
+- Speak the question instead, and have the host read the answer (AssemblyAI).
 
 ## What happens when you tap
 

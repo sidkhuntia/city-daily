@@ -513,6 +513,10 @@
     padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom));
     background: var(--color-paper);
   }
+  /* The rail pads its foot; the box sits below that, at the very bottom. */
+  .rail .ask-form {
+    bottom: -2rem;
+  }
   .ask-problem {
     margin: 0 0 0.5rem;
     color: #a3261d;
@@ -533,6 +537,20 @@
     border-radius: 999px;
     background: #fff;
     font: inherit;
+  }
+  .ask-mic {
+    border: 1px solid var(--color-ink);
+  }
+  .ask-mic[aria-pressed="true"],
+  .ask-mic[aria-pressed="true"]:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .ask-hear {
+    align-self: flex-start;
+  }
+  .ask-audio {
+    width: 100%;
   }
   .ask-row .primary-button:disabled {
     opacity: 0.4;

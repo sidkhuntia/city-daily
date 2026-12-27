@@ -93,6 +93,13 @@ export const SpeakerIcon = (p: Props) => (
     <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11" />
   </Svg>
 );
+export const MicIcon = (p: Props) => (
+  <Svg {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+  </Svg>
+);
+
 export const StopIcon = (p: Props) => (
   <Svg {...p}>
     <rect

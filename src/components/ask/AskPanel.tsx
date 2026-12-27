@@ -1,14 +1,18 @@
-import { useMutation, useQuery } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "../../../convex/_generated/api";
+import type { Id } from "../../../convex/_generated/dataModel";
 import {
   MAX_QUESTION,
   placeKey,
   type AskPlace,
   type Question,
 } from "../../../shared/ask";
+import { listen } from "../../lib/listen";
 import { sessionId } from "../../lib/session";
+import { player } from "../../player/player";
+import { MicIcon, StopIcon } from "../Icons";
 
 interface Props {
   place: AskPlace;
@@ -40,6 +44,9 @@ export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
   const [draft, setDraft] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [voice, setVoice] = useState<"off" | "starting" | "listening">("off");
+  const getToken = useAction(api.voice.token);
+  const stopListening = useRef<(() => void) | null>(null);
   const latest = useRef<HTMLElement>(null);
 
   const last = thread?.[thread.length - 1];
@@ -50,6 +57,9 @@ export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
   useEffect(() => {
     latest.current?.scrollIntoView({ block: "nearest" });
   }, [last?.id, last?.status]);
+
+  // Closing the panel must also close the microphone.
+  useEffect(() => () => stopListening.current?.(), []);
 
   const send = async (text: string) => {
     if (busy || text.trim().length < 3) return;
@@ -72,6 +82,33 @@ export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     void send(draft);
+  };
+
+  const speak = async () => {
+    if (voice === "listening") return stopListening.current?.();
+    setVoice("starting");
+    setProblem(null);
+    player.pause();
+    try {
+      stopListening.current = await listen({
+        getToken: () => getToken({ sessionId: session }),
+        keyterms: [cityName, ...pins.map((pin) => pin.name)],
+        onText: setDraft,
+        onDone: (text) => {
+          stopListening.current = null;
+          setVoice("off");
+          if (text) void send(text);
+        },
+      });
+      setVoice("listening");
+    } catch (error) {
+      setVoice("off");
+      setProblem(
+        error instanceof ConvexError
+          ? String(error.data)
+          : "The microphone isn’t available. Type your question instead.",
+      );
+    }
   };
 
   const next =
@@ -130,10 +167,25 @@ export function AskPanel({ place, cityName, pins = [], onShowPin }: Props) {
             value={draft}
             maxLength={MAX_QUESTION}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder={`Ask about ${cityName}`}
+            placeholder={
+              voice === "listening" ? "Listening" : `Ask about ${cityName}`
+            }
             aria-label={`Your question about ${cityName}`}
             enterKeyHint="send"
           />
+          <button
+            type="button"
+            className="icon-button ask-mic"
+            aria-pressed={voice === "listening"}
+            aria-label={
+              voice === "listening" ? "Stop and send" : "Speak your question"
+            }
+            title="Speak your question"
+            disabled={voice === "starting" || (busy && voice === "off")}
+            onClick={() => void speak()}
+          >
+            {voice === "listening" ? <StopIcon /> : <MicIcon />}
+          </button>
           <button
             type="submit"
             className="primary-button"
@@ -182,6 +234,7 @@ function Answer({
   return (
     <>
       <p className="ask-answer">{question.answer}</p>
+      <HearIt question={question} />
       {question.unchecked.length > 0 && (
         <p className="ask-warning">
           Not found in the sources: {question.unchecked.join(", ")}. Check
@@ -217,6 +270,61 @@ function Answer({
       {!question.searched && (
         <p className="fine">
           Answered from the guide, without a new web search.
+        </p>
+      )}
+    </>
+  );
+}
+
+/** The same host who reads the briefing reads the answer. */
+function HearIt({ question }: { question: Question }) {
+  const speak = useAction(api.answer.speak.speak);
+  const [asked, setAsked] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  const hear = async () => {
+    setAsked(true);
+    setProblem(null);
+    player.pause();
+    try {
+      await speak({
+        sessionId: sessionId(),
+        questionId: question.id as Id<"questions">,
+      });
+    } catch (error) {
+      setAsked(false);
+      setProblem(
+        error instanceof ConvexError
+          ? String(error.data)
+          : "The audio didn’t load. Try again.",
+      );
+    }
+  };
+
+  if (question.speechUrl) {
+    return (
+      <audio
+        className="ask-audio"
+        src={question.speechUrl}
+        controls
+        autoPlay={asked}
+        onPlay={() => player.pause()}
+      />
+    );
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="text-button ask-hear"
+        disabled={asked}
+        onClick={() => void hear()}
+      >
+        {asked ? "Preparing the audio" : "Hear the answer"}
+      </button>
+      {problem && (
+        <p className="ask-problem" role="alert">
+          {problem}
         </p>
       )}
     </>
