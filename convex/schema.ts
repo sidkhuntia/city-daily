@@ -68,6 +68,8 @@ export const scriptLine = v.object({
   storyKey: v.optional(v.string()),
   clipKey: v.optional(v.string()),
   camera: v.optional(camera),
+  /** Built from the forecast, so the weather service is its source. */
+  weather: v.optional(v.boolean()),
 });
 
 /** Both spoken scripts of one edition, before any audio exists. */

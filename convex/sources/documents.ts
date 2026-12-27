@@ -41,3 +41,34 @@ export function parsePublished(
     ? undefined
     : new Date(fallback).toISOString().slice(0, 10);
 }
+
+const NOTICE_WORDS =
+  /hogmanay|travel|closure|closed|diversion|disruption|strike|service|procession|torch|tram|road|weather|festival/g;
+
+/**
+ * A news index only holds headlines; the facts are in the articles. Returns the
+ * links under the index page whose address reads like a notice, best first and
+ * otherwise in page order (newest first).
+ */
+export function noticeLinks(
+  markdown: string,
+  indexUrl: string,
+  limit: number,
+): string[] {
+  const index = new URL(indexUrl);
+  const prefix = `${index.pathname.replace(/\/$/, "")}/`;
+  const scores = new Map<string, number>();
+  for (const [, href] of markdown.matchAll(/\]\((https?:\/\/[^\s)]+)/g)) {
+    const url = URL.parse(href);
+    if (!url || url.hostname !== index.hostname) continue;
+    if (!url.pathname.startsWith(prefix)) continue;
+    const slug = url.pathname.slice(prefix.length).toLowerCase();
+    if (/\.(jpe?g|png|webp|gif|pdf|xlsx?)$/.test(slug)) continue;
+    const score = new Set(slug.match(NOTICE_WORDS)).size;
+    if (score > 0) scores.set(`${url.origin}${url.pathname}`, score);
+  }
+  return [...scores]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([url]) => url);
+}

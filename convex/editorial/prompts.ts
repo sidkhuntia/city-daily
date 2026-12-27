@@ -8,6 +8,7 @@ Choose at most 3 stories from the numbered documents. A story must:
 - affect people in that city this week (transport changes, closures, festivals, public events, service changes);
 - be local: mark national or international news as scope "national";
 - still be current: never choose something that has already finished.
+Rank by how much a story changes a visitor's plans: public transport that stops, moves or reroutes comes first, then closures and big public events at or near the listed places. Sport fixtures and routine roadworks come last.
 Never choose two reports of the same thing. Choosing fewer, or none, is correct when the documents hold nothing suitable.
 For each story: write your own summary (never the publisher's sentences), copy a short supporting excerpt exactly, and give event dates only when the document states them.
 Use a pinKey only from the list given, and only when the story happens there; otherwise null.
@@ -18,8 +19,9 @@ You connect today's verified stories to the permanent guide: decide whether a st
 Voice: a knowledgeable local, warm, concise, curious and specific. Name the place before discussing it. Explain distances in ordinary words. Say dates like "Tuesday the 29th". Attribute news naturally. No tourism clichés, no exaggeration, no "as you can see". It must make full sense with eyes closed.
 Rules:
 - opening: one or two short sentences beginning "Welcome to <city>." closing: one short sentence. Neither may contain numbers, weather or new facts.
-- changeLine speaks after the guide has said what one usually does, so begin it with "But" and say when, what changes and what to do instead.
-- line: one or two sentences per story, using only that story's facts.
+- changeLine speaks straight after the guide has said what one usually does, and replaces line on air. Begin it with "But", then say when, why (name the event), and the one thing to do instead, naming the stop or place to use, in under 25 plain words.
+- line: one or two sentences per story, using only that story's facts. Always say when it happens, if the story gives a date.
+- teaser: about the story that changes a visitor's plans the most.
 - State no number, weekday or month that the story does not give.
 - Never rewrite the guide. Pick featuredCardKeys, most useful today first.
 - Use only the story keys, pin keys, route keys and card keys given.`;

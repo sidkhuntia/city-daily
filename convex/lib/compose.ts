@@ -56,21 +56,25 @@ export function composeScripts(input: ComposeInput): {
   const news = input.spoken.flatMap((spoken) => {
     const story = input.stories.find((s) => s.key === spoken.key);
     if (!story) return [];
-    const lines = [
-      host("today", spoken.line, {
-        storyKey: story.key,
-        ...(story.pinKey ? { pinKey: story.pinKey } : {}),
-        ...(spoken.routeKey ? { routeKey: spoken.routeKey } : {}),
-      }),
-    ];
-    if (spoken.changeLine && story.affectsPinKey) {
-      const usual = usualFor(story.affectsPinKey);
-      if (usual && !told.has(usual.key)) {
-        told.add(usual.key);
-        lines.push(host("today", "", { cardKey: usual.key }));
-      }
+    const change = story.affectsPinKey ? spoken.changeLine : undefined;
+    const usual = change ? usualFor(story.affectsPinKey!) : undefined;
+    const lines: ScriptLineDoc[] = [];
+    // "Usually X, but now Y" already tells the story; saying it first repeats it.
+    if (usual && !told.has(usual.key)) {
+      told.add(usual.key);
+      lines.push(host("today", "", { cardKey: usual.key }));
+    } else {
       lines.push(
-        host("today", spoken.changeLine, {
+        host("today", spoken.line, {
+          storyKey: story.key,
+          ...(story.pinKey ? { pinKey: story.pinKey } : {}),
+          ...(spoken.routeKey ? { routeKey: spoken.routeKey } : {}),
+        }),
+      );
+    }
+    if (change && story.affectsPinKey) {
+      lines.push(
+        host("today", change, {
           storyKey: story.key,
           pinKey: story.pinKey ?? story.affectsPinKey,
           ...(spoken.routeKey ? { routeKey: spoken.routeKey } : {}),
@@ -89,7 +93,9 @@ export function composeScripts(input: ComposeInput): {
   const welcome = arrival ? [host("today", "", { cardKey: arrival.key })] : [];
 
   const forecast = input.weather?.days.find((d) => d.date === input.localDate);
-  const weather = forecast ? [host("today", weatherLine(forecast))] : [];
+  const weather = forecast
+    ? [host("today", weatherLine(forecast), { weather: true })]
+    : [];
 
   // Guide cards a story touches come first, then the editor's picks.
   const affected = new Set(input.stories.map((s) => s.affectsPinKey));

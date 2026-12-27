@@ -179,7 +179,7 @@ export function validateEdition(edition: EditionCandidate): string[] {
       });
       if (missing.length > 0) {
         problems.push(
-          `${where} says ${missing.join(", ")}, which its sources do not`,
+          `${where} says ${missing.join(", ")}, which its sources do not: "${segment.text}"`,
         );
       }
     }

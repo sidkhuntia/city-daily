@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set; AssemblyAI speech to text and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-26T22:09:13Z
+- **Last updated:** 2026-12-27T15:40:00Z
 
 ## Partner evidence
 
@@ -23,8 +23,9 @@
 - **AssemblyAI:** host narration with word timings, and transcription of the human recordings (`convex/audio/speech.ts`, `convex/audio/transcribe.ts`)
 - **Sentry:** reports failed generation jobs from the server, off until `SENTRY_DSN` is set (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
 
-Firecrawl, Mastra, AssemblyAI and Sentry are wired in code and have not yet run
-against live keys.
+Firecrawl, Mastra (on Groq) and AssemblyAI have run end to end against live keys
+on a local Convex backend and published a generated Edinburgh edition. Sentry is
+wired in code and has no DSN yet.
 
 ## The project
 
@@ -60,7 +61,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 109 tests covering timeline sync, seeking and
+**Tests.** `pnpm test` runs 111 tests covering timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place. The screens were
 checked in a browser at 390 by 844 and 1440 by 900.
@@ -70,6 +71,10 @@ checked in a browser at 390 by 844 and 1440 by 900.
 - A first choice of Scottish recording was garbled; it was replaced.
 - The map credit opened over the map on phones; it now folds after five seconds.
 - Card text repeated the caption when a pin was tapped.
+- The first generated editions failed validation because the weather sentence
+  carried no source.
+- Source pages were headline lists, so editors missed the tram change; the
+  linked notices are now read as well.
 - Guide cards tied to a date would have gone stale; dated facts now live only
   in the news stories.
 
@@ -78,7 +83,8 @@ checked in a browser at 390 by 844 and 1440 by 900.
 - Two cities, Edinburgh and Bengaluru. Bengaluru has no living-here chapter and
   no recorded pronunciation.
 - The committed Edinburgh and Bengaluru briefings are hand written from the
-  sources; generation replaces them once keys are set.
+  sources. A generated edition replaces them and its wording is less polished.
+- Bengaluru generation has not been run.
 - No browser-side error reporting.
 - Background playback with the screen off has not been tested on a phone.
 
@@ -103,3 +109,9 @@ Added sourced content for Edinburgh and Bengaluru with licensed photographs
 recording, names the usual tram stop before the change to it, and fixes mobile
 map credit, repeated card text and a dead skip button. Added Cloudflare Workers
 config (`wrangler.jsonc`).
+
+### 2026-12-27 - working tree
+Ran the pipeline with live keys. Fixed weather lines failing validation, made
+Firecrawl follow the notices linked from index pages, and made a changed
+transport tip be told once, as what is usual and then what is different
+(`convex/sources/`, `convex/lib/`, `convex/editorial/prompts.ts`).

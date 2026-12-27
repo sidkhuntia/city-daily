@@ -4,6 +4,7 @@
  */
 import type { SourceRef } from "../../shared/types";
 import type { ScriptLineDoc } from "../schema";
+import { WEATHER_SOURCE } from "./weather";
 
 export interface Catalog {
   cards: {
@@ -50,7 +51,7 @@ export function resolveScript(
   };
 
   const resolved = lines.map((line) => {
-    const { cardKey, ...rest } = line;
+    const { cardKey, weather, ...rest } = line;
     const card = find("card", catalog.cards, cardKey);
     const clip = find("clip", catalog.clips, line.clipKey);
     if (line.speaker === "local" && !clip) {
@@ -75,6 +76,7 @@ export function resolveScript(
     if (card) sources.push(card.source);
     if (story) sources.push(story.source);
     if (route) sources.push(route.source);
+    if (weather) sources.push(WEATHER_SOURCE);
     if (sources.length === 0 && pin) sources.push(pin.source);
 
     return {

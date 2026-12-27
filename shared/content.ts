@@ -41,6 +41,8 @@ export interface ScriptLine {
   routeKey?: string;
   storyKey?: string;
   clipKey?: string;
+  /** The line reads the forecast. */
+  weather?: boolean;
   camera?: Camera;
 }
 

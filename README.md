@@ -37,8 +37,8 @@ MapLibre over OpenFreeMap        one audio element drives captions, map and phot
   recordings.
 - **Sentry** receives server job failures when a DSN is set.
 
-The integrations are wired in code; they have not yet run against live keys.
-Build details and limitations are in [hackathon.md](hackathon.md).
+Firecrawl, Mastra and AssemblyAI have run end to end with live keys on a local
+backend. Build details and limitations are in [hackathon.md](hackathon.md).
 
 ## Run it
 

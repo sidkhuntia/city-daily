@@ -80,5 +80,11 @@ export function weatherLine(day: {
   lowC: number;
   precipitationChance: number;
 }): string {
-  return `Expect ${sky(day.code)}, a high of ${day.highC} degrees and a low of ${day.lowC}, with a ${day.precipitationChance} per cent chance of rain or snow.`;
+  const wet =
+    day.precipitationChance >= 70
+      ? "Rain or snow is very likely."
+      : day.precipitationChance >= 30
+        ? "It may rain or snow."
+        : "It should stay dry.";
+  return `Expect ${sky(day.code)}, a high of ${day.highC} degrees and a low of ${day.lowC}. ${wet}`;
 }

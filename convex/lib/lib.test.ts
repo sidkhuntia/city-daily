@@ -1,10 +1,15 @@
 import { describe, expect, test } from "vitest";
-import { parsePublished, cleanMarkdown } from "../sources/documents";
+import {
+  parsePublished,
+  cleanMarkdown,
+  noticeLinks,
+} from "../sources/documents";
 import { extractFacts, ungroundedFacts } from "./grounding";
 import { sentryEnvelope } from "./sentry";
 import { addDays, localDate, localHour, spokenDate } from "./time";
 import { normalizeUrl } from "./urls";
-import { parseForecast, weatherLine } from "./weather";
+import { parseForecast, weatherLine, WEATHER_SOURCE } from "./weather";
+import { resolveScript } from "./script";
 
 describe("city-local dates", () => {
   const at = Date.parse("2026-12-31T23:30:00Z");
@@ -64,6 +69,41 @@ describe("grounding", () => {
   });
 });
 
+describe("notice links", () => {
+  test("follows notices under the index, best match first", () => {
+    const markdown = [
+      "[a](https://a.example/news/summer-recipes)",
+      "[b](https://a.example/news/festival-dates)",
+      "[c](https://a.example/news/hogmanay-travel-and-trams)",
+      "[d](https://elsewhere.example/news/tram-closure)",
+      "[e](https://a.example/about/travel)",
+      "![f](https://a.example/news/tram.jpg)",
+    ].join("\n");
+    expect(noticeLinks(markdown, "https://a.example/news", 5)).toEqual([
+      "https://a.example/news/hogmanay-travel-and-trams",
+      "https://a.example/news/festival-dates",
+    ]);
+  });
+});
+
+describe("weather lines", () => {
+  test("cite the forecast, so validation does not ask a story for them", () => {
+    const { lines } = resolveScript(
+      [
+        {
+          chapter: "today",
+          speaker: "host",
+          text: "A high of 10.",
+          weather: true,
+        },
+      ],
+      { cards: [], pins: [], media: [], routes: [], clips: [], stories: [] },
+    );
+    expect(lines[0].sources).toEqual([WEATHER_SOURCE]);
+    expect(lines[0]).not.toHaveProperty("weather");
+  });
+});
+
 describe("parsing", () => {
   test("publication dates from search results and pages", () => {
     const now = Date.parse("2026-12-27T12:00:00Z");
@@ -102,7 +142,7 @@ describe("parsing", () => {
     );
     expect(weather).toMatchObject({ temperatureC: 4, highC: 7, lowC: 1 });
     expect(weatherLine(weather.days[0])).toBe(
-      "Expect rain, a high of 7 degrees and a low of 1, with a 70 per cent chance of rain or snow.",
+      "Expect rain, a high of 7 degrees and a low of 1. Rain or snow is very likely.",
     );
     expect(() => parseForecast({}, "now")).toThrow("missing the forecast");
   });

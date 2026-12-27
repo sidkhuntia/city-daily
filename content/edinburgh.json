@@ -561,7 +561,7 @@
       "chapter": "today",
       "title": "Arriving at Waverley",
       "summary": "Edinburgh's main railway station, at the east end of Princes Street.",
-      "narration": "First, Waverley, the main station. Here's a Scottish voice saying its name.",
+      "narration": "First, Waverley station, in a Scottish voice.",
       "pinKey": "waverley",
       "mediaKey": "ed-waverley",
       "source": {
@@ -1247,7 +1247,7 @@
       {
         "chapter": "today",
         "speaker": "host",
-        "text": "First, Waverley, the main station. Here's a Scottish voice saying its name.",
+        "text": "First, Waverley station, in a Scottish voice.",
         "cardKey": "c-arrival",
         "pinKey": "waverley",
         "mediaKey": "ed-waverley",
@@ -1446,6 +1446,7 @@
         "chapter": "today",
         "speaker": "host",
         "text": "And Tuesday looks wet, so bring a waterproof. That's Edinburgh.",
+        "weather": true,
         "pinKey": "meadows",
         "mediaKey": "ed-meadows",
         "camera": {
@@ -1460,6 +1461,7 @@
         "chapter": "today",
         "speaker": "host",
         "text": "Here's Edinburgh on Sunday the twenty-seventh of December. It's a wet one, with a high of ten degrees.",
+        "weather": true,
         "mediaKey": "ed-hero",
         "camera": {
           "zoom": 12.8,
@@ -1551,6 +1553,7 @@
         "chapter": "today",
         "speaker": "host",
         "text": "Tuesday looks wet too, so take a waterproof. That's today in Edinburgh.",
+        "weather": true,
         "pinKey": "meadows",
         "mediaKey": "ed-meadows",
         "camera": {
