@@ -1,14 +1,21 @@
 # City Daily
 
-Tap a city and hear what you need to know before you arrive, including what is
-happening there today. A one-minute radio briefing, with a map that follows
-every word.
+Ask about any city and get a sourced answer from pages searched just now. For
+Edinburgh and Bengaluru, tap once and hear a one-minute radio briefing, with a
+map that follows every word.
 
 **Live app:** https://citydaily.sidkhuntia.in
 
 | Desktop | Phone |
 | --- | --- |
 | ![Edinburgh today on a desktop screen](docs/screenshots/desktop.webp) | <img src="docs/screenshots/mobile.webp" alt="Edinburgh briefing on a phone" width="260"> |
+
+## Ask it
+
+- Type a question about a city with a briefing, or search for any other city.
+- The web is searched at that moment; the answer lists the pages it used.
+- Figures that no source contains are flagged.
+- Places in the answer can be shown on the map.
 
 ## What happens when you tap
 
@@ -25,11 +32,13 @@ every word.
 crons ─► Convex workflow ─► gather ─► edit ─► transcribe ─► narrate ─► assemble ─► publish
                             Firecrawl  Mastra      AssemblyAI              MP3 + timings
 React 19 + Vite + Tailwind 4 ◄── public queries (reactive) ◄── published editions
+ask ─► scheduled action ─► Firecrawl search ─► Mastra answer desk ─► live query
 MapLibre over OpenFreeMap        one audio element drives captions, map and photos
 ```
 
 - **Convex** stores content, audio and editions, runs the pipeline with the
-  Workflow and Rate Limiter components, and serves two read-only public queries.
+  Workflow and Rate Limiter components, and serves live queries and a
+  rate-limited `ask` mutation.
 - **Firecrawl** fetches local pages, cached, on a daily credit budget.
 - **Mastra** agents act as news, city and guide editors. Generated numbers and
   dates are checked against the sources.

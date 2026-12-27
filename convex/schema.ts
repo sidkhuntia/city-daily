@@ -149,6 +149,13 @@ export type EditionScript = Infer<typeof editionScript>;
 export type TrackDoc = Infer<typeof track>;
 export type StoryDoc = Infer<typeof story>;
 
+export const questionStatus = v.union(
+  v.literal("searching"),
+  v.literal("writing"),
+  v.literal("answered"),
+  v.literal("failed"),
+);
+
 export default defineSchema({
   cities: defineTable({
     slug: v.string(),
@@ -278,6 +285,23 @@ export default defineSchema({
     tracks: v.array(track),
     problems: v.optional(v.array(v.string())),
   }).index("by_city_and_status", ["citySlug", "status"]),
+
+  /** Visitors' questions and the answers, kept for a week. */
+  questions: defineTable({
+    /** Random id held by the browser; it is the only way to read these back. */
+    sessionId: v.string(),
+    /** A guide city's slug, or "place-<geocoding id>". */
+    placeKey: v.string(),
+    text: v.string(),
+    status: questionStatus,
+    answer: v.optional(v.string()),
+    sources: v.optional(v.array(sourceRef)),
+    pinKeys: v.optional(v.array(v.string())),
+    followUps: v.optional(v.array(v.string())),
+    searched: v.optional(v.boolean()),
+    unchecked: v.optional(v.array(v.string())),
+    speechStorageId: v.optional(v.id("_storage")),
+  }).index("by_session_and_place", ["sessionId", "placeKey"]),
 
   /** Cache of synthesised narration, so unchanged lines are never re-made. */
   speech: defineTable({

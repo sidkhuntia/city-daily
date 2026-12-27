@@ -8,6 +8,9 @@
  * @module
  */
 
+import type * as answer_brief from "../answer/brief.js";
+import type * as answer_desk from "../answer/desk.js";
+import type * as ask from "../ask.js";
 import type * as audio_assemble from "../audio/assemble.js";
 import type * as audio_clips from "../audio/clips.js";
 import type * as audio_excerpt from "../audio/excerpt.js";
@@ -61,6 +64,9 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "answer/brief": typeof answer_brief;
+  "answer/desk": typeof answer_desk;
+  ask: typeof ask;
   "audio/assemble": typeof audio_assemble;
   "audio/clips": typeof audio_clips;
   "audio/excerpt": typeof audio_excerpt;

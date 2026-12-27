@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { HomeCity } from "../../shared/types";
+import { PlaceSearch } from "../components/ask/PlaceSearch";
 import { PlayIcon, WeatherGlyph } from "../components/Icons";
 import { Photo } from "../components/Photo";
 import { Wordmark } from "../components/Wordmark";
@@ -92,7 +93,7 @@ function Masthead({ date }: { date: string | null }) {
       <div className="masthead-side">
         {date && <p className="masthead-date">{longDate(date)}</p>}
         <p className="masthead-line">
-          Tap a city and hear it in about a minute.
+          Hear a city’s briefing, then ask it anything.
         </p>
       </div>
     </header>
@@ -190,6 +191,14 @@ export function HomeScreen() {
               />
             ))}
           </ul>
+        )}
+        {cities && (
+          <PlaceSearch
+            guides={cities.map(({ city }) => ({
+              slug: city.slug,
+              name: city.name,
+            }))}
+          />
         )}
       </main>
       <footer className="home-footer">

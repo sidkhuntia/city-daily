@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { CityBundle, TrackMode } from "../../shared/types";
+import { AskPanel } from "../components/ask/AskPanel";
 import { AtlasFallback } from "../components/AtlasFallback";
 import {
   BackIcon,
@@ -175,6 +176,7 @@ function Briefing({
   const [captionsOn, setCaptionsOn] = useState(true);
   const [panel, setPanel] = useState<Panel>(null);
   const [expanded, setExpanded] = useState(false);
+  const [asking, setAsking] = useState(false);
 
   const mine = snapshot.citySlug === bundle.city.slug ? snapshot : null;
   const mode: TrackMode = mine?.mode ?? "discover";
@@ -307,6 +309,24 @@ function Briefing({
   useEffect(() => {
     if (selected) rail.current?.scrollTo({ top: 0 });
   }, [selected]);
+
+  const openAsk = () => {
+    // The briefing should not talk while someone is reading an answer.
+    if (status === "playing") player.pause();
+    setAsking(true);
+  };
+  const ask = (
+    <AskPanel
+      key={bundle.city.slug}
+      place={{ kind: "guide", slug: bundle.city.slug }}
+      cityName={bundle.city.name}
+      pins={bundle.pins}
+      onShowPin={(key) => {
+        selectPin(key);
+        if (!desktop) setAsking(false);
+      }}
+    />
+  );
 
   const map = (
     <MapStage
@@ -534,18 +554,34 @@ function Briefing({
               </button>
               <h1 className="rail-city">{bundle.city.name}</h1>
               {facts}
+              {asking ? (
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => setAsking(false)}
+                >
+                  Back to the briefing
+                </button>
+              ) : (
+                <button type="button" className="ask-open" onClick={openAsk}>
+                  Ask anything about {bundle.city.name}
+                </button>
+              )}
             </header>
-            <article key={moment.title} className="now">
-              <figure className="now-photo">
-                <Photo asset={moment.media} eager />
-                {moment.media && <PhotoCredit asset={moment.media} />}
-              </figure>
-              <h2 className="now-title">{moment.title}</h2>
-              <p className="now-why">{moment.why}</p>
-              {sourceLine}
-            </article>
-            <Pronunciation clips={clips} playingKey={mine?.clipKey ?? null} />
-            {more}
+            {asking && ask}
+            <div hidden={asking}>
+              <article key={moment.title} className="now">
+                <figure className="now-photo">
+                  <Photo asset={moment.media} eager />
+                  {moment.media && <PhotoCredit asset={moment.media} />}
+                </figure>
+                <h2 className="now-title">{moment.title}</h2>
+                <p className="now-why">{moment.why}</p>
+                {sourceLine}
+              </article>
+              <Pronunciation clips={clips} playingKey={mine?.clipKey ?? null} />
+              {more}
+            </div>
           </aside>
 
           <div className="map-tools">
@@ -600,10 +636,13 @@ function Briefing({
             >
               <BackIcon />
             </button>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <h1 className="topbar-city">{bundle.city.name}</h1>
               {facts}
             </div>
+            <button type="button" className="primary-button" onClick={openAsk}>
+              Ask
+            </button>
           </div>
           <div className="floating" style={{ top: top.height + 8 }}>
             {showResume ? resumeButton : modes}
@@ -686,6 +725,13 @@ function Briefing({
         </>
       )}
 
+      <Sheet
+        open={asking && !desktop}
+        title={`Ask about ${bundle.city.name}`}
+        onClose={() => setAsking(false)}
+      >
+        {ask}
+      </Sheet>
       <Sheet
         open={panel === "transcript"}
         title="Transcript"

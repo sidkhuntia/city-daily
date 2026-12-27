@@ -11,4 +11,17 @@ export const rateLimiter = new RateLimiter(components.rateLimiter, {
   /** AssemblyAI's free plan allows 5 new speech sessions a minute. */
   ttsSessions: { kind: "token bucket", rate: 4, period: MINUTE, capacity: 4 },
   transcriptions: { kind: "fixed window", rate: 30, period: 24 * HOUR },
+  /** Visitor questions: per browser, and in total to stay inside Groq's day. */
+  asksPerVisitor: {
+    kind: "token bucket",
+    rate: 4,
+    period: MINUTE,
+    capacity: 6,
+  },
+  asksPerDay: { kind: "fixed window", rate: 200, period: 24 * HOUR },
+  /** A live search costs 2 Firecrawl credits, so at most 160 a day. */
+  askSearches: { kind: "fixed window", rate: 80, period: 24 * HOUR },
+  /** Spoken questions and answers, on AssemblyAI's free credit. */
+  voiceTokens: { kind: "fixed window", rate: 150, period: 24 * HOUR },
+  spokenAnswers: { kind: "fixed window", rate: 80, period: 24 * HOUR },
 });

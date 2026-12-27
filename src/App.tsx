@@ -5,9 +5,15 @@ import { player } from "./player/player";
 import { HomeScreen } from "./screens/HomeScreen";
 
 const CityScreen = lazy(() => import("./screens/CityScreen"));
+const PlaceScreen = lazy(() => import("./screens/PlaceScreen"));
 
 export default function App() {
-  const slug = usePath().split("/").filter(Boolean)[0];
+  const [slug, id] = usePath().split("/").filter(Boolean);
+  const place = slug === "place" ? Number(id) : null;
+
+  useEffect(() => {
+    if (place !== null) player.stop();
+  }, [place]);
 
   useEffect(() => {
     if (slug) return;
@@ -18,9 +24,13 @@ export default function App() {
 
   if (!slug) return <HomeScreen />;
   return (
-    <ErrorBoundary key={slug} fallback={<LoadFailed />}>
+    <ErrorBoundary key={`${slug}/${id}`} fallback={<LoadFailed />}>
       <Suspense fallback={<div className="city" />}>
-        <CityScreen slug={slug} />
+        {place !== null ? (
+          <PlaceScreen key={place} id={place} />
+        ) : (
+          <CityScreen slug={slug} />
+        )}
       </Suspense>
     </ErrorBoundary>
   );

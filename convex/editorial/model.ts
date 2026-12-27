@@ -38,6 +38,24 @@ export function chooseModel(env: {
   );
 }
 
+/** Also on Groq's free tier, each with its own per-minute and daily quota. */
+const GROQ_FALLBACKS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
+
+/** Models for visitor questions, tried in order when one is out of quota. */
+export function answerModels(
+  env: Parameters<typeof chooseModel>[0],
+): ModelChoice[] {
+  const first = chooseModel(env);
+  if (first.providerId !== "groq") return [first];
+  return [
+    first,
+    ...GROQ_FALLBACKS.filter((id) => id !== first.modelId).map((modelId) => ({
+      ...first,
+      modelId,
+    })),
+  ];
+}
+
 /** Groq's free tier allows 8,000 tokens a minute, so the editors take turns. */
 export const pauseBetweenEditorsMs = (model: ModelChoice) =>
   model.providerId === "groq" ? 45_000 : 0;

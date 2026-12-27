@@ -2,7 +2,7 @@
 
 - **Project:** City Daily
 - **Event:** Build Break
-- **What it does:** Tap a city and hear a one-minute radio briefing, with a map that follows each sentence and today's local news tied to the places it recommends.
+- **What it does:** Ask about any city and get a sourced answer from pages searched just now, or hear a one-minute radio briefing with a map that follows each sentence.
 - **Live app:** https://citydaily.sidkhuntia.in
 - **Repo:** https://github.com/sidkhuntia/city-daily
 - **Frontend:** Other (Cloudflare Workers static assets)
@@ -11,15 +11,15 @@
 - **Partner stack:** convex, firecrawl, mastra, assemblyai, sentry
 - **Convex features:** schema, tables, indexes, queries, mutations, actions, internal functions, crons, scheduled functions, file storage, realtime queries, components
 - **Auth:** none
-- **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set; AssemblyAI speech to text and text to speech
+- **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-27T16:20:00Z
+- **Last updated:** 2026-12-27T16:32:19Z
 
 ## Partner evidence
 
 - **Convex:** data, audio files, durable edition pipeline and live queries (`convex/schema.ts`, `convex/public.ts`, `convex/editorial/editionWorkflow.ts`, `convex/crons.ts`)
-- **Firecrawl:** fetches the day's local pages for each city, cached and on a daily credit budget (`convex/sources/firecrawl.ts`, `convex/sources/gather.ts`)
-- **Mastra:** news, city and guide editor agents with structured output, a number check and a standards editor that compares each claim with its source (`convex/editorial/agents.ts`, `convex/editorial/run.ts`)
+- **Firecrawl:** fetches the day's local pages for each city and searches the live web for each visitor question, cached and on daily credit budgets (`convex/sources/firecrawl.ts`, `convex/sources/gather.ts`, `convex/answer/desk.ts`)
+- **Mastra:** news, city and guide editor agents with structured output, a number check, a standards editor that compares each claim with its source, and an answer desk agent for visitor questions (`convex/editorial/agents.ts`, `convex/editorial/run.ts`, `convex/answer/desk.ts`)
 - **AssemblyAI:** host narration with word timings, and transcription of the human recordings (`convex/audio/speech.ts`, `convex/audio/transcribe.ts`)
 - **Sentry:** reports failed generation jobs from the server; a test event from production arrived (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
 
@@ -31,11 +31,16 @@ both deployments.
 
 **Problem.** Arriving in a new city, you get a list of places and no idea what
 today changes. A guide says which tram to catch; it does not say the tram stops
-somewhere else this week.
+somewhere else this week. And a recording cannot answer the question you
+actually have.
 
 **Product.** One tap plays a short briefing. The host names a place, the map
 moves to it, the photograph changes and the words light up as they are spoken.
 A recorded local voice says a place name. Then the news changes the advice.
+
+Then ask. Type a question about that city, or search for any other city, and the
+answer is written from pages searched at that moment, with its sources, places to
+show on the map and follow-up questions.
 
 **How it works.**
 
@@ -45,7 +50,11 @@ A recorded local voice says a place name. Then the news changes the advice.
 3. The lines are assembled into one MP3 per mode with word timings.
 4. The edition is validated and published atomically. A rejected edition never
    replaces the last good one.
-5. The browser reads public queries only. No visitor can trigger generation.
+5. The browser reads public queries. Its one write is a question; no visitor
+   can trigger an edition.
+6. A question is stored, then a scheduled action searches the web, adds the
+   guide, today's stories and the forecast, and has the answer desk write it.
+   The page follows each stage through a live query.
 
 **Decisions.**
 
@@ -56,6 +65,12 @@ A recorded local voice says a place name. Then the news changes the advice.
 - Numbers, weekdays and months in generated lines must appear in the sources.
 - A second editor reads each claim against its source and cuts what it cannot
   find there.
+- Search returns the passages that match the question, so an answer costs 2
+  Firecrawl credits and no page scraping.
+- Figures and dates in an answer that no source contains are named under it.
+- A conversation can only be read by the browser that asked, and is deleted
+  after a week. Questions are rate limited per browser and per day.
+- When a model is out of free quota, the next one answers.
 - A hand-checked briefing stays on air until its dated events pass
   (`holdUntil`), so the morning run cannot replace it with weaker text.
 
@@ -65,9 +80,10 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 112 tests covering timeline sync, seeking and
+**Tests.** `pnpm test` runs 121 tests covering timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
-including a failed edition leaving the previous one in place. The screens were
+including a failed edition leaving the previous one in place, and who may ask
+and read questions. The screens were
 checked in a browser at 390 by 844 and 1440 by 900. On the live site, from a
 private browser session, sound started about 50 ms after tapping a city.
 
@@ -92,7 +108,9 @@ private browser session, sound started about 50 ms after tapping a city.
 
 **Limitations.**
 
-- Two cities, Edinburgh and Bengaluru. Bengaluru has no living-here chapter and
+- Answers are only as good as what search returns, and a model can still word
+  them wrongly. Old pages can appear; the answer desk is told to check years.
+- Briefings exist for two cities, Edinburgh and Bengaluru. Bengaluru has no living-here chapter and
   no recorded pronunciation.
 - The committed Edinburgh and Bengaluru briefings are hand written from the
   sources and are held until 29 and 31 December. Generated editions vary from
@@ -139,3 +157,9 @@ Created the Sentry project, set its DSN on both Convex deployments and sent a
 test event from production, which showed up as an issue
 (`convex/monitoring.ts`). No browser-side reporting.
 
+### 2026-12-27 - working tree
+Made the app answer questions. Added an ask box on each city, a page for any
+other city with live time, weather and map, and city search on the home page.
+Answers come from a Firecrawl web search plus the guide, written by a Mastra
+answer desk and followed live through Convex (`convex/ask.ts`, `convex/answer/`,
+`src/components/ask/`, `src/screens/PlaceScreen.tsx`).

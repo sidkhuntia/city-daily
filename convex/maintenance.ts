@@ -8,6 +8,7 @@ const BATCH = 50;
 /** Guide narration is used daily, so only one-off news lines ever get this old. */
 const SPEECH_UNUSED_DAYS = 14;
 const PAGE_DAYS = 3;
+const QUESTION_DAYS = 7;
 
 export const prune = internalMutation({
   args: {},
@@ -30,8 +31,18 @@ export const prune = internalMutation({
       )
       .take(BATCH);
     for (const row of pages) await ctx.db.delete("pages", row._id);
+    const questions = await ctx.db
+      .query("questions")
+      .withIndex("by_creation_time", (q) =>
+        q.lt("_creationTime", Date.now() - QUESTION_DAYS * DAY_MS),
+      )
+      .take(BATCH);
+    for (const row of questions) {
+      if (row.speechStorageId) await ctx.storage.delete(row.speechStorageId);
+      await ctx.db.delete("questions", row._id);
+    }
 
-    if (speech.length === BATCH || pages.length === BATCH) {
+    if ([speech, pages, questions].some((rows) => rows.length === BATCH)) {
       await ctx.scheduler.runAfter(0, internal.maintenance.prune, {});
     }
     return null;

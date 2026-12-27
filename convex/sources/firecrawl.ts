@@ -11,6 +11,9 @@ import { rateLimiter } from "../limits";
 
 const CACHE_MS = 20 * HOUR_MS;
 const SEARCH_RESULTS = 10;
+/** A visitor's question is about now, so its search is only reused briefly. */
+const ASK_CACHE_MS = HOUR_MS;
+const ASK_RESULTS = 6;
 
 export interface Page {
   url: string;
@@ -35,10 +38,10 @@ export function createReader(ctx: ActionCtx) {
     return new Firecrawl({ apiKey: env.FIRECRAWL_API_KEY });
   };
 
-  const cached = async (key: string): Promise<Page | null> =>
+  const cached = async (key: string, maxAge = CACHE_MS): Promise<Page | null> =>
     await ctx.runQuery(internal.sources.pages.get, {
       url: key,
-      since: Date.now() - CACHE_MS,
+      since: Date.now() - maxAge,
     });
 
   const spend = async (credits: number) => {
@@ -78,6 +81,50 @@ export function createReader(ctx: ActionCtx) {
       };
       await remember(page);
       return page;
+    },
+
+    /**
+     * Web search for one question. Firecrawl returns the passages of each page
+     * that match the query, so no page needs scraping. Null when the day's
+     * search allowance is used up.
+     */
+    async searchWeb(
+      query: string,
+    ): Promise<{ hits: NewsHit[]; retrievedAt: number } | null> {
+      const key = `search:web:${query.toLowerCase()}`;
+      const hit = await cached(key, ASK_CACHE_MS);
+      if (hit) {
+        return {
+          hits: JSON.parse(hit.markdown) as NewsHit[],
+          retrievedAt: hit.retrievedAt,
+        };
+      }
+      const firecrawl = client();
+      const { ok } = await rateLimiter.limit(ctx, "askSearches");
+      if (!ok) return null;
+      const found = await firecrawl.search(query, {
+        sources: ["web"],
+        limit: ASK_RESULTS,
+        timeout: 20_000,
+      });
+      const hits = (found.web ?? []).flatMap((item) => {
+        if (!("url" in item) || !item.url) return [];
+        return [
+          {
+            url: item.url,
+            title: item.title ?? item.url,
+            snippet: item.description ?? "",
+          },
+        ];
+      });
+      const retrievedAt = Date.now();
+      await remember({
+        url: key,
+        title: query,
+        markdown: JSON.stringify(hits),
+        retrievedAt,
+      });
+      return { hits, retrievedAt };
     },
 
     async searchNews(
