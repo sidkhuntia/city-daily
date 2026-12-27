@@ -102,6 +102,8 @@ private browser session, sound started about 50 ms after tapping a city.
 - During a deploy a missing code file came back as the HTML page with a one-year
   cache header, leaving a blank screen. Missing files now return 404 and a
   failed load reloads once.
+- A security header blocked the microphone on the live site only; the site's
+  own pages may now use it.
 - Open-Meteo throttles shared server addresses; the browser asks directly when
   the server has no reading.
 - Guide cards tied to a date would have gone stale; dated facts now live only

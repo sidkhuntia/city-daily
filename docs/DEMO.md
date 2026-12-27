@@ -1,19 +1,20 @@
-# 60-second demo script
+# 75-second demo script
 
-Start on the home page with sound on. There is nothing to sign in to. Times are
-from the live edition dated 28 December; its lines about Tuesday and Wednesday
-go stale after those days.
+Start on the home page with sound on and the microphone allowed. There is
+nothing to sign in to. Answers are live, so their wording changes; read what
+appears before commenting on it.
 
 | Time | Do | Say or let play |
 | --- | --- | --- |
-| 0:00 | Show the home page. | "City Daily: hear a city before you arrive." |
-| 0:04 | Tap Edinburgh. | Say nothing; the host starts at once. |
-| 0:07 | Watch the map move to Waverley. | A Scottish voice says the station's name. |
-| 0:13 | | Torches from The Meadows; the route draws on the map. |
-| 0:19 | | The usual tram stop. |
-| 0:23 | Point at the West End pin. | "But from Wednesday evening... trams stop at the West End instead." |
-| 0:34 | Pause. Open Sources. | "Every fact, photograph and recording is credited." |
-| 0:42 | Close it, tap "Edinburgh today". | "The same city, only what's new." |
-| 0:50 | Show the README diagram. | "Convex runs it daily: Firecrawl finds, Mastra edits and checks, AssemblyAI speaks and listens. Nothing is generated while you wait." |
+| 0:00 | Show the home page. | "City Daily: ask a city anything." |
+| 0:04 | Type a city that has no briefing, such as Lisbon. Open it. | "Live time, weather and map for any city." |
+| 0:12 | Tap "Is anything closed or disrupted today?". | "It searches the web now." |
+| 0:20 | Point at the sources under the answer. | "Every answer lists the pages it used." |
+| 0:26 | Go back. Open Edinburgh and let the briefing play. | The host and the map. |
+| 0:38 | Tap "Ask anything about Edinburgh", then the microphone. | Ask: "Are the trams running on New Year's Eve?" |
+| 0:52 | Tap "Hear the answer". | Let the host speak. |
+| 1:02 | Tap "Show" on a place under an answer. | The map flies there. |
+| 1:08 | Show the README diagram. | "Convex runs it: Firecrawl searches, Mastra writes and checks, AssemblyAI listens and speaks." |
 
-Before recording, check the date on the city screen.
+Before recording, try your questions once. The free tiers allow about 80 live
+searches a day across all visitors.

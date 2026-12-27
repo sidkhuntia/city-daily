@@ -3,15 +3,17 @@
 Live: https://citydaily.sidkhuntia.in
 Code: https://github.com/sidkhuntia/city-daily
 
-**City Daily** — hear what you need to know before you arrive, including what is
-happening there today.
+**City Daily** — ask a city anything, and get an answer from pages searched just
+now.
 
-Tap a city and a one-minute radio briefing starts at once. The map follows each
-sentence, a local voice says the place names, and today's news changes the
-advice: the tram you would normally catch stops somewhere else this week. It
-works with your eyes closed, and every fact has a source.
+Type or speak a question about any city: is anything closed today, how do I get
+in from the airport, will I need a coat. The answer arrives in seconds with the
+pages it used, flags any figure it could not find in them, shows places on the
+map, and the host can read it aloud. For Edinburgh and Bengaluru there is also a
+one-minute radio briefing, with a map that follows every sentence and today's
+news changing the advice.
 
-Built on Convex (workflow, rate limiter, crons, file storage, live queries),
-with Firecrawl for the day's news, Mastra editor agents, and AssemblyAI for
-narration and transcription, and Sentry for failed jobs. Editions are prepared ahead of time, so the app
-keeps working when an AI provider is down.
+Built on Convex (live queries, scheduled functions, workflow, rate limiter,
+crons, file storage), with Firecrawl for live search and the day's news, Mastra
+agents that edit the briefing and answer questions, AssemblyAI for spoken
+questions, narration and transcription, and Sentry for failed jobs.
