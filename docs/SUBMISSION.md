@@ -2,6 +2,8 @@
 
 Live: https://citydaily.sidkhuntia.in
 Code: https://github.com/sidkhuntia/city-daily
+Demo: https://youtu.be/ogMYCwa_61U
+Image: `docs/screenshots/app-image.png`
 
 **City Daily** — work out where you could live, then hear the neighbourhood
 before you go.

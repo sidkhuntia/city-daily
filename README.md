@@ -27,6 +27,8 @@ longitude span. This saved example works without audio or live data services.
 
 **Live app:** https://citydaily.sidkhuntia.in
 
+**Demo (96 seconds):** https://youtu.be/ogMYCwa_61U
+
 | Desktop                                                                                             | Phone                                                                                                         |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | ![Edinburgh postcode rents and walking times](docs/screenshots/compare-desktop.png) | <img src="docs/screenshots/compare-mobile.png" alt="Choosing a neighbourhood on a phone" width="260"> |
