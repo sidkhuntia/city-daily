@@ -35,24 +35,22 @@ export function SpotList({ spots, selected, onSelect }: ListProps) {
               {spot.note && <span className="spot-note">{spot.note}</span>}
             </span>
           </button>
-          {(spot.note || spot.website || spot.media) && (
-            <p className="spot-links fine">
-              {spot.website && (
-                <a href={spot.website} target="_blank" rel="noreferrer">
-                  Website<span className="sr-only"> of {spot.name}</span>
-                </a>
-              )}
-              <a href={spot.source.url} target="_blank" rel="noreferrer">
-                {spot.source.publisher}
-                <span className="sr-only"> on {spot.name}</span>
+          <p className="spot-links fine">
+            {spot.website && (
+              <a href={spot.website} target="_blank" rel="noreferrer">
+                Website<span className="sr-only"> of {spot.name}</span>
               </a>
-              {spot.media && (
-                <a href={spot.media.sourceUrl} target="_blank" rel="noreferrer">
-                  Photo: {spot.media.author}, {spot.media.license}
-                </a>
-              )}
-            </p>
-          )}
+            )}
+            <a href={spot.source.url} target="_blank" rel="noreferrer">
+              {spot.source.publisher}
+              <span className="sr-only"> on {spot.name}</span>
+            </a>
+            {spot.media && (
+              <a href={spot.media.sourceUrl} target="_blank" rel="noreferrer">
+                Photo: {spot.media.author}, {spot.media.license}
+              </a>
+            )}
+          </p>
         </li>
       ))}
     </ul>
@@ -93,8 +91,8 @@ export function EatPanel({ nearby, ...rest }: Props) {
   return (
     <>
       <p className="walk-lead">
-        {count(restaurants, "restaurant")} and {count(cafes, "café")} within
-        about 15 minutes on foot.
+        {count(restaurants, "restaurant")} and {count(cafes, "café")} mapped
+        within 1 km of the area centre.
       </p>
       <Section title="Picked by travel writers" spots={picked} {...rest} />
       <Section
@@ -115,8 +113,8 @@ export function GroceriesPanel({ nearby, ...rest }: Props) {
       <p className="walk-lead">
         {count(supermarkets, "supermarket")},{" "}
         {count(otherGroceries, "smaller food shop")} and{" "}
-        {count(pharmacies, "pharmacy", "pharmacies")} within about 15 minutes on
-        foot.
+        {count(pharmacies, "pharmacy", "pharmacies")} mapped within 1 km of the
+        area centre.
       </p>
       <Section title="Supermarkets" spots={what("Supermarket")} {...rest} />
       <Section title="Markets" spots={what("Market")} {...rest} />

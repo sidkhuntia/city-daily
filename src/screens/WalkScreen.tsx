@@ -1,4 +1,5 @@
-/** A narrated walk round one neighbourhood, and everything practical about it. */
+import { Overview } from "../components/walk/Overview";
+import { overviewSpots } from "../lib/overview";
 import {
   useCallback,
   useEffect,
@@ -48,13 +49,14 @@ import { player } from "../player/player";
 import { usePlayer } from "../player/usePlayer";
 
 const TABS = [
-  { id: "walk", label: "Walk" },
+  { id: "overview", label: "Overview" },
   { id: "see", label: "See" },
   { id: "eat", label: "Eat" },
   { id: "groceries", label: "Groceries" },
-  { id: "transit", label: "Getting around" },
+  { id: "transit", label: "Travel" },
   { id: "money", label: "Money" },
   { id: "ask", label: "Ask" },
+  { id: "walk", label: "Audio walk" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -147,7 +149,7 @@ function BackLink() {
   return (
     <button type="button" className="back-link" onClick={goHome}>
       <BackIcon size={18} />
-      All walks
+      City Daily
     </button>
   );
 }
@@ -209,7 +211,7 @@ function Guide({
   const desktop = useMediaQuery("(min-width: 1024px)");
   const now = useNow();
   const snapshot = usePlayer();
-  const [tab, setTab] = useState<Tab>("walk");
+  const [tab, setTab] = useState<Tab>("overview");
   const [selected, setSelected] = useState<string | null>(null);
   const [follow, setFollow] = useState(true);
   const [captionsOn, setCaptionsOn] = useState(true);
@@ -237,12 +239,12 @@ function Guide({
 
   // Get the recording ready without playing it, so the first tap is instant.
   useEffect(() => {
-    if (!walk?.track) return;
+    if (tab !== "walk" || !walk?.track) return;
     const loaded = player.getSnapshot();
     if (loaded.citySlug === slug && loaded.editionId === walk.editionId) return;
     if (loaded.status === "playing" && loaded.citySlug === slug) return;
     loadWalk(area, walk, false);
-  }, [area, slug, walk]);
+  }, [area, slug, walk, tab]);
 
   const weather = useWeather(
     useMemo(
@@ -257,6 +259,7 @@ function Guide({
   const pins = useMemo(() => {
     if (tab === "walk") return pinsOf(stops);
     if (!nearby) return [];
+    if (tab === "overview") return pinsOf(overviewSpots(nearby, kind));
     if (tab === "see") return pinsOf(nearby.sights);
     if (tab === "eat") return pinsOf(nearby.food);
     if (tab === "groceries") {
@@ -273,7 +276,7 @@ function Guide({
       ]);
     }
     return [];
-  }, [tab, stops, nearby]);
+  }, [tab, stops, nearby, kind]);
   const shownPins = useMemo(
     // Fifty pins would bury the map; questions show only what they name.
     () => (tab === "ask" ? pins.filter((p) => p.key === selected) : pins),
@@ -285,6 +288,7 @@ function Guide({
   );
 
   const choose = (next: Tab) => {
+    if (tab === "walk" && next !== "walk" && mine) player.pause();
     setTab(next);
     setSelected(null);
     setFollow(true);
@@ -296,7 +300,7 @@ function Guide({
     (key: string) => {
       const index = stops.findIndex((s) => s.key === key);
       setFollow(true);
-      if (index < 0 || !walk?.track) {
+      if (index < 0 || !walk?.track || status !== "playing") {
         setSelected(key);
         return;
       }
@@ -304,7 +308,7 @@ function Guide({
       player.goToChapter(`stop:${index}`);
       player.play();
     },
-    [stops, walk?.track],
+    [stops, walk?.track, status],
   );
   const select = useCallback(
     (key: string) => {
@@ -317,10 +321,9 @@ function Guide({
 
   const switchKind = (next: WalkKind) => {
     if (next === kind) return;
+    choose("overview");
     player.stop();
     rememberKind(next);
-    setSelected(null);
-    setFollow(true);
     replacePath(walkPath(area, next));
   };
 
@@ -334,12 +337,17 @@ function Guide({
   const padding = useMemo(
     () =>
       desktop
-        ? { top: 64, right: 56, bottom: captionsOn ? 150 : 48, left: 56 }
+        ? {
+            top: 64,
+            right: 56,
+            bottom: captionsOn && tab === "walk" ? 150 : 48,
+            left: 56,
+          }
         : { top: 48, right: 28, bottom: 16, left: 28 },
-    [desktop, captionsOn],
+    [desktop, captionsOn, tab],
   );
 
-  const captions = captionsOn && playing && !unstarted && (
+  const captions = tab === "walk" && captionsOn && playing && !unstarted && (
     <Captions
       segment={segment}
       wordIndex={mine?.wordIndex ?? -1}
@@ -357,7 +365,10 @@ function Guide({
   const failed = walk?.status === "failed";
 
   return (
-    <main className="walk" style={{ "--dock": `${dock.height}px` } as object}>
+    <main
+      className="walk"
+      style={{ "--dock": `${tab === "walk" ? dock.height : 0}px` } as object}
+    >
       <header className="walk-head">
         <BackLink />
         <h1 className="rail-city">{area.name}</h1>
@@ -389,7 +400,11 @@ function Guide({
           }
           selectedPinKey={selected}
           route={route}
-          camera={route ? null : { zoom: 14.4 }}
+          camera={
+            route
+              ? null
+              : { zoom: tab === "overview" && !desktop ? 13.2 : 14.4 }
+          }
           follow={follow}
           onSelectPin={select}
           onUserInteract={interact}
@@ -402,7 +417,7 @@ function Guide({
               className="secondary-button walk-recentre"
               onClick={() => setFollow(true)}
             >
-              Back to the walk
+              Re-centre map
             </button>
           )}
           {desktop && tab === "walk" && start}
@@ -424,6 +439,16 @@ function Guide({
       </nav>
 
       <div ref={body} className="walk-body">
+        {tab === "overview" && nearby && (
+          <Overview
+            area={area}
+            nearby={nearby}
+            kind={kind}
+            selected={selected}
+            onSelect={select}
+            choose={choose}
+          />
+        )}
         {tab === "walk" && (
           <>
             {(problem || failed) && (
@@ -510,10 +535,19 @@ function Guide({
         {tab === "money" && <MoneyPanel area={area} kind={kind} />}
         {tab !== "walk" && tab !== "ask" && tab !== "money" && !nearby && (
           <p className="ask-progress" role="status">
-            {!failed && <span className="ask-pulse" aria-hidden="true" />}
-            {failed
-              ? "The map servers didn’t answer. Try the walk again."
-              : "Reading the map"}
+            {!failed && !problem && (
+              <span className="ask-pulse" aria-hidden="true" />
+            )}
+            {failed || problem ? (
+              <>
+                {problem ?? "The area survey is unavailable."}{" "}
+                <button type="button" className="text-button" onClick={onRetry}>
+                  Retry survey
+                </button>
+              </>
+            ) : (
+              "Reading the map"
+            )}
           </p>
         )}
         {nearby && (
@@ -543,7 +577,7 @@ function Guide({
         )}
       </div>
 
-      {playing && (
+      {tab === "walk" && playing && (
         <div ref={dockRef} className="walk-dock">
           {!desktop && captions}
           {/* On a phone the first tap is one big button, in thumb's reach. */}

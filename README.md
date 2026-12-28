@@ -1,14 +1,25 @@
 # City Daily
 
-Pick any neighbourhood and hear a short narrated walk through it, for a visit or
-for a move. The map follows every word, and beside it are places to eat,
-groceries, transport, rent and what your money is worth there.
+Compare five Edinburgh neighbourhoods by rent and walking time. Choose a
+bedroom count, monthly rent limit and destination, then compare two daily routines.
+Worldwide search opens a written guide with an optional audio walk.
+
+## Edinburgh comparison
+
+Rent figures are [Citylets postcode averages for July–September 2026](https://www.citylets.co.uk/research/reports/property-rental-report-postcode-and-towns-2026-q3/?qtr=2026_Q3).
+Each area uses one named landmark. The averages cover wider districts and
+do not indicate current vacancies. The weekly calculation assumes the same
+walking time in both directions. Walking routes use OSRM and OpenStreetMap
+data. Regenerate the 15-route snapshot with Node 24 and
+`node scripts/content/edinburgh-routes.mjs`. The local atlas is a Web Mercator
+render of OpenFreeMap vector tiles centred at 55.951, -3.192 with a 0.21°
+longitude span. The comparison works without audio or live data services.
 
 **Live app:** https://citydaily.sidkhuntia.in
 
 | Desktop                                                                                             | Phone                                                                                                         |
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| ![A walk through a neighbourhood playing, with its route on the map](docs/screenshots/desktop.webp) | <img src="docs/screenshots/mobile.webp" alt="The same walk on a phone, with captions and player" width="260"> |
+| ![Edinburgh postcode rents and walking times](docs/screenshots/compare-desktop.png) | <img src="docs/screenshots/compare-mobile.png" alt="Choosing a neighbourhood on a phone" width="260"> |
 
 ## Walk it
 

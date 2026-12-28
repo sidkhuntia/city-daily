@@ -1,3 +1,4 @@
+import { Neighbourhoods } from "../components/Neighbourhoods";
 import { useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "../../convex/_generated/api";
@@ -101,7 +102,6 @@ function WalkTile({
   now: number;
   eager: boolean;
 }) {
-  const walk = area.walks.find((w) => w.kind === kind);
   return (
     <li className="tile-cell">
       <button
@@ -120,7 +120,6 @@ function WalkTile({
             </span>
           </span>
           <span className="tile-facts">
-            {walk && <span>{spokenLength(walk.durationMs)} walk</span>}
             <span>
               <span className="sr-only">Local time </span>
               {localTime(area.timezone, now)}
@@ -146,14 +145,15 @@ function Walks({ now }: { now: number }) {
   };
 
   return (
-    <section className="walks" aria-label="Neighbourhood walks">
+    <section className="walks" id="search" aria-labelledby="world-title">
+      <h2 id="world-title">Explore another neighbourhood</h2>
       <div className="walks-start">
         <KindSwitch kind={kind} onChange={choose} />
         <PlaceSearch kind={kind} />
       </div>
       {!featured && <Skeleton />}
       {ready && ready.length > 0 && (
-        <ul className="tiles walk-tiles" aria-label="Walks ready to play">
+        <ul className="tiles walk-tiles" aria-label="Neighbourhood guides">
           {ready.map((area, i) => (
             <WalkTile
               key={area.key}
@@ -197,9 +197,12 @@ function Masthead() {
       <h1>
         <Wordmark />
       </h1>
-      <p className="masthead-side masthead-line">
-        A narrated walk through any neighbourhood, for a visit or a move.
-      </p>
+      <nav aria-label="Explore">
+        <a href="#compare">Compare areas</a>
+        <a href="#search">
+          Search worldwide <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </header>
   );
 }
@@ -232,16 +235,17 @@ export function HomeScreen() {
     : undefined;
 
   useEffect(() => {
-    document.title = "City Daily: walk a neighbourhood before you arrive";
+    document.title = "City Daily | Compare neighbourhoods in Edinburgh";
   }, []);
 
   return (
     <div className="home">
       <Masthead />
       <main>
+        <Neighbourhoods />
         {!online && (
           <p className="notice wide" role="status">
-            You’re offline. Reconnect to open a walk.
+            You’re offline. Reconnect to search for other areas.
           </p>
         )}
         <Walks now={now} />

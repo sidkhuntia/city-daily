@@ -8,7 +8,7 @@ export function KindSwitch({
   onChange: (kind: WalkKind) => void;
 }) {
   return (
-    <div className="modes" role="group" aria-label="Who the walk is for">
+    <div className="modes" role="group" aria-label="Guide type">
       <button
         type="button"
         aria-pressed={kind === "visit"}

@@ -18,9 +18,9 @@ const KIND_KEY = "city-daily:kind";
 /** Visiting or moving, remembered between walks in this browser. */
 export function rememberedKind(): WalkKind {
   try {
-    return localStorage.getItem(KIND_KEY) === "move" ? "move" : "visit";
+    return localStorage.getItem(KIND_KEY) === "visit" ? "visit" : "move";
   } catch {
-    return "visit";
+    return "move";
   }
 }
 
