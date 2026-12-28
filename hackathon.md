@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text (streaming for spoken questions) and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-28T05:21:42Z
+- **Last updated:** 2026-12-28T05:32:00Z
 
 ## Partner evidence
 
@@ -65,10 +65,11 @@ Edinburgh and Bengaluru also have a daily one-minute radio briefing.
 
 **How a rent is looked up** (`convex/comparison.ts`)
 
-A visitor asks for one area at a time. Firecrawl searches the web, a Mastra
-agent picks one priced monthly rental, and code checks that the amount, area,
-bedrooms and currency are in that result's text. The figure is shown with its
-source and counts only after the visitor confirms it.
+A visitor asks for one area at a time. Firecrawl searches the web, and code keeps
+only results that state a monthly amount for that area, bedroom count and
+currency. Listing pages with conflicting prices are dropped. A Mastra agent picks
+one of the amounts left. The figure is shown with its source and counts only
+after the visitor confirms it.
 
 **How a briefing is made**
 
@@ -109,7 +110,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 160 tests covering rent evidence, neighbourhood comparison and routes, who may open a walk, stop choice, opening
+**Tests.** `pnpm test` runs 164 tests covering rent evidence, neighbourhood comparison and routes, who may open a walk, stop choice, opening
 hours, invented facts being dropped, timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place, and who may ask
@@ -146,6 +147,8 @@ private browser session, sound started about 50 ms after tapping a city.
   use two public servers that allow any project.
 - Airport times were planned on a bank holiday timetable and came out twice as
   long; journeys now use an ordinary Wednesday.
+- A rent lookup offered 150,000 rupees from a listings page that mixed prices for
+  different homes; each figure must now be worded as monthly itself.
 - An answer gave the airport route in the wrong direction; the reverse trip is
   now spelled out for it.
 
@@ -258,3 +261,10 @@ page, with live place search, walking routes and nearby daily stops
 `src/lib/worldRoutes.ts`). A Convex action finds a sourced rent with Firecrawl
 and Mastra, and code rejects a figure its source does not state
 (`convex/comparison.ts`, `convex/lib/rentEvidence.ts`).
+
+### 2026-12-28 - working tree
+
+Fixed the rent lookup, which could take a figure from a page of mixed listings.
+Code now extracts the amounts stated as monthly and the agent may only choose
+among them. The failing search result is a test (`convex/lib/rentEvidence.ts`,
+`convex/lib/rentEvidence.test.ts`, `convex/comparison.ts`).
