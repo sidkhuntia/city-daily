@@ -369,7 +369,7 @@ button.rent-cols[aria-pressed="true"] {
   .masthead nav {
     gap: 0.7rem;
   }
-  .masthead a[href="#compare"] {
+  .masthead a[href="#cities"] {
     display: none;
   }
   .criteria {

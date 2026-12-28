@@ -18,7 +18,7 @@ export function MapStage(props: CityMapProps) {
               style={{ top, right, bottom, left }}
             >
               <div className="notice pointer-events-auto" role="alert">
-                <p>The map didn’t load. The briefing still plays.</p>
+                <p>The map didn’t load. You can still read the details.</p>
                 <button
                   type="button"
                   className="text-button"

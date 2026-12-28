@@ -1,10 +1,20 @@
 # City Daily
 
-Compare five Edinburgh neighbourhoods by rent and walking time. Choose a
-bedroom count, monthly rent limit and destination, then compare two daily routines.
-Worldwide search opens a written guide with an optional audio walk.
+Choose a city worldwide and compare nearby neighbourhoods. Search for other
+districts or use a landmark as a starting point. Change your destination,
+bedrooms, rent limit and number of weekly trips to compare daily routines.
 
-## Edinburgh comparison
+- [Photon](https://photon.komoot.io/) finds places and nearby services in
+  OpenStreetMap. Suggested areas are near the mapped centre. Coverage varies
+  and some results can cross municipal boundaries.
+- [OSRM](https://routing.openstreetmap.de/) estimates walking times from those
+  centres and draws the selected route. Distances to local services are straight-line.
+- Enter monthly rents in local currency or request a source for a neighbourhood.
+  A search result can be a single listing. Prices only enter the comparison after
+  user confirmation. The estimate assumes the same rent for twelve months.
+- Local guides open with a written overview and optional audio.
+
+## Edinburgh example
 
 Rent figures are [Citylets postcode averages for July–September 2026](https://www.citylets.co.uk/research/reports/property-rental-report-postcode-and-towns-2026-q3/?qtr=2026_Q3).
 Each area uses one named landmark. The averages cover wider districts and
@@ -13,7 +23,7 @@ walking time in both directions. Walking routes use OSRM and OpenStreetMap
 data. Regenerate the 15-route snapshot with Node 24 and
 `node scripts/content/edinburgh-routes.mjs`. The local atlas is a Web Mercator
 render of OpenFreeMap vector tiles centred at 55.951, -3.192 with a 0.21°
-longitude span. The comparison works without audio or live data services.
+longitude span. This saved example works without audio or live data services.
 
 **Live app:** https://citydaily.sidkhuntia.in
 

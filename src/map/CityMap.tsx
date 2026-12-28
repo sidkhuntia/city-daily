@@ -345,7 +345,7 @@ export default function CityMap(props: CityMapProps) {
       {failed && (
         <div className="citymap-fallback">
           <div role="status">
-            <p>The map didn’t load. The audio carries on without it.</p>
+            <p>The map didn’t load. You can still read the details.</p>
             <button type="button" onClick={retry}>
               Try the map again
             </button>

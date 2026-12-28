@@ -1,4 +1,4 @@
-import { Neighbourhoods } from "../components/Neighbourhoods";
+import { CompareHome } from "../components/CompareHome";
 import { useQuery } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "../../convex/_generated/api";
@@ -146,7 +146,7 @@ function Walks({ now }: { now: number }) {
 
   return (
     <section className="walks" id="search" aria-labelledby="world-title">
-      <h2 id="world-title">Explore another neighbourhood</h2>
+      <h2 id="world-title">Neighbourhood guides</h2>
       <div className="walks-start">
         <KindSwitch kind={kind} onChange={choose} />
         <PlaceSearch kind={kind} />
@@ -198,9 +198,9 @@ function Masthead() {
         <Wordmark />
       </h1>
       <nav aria-label="Explore">
-        <a href="#compare">Compare areas</a>
+        <a href="#cities">Compare areas</a>
         <a href="#search">
-          Search worldwide <span aria-hidden="true">↗</span>
+          Local guides <span aria-hidden="true">↗</span>
         </a>
       </nav>
     </header>
@@ -234,15 +234,11 @@ export function HomeScreen() {
     ? [...data].sort((a, b) => a.city.order - b.city.order)
     : undefined;
 
-  useEffect(() => {
-    document.title = "City Daily | Compare neighbourhoods in Edinburgh";
-  }, []);
-
   return (
     <div className="home">
       <Masthead />
       <main>
-        <Neighbourhoods />
+        <CompareHome />
         {!online && (
           <p className="notice wide" role="status">
             You’re offline. Reconnect to search for other areas.
