@@ -2,7 +2,7 @@
 
 - **Project:** City Daily
 - **Event:** Build Break
-- **What it does:** Pick any neighbourhood and hear a short narrated walk through it, for a visit or for a move, with places to eat, groceries, transport, rent and what your money is worth there.
+- **What it does:** Compare neighbourhoods in any city by rent, walking time and daily stops, then open one as a guide with a short narrated walk, for a visit or for a move.
 - **Live app:** https://citydaily.sidkhuntia.in
 - **Repo:** https://github.com/sidkhuntia/city-daily
 - **Frontend:** Other (Cloudflare Workers static assets)
@@ -13,13 +13,13 @@
 - **Auth:** none
 - **AI models:** openai/gpt-oss-120b (Groq) or gemini-3.5-flash-lite (Google), chosen by which key is set, with openai/gpt-oss-20b and qwen/qwen3.8-27b as answer fallbacks on Groq; AssemblyAI speech to text (streaming for spoken questions) and text to speech
 - **Started:** 2026-12-21T20:50:05Z
-- **Last updated:** 2026-12-27T18:15:45Z
+- **Last updated:** 2026-12-28T05:21:42Z
 
 ## Partner evidence
 
 - **Convex:** data, audio files, durable edition pipeline and live queries (`convex/schema.ts`, `convex/walks.ts`, `convex/tour/build.ts`, `convex/editorial/editionWorkflow.ts`, `convex/crons.ts`)
-- **Firecrawl:** fetches the day's local pages for each city and searches the live web for each visitor question, for rents and for what residents say, cached and on daily credit budgets (`convex/sources/firecrawl.ts`, `convex/tour/writer.ts`, `convex/answer/desk.ts`)
-- **Mastra:** a walk writer and a checker that must quote its evidence, news, city and guide editor agents with structured output, a number check, a standards editor that compares each claim with its source, and an answer desk agent for visitor questions (`convex/tour/writer.ts`, `convex/tour/script.ts`, `convex/lib/consult.ts`, `convex/editorial/agents.ts`, `convex/answer/desk.ts`)
+- **Firecrawl:** fetches the day's local pages for each city and searches the live web for each visitor question, for rents (in walks and in the neighbourhood comparison) and for what residents say, cached and on daily credit budgets (`convex/sources/firecrawl.ts`, `convex/comparison.ts`, `convex/tour/writer.ts`, `convex/answer/desk.ts`)
+- **Mastra:** a walk writer and a checker that must quote its evidence, news, city and guide editor agents with structured output, a number check, a standards editor that compares each claim with its source, an answer desk agent for visitor questions, and an agent that picks one priced rental from search results (`convex/comparison.ts`, `convex/tour/writer.ts`, `convex/tour/script.ts`, `convex/lib/consult.ts`, `convex/editorial/agents.ts`, `convex/answer/desk.ts`)
 - **AssemblyAI:** host narration with word timings, transcription of the human recordings, live transcription of spoken questions with a short-lived token, and answers read aloud (`convex/audio/speech.ts`, `convex/tour/record.ts`, `convex/audio/transcribe.ts`, `convex/voice.ts`, `src/lib/listen.ts`, `convex/answer/speak.ts`)
 - **Sentry:** reports failed generation jobs from the server; a test event from production arrived (`convex/monitoring.ts`, `convex/lib/sentry.ts`)
 
@@ -33,7 +33,12 @@ both deployments.
 order. Someone moving there wants to know where the weekly shop is, how long the
 commute takes and what their salary is worth. Today that is a dozen tabs.
 
-**Product.** Search any neighbourhood or city and choose Visiting or Moving here.
+**Product.** The home page asks "Where could you live?". Pick a city and it lists
+nearby areas with the walk to a destination you choose, the rent you enter or
+look up, and the nearest park, supermarket, pharmacy and station. Two areas can
+be set side by side. Edinburgh is a worked example with published rents.
+
+Then open an area as a guide and choose Visiting or Moving here.
 The app reads the open map and guidebooks, plans a walk along real streets,
 writes it, checks it and records it in about a minute. Then it plays: the map
 moves to each stop, the photograph changes and the words light up as spoken.
@@ -57,6 +62,13 @@ Edinburgh and Bengaluru also have a daily one-minute radio briefing.
    code checks that the quote is in the source.
 5. Shops, stops, journeys and prices are worded by code from the data alone.
 6. AssemblyAI narrates and the lines become one MP3 with word timings.
+
+**How a rent is looked up** (`convex/comparison.ts`)
+
+A visitor asks for one area at a time. Firecrawl searches the web, a Mastra
+agent picks one priced monthly rental, and code checks that the amount, area,
+bedrooms and currency are in that result's text. The figure is shown with its
+source and counts only after the visitor confirms it.
 
 **How a briefing is made**
 
@@ -97,7 +109,7 @@ Open-Meteo weather, Wikimedia Commons photographs (`public/media/CREDITS.md`)
 and recordings from OpenSLR 83 (CC BY-SA 4.0). The recordings are dataset
 sentences used only to say a place name.
 
-**Tests.** `pnpm test` runs 149 tests covering who may open a walk, stop choice, opening
+**Tests.** `pnpm test` runs 160 tests covering rent evidence, neighbourhood comparison and routes, who may open a walk, stop choice, opening
 hours, invented facts being dropped, timeline sync, seeking and
 chapters, audio assembly, grounding, validation, local dates and publication,
 including a failed edition leaving the previous one in place, and who may ask
@@ -141,7 +153,10 @@ private browser session, sound started about 50 ms after tapping a city.
 
 - A walk is as good as the open map there. Hours can be missing or old, and
   restaurants have no ratings; only guidebook picks are marked.
-- Price comparisons are national averages, and rent is one web search.
+- Price comparisons are national averages, and rent is one web search, which can
+  be a single listing or find nothing.
+- Compared areas are the ones mapped near the centre and can cross city limits.
+  Walking times start at each area's mapped centre.
 - Nobody has walked the routes. They follow mapped footpaths.
 - Everything runs on free services, so new walks are limited per day and can
   wait when a service is busy.
@@ -226,3 +241,20 @@ screen has the map, stops, food, groceries, transport, money and questions
 (`src/screens/WalkScreen.tsx`, `src/components/walk/`). It replaces the page for
 cities without a briefing, and the home page now opens with place search and
 ready walks.
+
+### 2026-12-28 - f31f339
+
+Added a neighbourhood comparison for Edinburgh: five areas with published
+postcode rents and stored walking routes, set side by side as weekly routines
+(`src/components/Neighbourhoods.tsx`, `src/lib/comparison.ts`,
+`src/lib/edinburgh.ts`). Guides now open with a written overview, with audio
+optional (`src/components/walk/Overview.tsx`).
+
+### 2026-12-28 - 8523d3c
+
+Opened the comparison to cities worldwide and made it the start of the home
+page, with live place search, walking routes and nearby daily stops
+(`src/components/WorldComparison.tsx`, `src/lib/worldPlaces.ts`,
+`src/lib/worldRoutes.ts`). A Convex action finds a sourced rent with Firecrawl
+and Mastra, and code rejects a figure its source does not state
+(`convex/comparison.ts`, `convex/lib/rentEvidence.ts`).
